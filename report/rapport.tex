@@ -1,0 +1,74 @@
+% Rapport -- Détection de primitives cryptographiques dans du binaire (sujet 9)
+% Compilation : latexmk -pdf rapport.tex   (ou pdflatex + bibtex + pdflatex x2)
+\documentclass[11pt,a4paper]{article}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,booktabs,graphicx,hyperref,listings,xcolor,amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
+% Sorties de terminal : TOUJOURS en lstlisting, JAMAIS en capture d'écran (énoncé §1.4 et §1.7).
+
+\title{Détection de primitives cryptographiques\\dans des binaires ELF x86-64}
+\author{NOM Prénom \\ ESIEA -- Atelier de cryptographie appliquée}
+\date{7 décembre 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+% 8-10 lignes : question, méthode (corpus à vérité terrain, détecteur, comparaison YARA),
+% principaux chiffres AVEC intervalles, principale limite.
+\end{abstract}
+\tableofcontents
+
+\section{Problématique et périmètre}           % barème : 3 points
+% Ce qu'on cherche à établir (pas la liste des étapes !) :
+% « Quelle précision et quel rappel une détection statique par invariants atteint-elle sur des
+%   binaires à cryptographie connue, comment varient-ils avec l'optimisation, la liaison et la
+%   bibliothèque, et quels cas lui échappent structurellement ? »
+% Deux sens de « contient » : présence (octets) vs usage (appel). Les définir ici.
+% Hors périmètre (et pourquoi) : ARM/PE, binaires packés/obfusqués par outil, post-quantique,
+% DES/Blowfish/ARIA..., binaires réels sans vérité terrain.
+% Modèles d'attaquant A0 (non hostile) et A1 (évasion active) : les poser dès maintenant.
+
+\section{État de l'art}                         % barème : 3 points
+% Reprendre report/brouillons/introduction-etat-de-l-art.md.
+% Chaque référence DISCUTÉE : ce qu'elle apporte, ce qu'elle ne fait pas, lien avec notre travail.
+\subsection{Les invariants des primitives}  % \cite{fips197,fips180-4,rfc8439,rfc8017,sp800-186,rfc7748}
+\subsection{Détection par constantes : FindCrypt, YARA} % \cite{findcrypt,yara}
+\subsection{Approches structurelles et dynamiques} % \cite{lestringant2015,calvet2012,xu2017,grobert2011,meijer2021}
+
+\section{Méthode et protocole expérimental}     % barème : 5 points
+\subsection{Environnement}      % results/environment.txt en lstlisting ; Docker figé ; matériel
+\subsection{Corpus et vérité terrain} % 27 programmes x 12 variantes ; KAT ; présence par symboles ; usage par construction
+\subsection{Détecteur}           % 3 types de signatures ; confiance ; suppression ; références ; opcodes ; imports
+\subsection{Protocole d'évaluation} % unité (binaire, famille) ; P/R/F1 ; bootstrap B=1000 ; YARA ; temps R=5
+% Une commande par chiffre :
+\begin{lstlisting}
+make image && make corpus && make detect && make eval && make timing
+\end{lstlisting}
+
+\section{Résultats et analyse}                  % barème : 5 points
+% Tableau principal (results/summary.md) ; figures results/figures/*.png ; INTERPRÉTER chaque figure.
+% \begin{figure}[h]\centering\includegraphics[width=\linewidth]{../results/figures/per_family_present.png}\caption{...}\end{figure}
+\subsection{Présence : la détection par constantes fait-elle ce qu'elle promet ?}
+\subsection{Usage : ce que veut savoir l'analyste}
+\subsection{Comparaison avec findcrypt (YARA)} % y compris les défauts de règles trouvés
+\subsection{Analyse des erreurs} % results/errors.md : chaque catégorie, un exemple, une explication
+\subsection{Coût} % results/timing.md
+
+\section{Limites}                              % énoncé §9.4
+% Bitslicé, tables générées (mbedTLS !), AES-NI/SHA-NI, masquage ; résultat négatif QUANTIFIÉ.
+% Approche alternative [23] \cite{lestringant2015} : ce qu'elle apporterait sur NOS faux négatifs.
+
+\section{Rigueur cryptographique}             % barème : 2 points
+% Tableau : programme / algorithme / taille de clé / mode / padding / KAT. Justifier les choix.
+
+\section{Usage d'assistants de génération de code et audit} % §1.6 -- OBLIGATOIRE
+% Outil, parties concernées (AI_USAGE.md), puis l'audit ligne à ligne (report/AUDIT.md).
+
+\section{Conclusion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

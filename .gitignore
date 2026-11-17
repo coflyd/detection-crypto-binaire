@@ -1,0 +1,16 @@
+# Binaires et sorties brutes : JAMAIS dans le dépôt (énoncé §1.2). `make corpus` les reconstruit.
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# LaTeX
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
