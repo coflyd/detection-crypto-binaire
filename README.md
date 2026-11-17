@@ -91,6 +91,8 @@ Ce qu'il faut en retenir :
   appelé ; en vérité « usage », la précision tombe entre 0,28 et 0,44 selon l'outil.
 * **findcrypt** : pas de règle de courbe ni de RSA x86-64 ; `SHA256_Constants` se déclenche sur
   l'IV de SHA-512/BLAKE2b (18 FP) ; `CRC32_table` écrite en big-endian ne se déclenche jamais.
+* **Coût** : YARA est ~2× plus rapide que nos constantes (OpenSSL statique de 5 Mio : 2,36 ± 0,02 s
+  contre 4,68 ± 0,03 s ; 7,56 s avec le désassemblage ; R = 5, Mac ARM émulant x86-64). Voir `results/timing.md`.
 * Le CRC-32 est reconnu dans 18/18 binaires et n'est **jamais** annoncé comme de la crypto.
 
 Détails : [`results/summary.md`](results/summary.md), [`results/errors.md`](results/errors.md),
