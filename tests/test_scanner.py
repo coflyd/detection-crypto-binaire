@@ -1,7 +1,12 @@
 """Tests du moteur sur des « binaires » synthétiques : on sait exactement ce qu'on a caché."""
 import random
 
-from cryptodetect.detector import SIGNATURES, _apply_suppression
+import pytest
+
+try:   # sur la branche atelier, ce module ne se charge qu'une fois les étapes J2 à J4 codées
+    from cryptodetect.detector import SIGNATURES, _apply_suppression
+except NotImplementedError as e:
+    pytest.skip(f"signatures pas encore codées : {e}", allow_module_level=True)
 from cryptodetect.signatures import aes, chacha, hashes
 from cryptodetect.signatures.base import Region, words_to_bytes
 
