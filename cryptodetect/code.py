@@ -40,14 +40,7 @@ class CodeFacts:
         structure qui contient la constante (ex. OpenSSL ec_curve.c : en-tête de 16 octets +
         graine, puis p, a, b...). Le seuil acceptable (« marge ») est un paramètre que
         l'évaluation fait varier, au lieu de le fixer à l'aveugle."""
-        import bisect
-        i = bisect.bisect_right(self.refs, start + length - 1) - 1   # plus grande ref <= fin
-        if i < 0:
-            return None
-        r = self.refs[i]
-        if r >= start:
-            return 0
-        return start - r if start - r <= cap else None
+        raise NotImplementedError("Étape J7 — à coder ensemble, voir docs/cours/06-detecteur.md (solution : git show main:cryptodetect/code.py)")
 
 
 def analyze(path: str, lo: int, hi: int, data_pointers=()) -> CodeFacts:

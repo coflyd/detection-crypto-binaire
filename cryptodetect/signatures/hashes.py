@@ -26,36 +26,21 @@ SRC_MD5 = "R. Rivest, RFC 1321 (1992), §3.4"
 
 
 def primes(n: int) -> list[int]:
-    out, k = [], 2
-    while len(out) < n:
-        if all(k % p for p in out if p * p <= k):
-            out.append(k)
-        k += 1
-    return out
+    raise NotImplementedError("Étape J3 — à coder ensemble, voir docs/cours/03-hachage.md (solution : git show main:cryptodetect/signatures/hashes.py)")
 
 
 def icbrt(n: int) -> int:
     """Racine cubique entière (plus grand x tel que x^3 <= n), par Newton."""
-    x = 1 << ((n.bit_length() + 2) // 3)
-    while True:
-        y = (2 * x + n // (x * x)) // 3
-        if y >= x:
-            break
-        x = y
-    while x ** 3 > n:
-        x -= 1
-    while (x + 1) ** 3 <= n:
-        x += 1
-    return x
+    raise NotImplementedError("Étape J3 — à coder ensemble, voir docs/cours/03-hachage.md (solution : git show main:cryptodetect/signatures/hashes.py)")
 
 
 def frac_sqrt(p: int, bits: int) -> int:
     """floor(frac(sqrt(p)) * 2^bits) = floor(sqrt(p * 2^(2*bits))) mod 2^bits."""
-    return isqrt(p << (2 * bits)) & ((1 << bits) - 1)
+    raise NotImplementedError("Étape J3 — à coder ensemble, voir docs/cours/03-hachage.md (solution : git show main:cryptodetect/signatures/hashes.py)")
 
 
 def frac_cbrt(p: int, bits: int) -> int:
-    return icbrt(p << (3 * bits)) & ((1 << bits) - 1)
+    raise NotImplementedError("Étape J3 — à coder ensemble, voir docs/cours/03-hachage.md (solution : git show main:cryptodetect/signatures/hashes.py)")
 
 
 def sha256_h0():  return [frac_sqrt(p, 32) for p in primes(8)]
@@ -64,8 +49,10 @@ def sha512_h0():  return [frac_sqrt(p, 64) for p in primes(8)]
 def sha512_k():   return [frac_cbrt(p, 64) for p in primes(80)]
 def sha384_h0():  return [frac_sqrt(p, 64) for p in primes(16)[8:]]
 def sha224_h0():  return [v & 0xFFFFFFFF for v in sha384_h0()]
-def sha1_k():     return [isqrt(n << 60) for n in (2, 3, 5, 10)]          # floor(2^30*sqrt(n))
-def md5_t():      return [int(abs(math.sin(i + 1)) * 2 ** 32) & 0xFFFFFFFF for i in range(64)]
+def sha1_k():
+    raise NotImplementedError("Étape J3 — à coder ensemble, voir docs/cours/03-hachage.md (solution : git show main:cryptodetect/signatures/hashes.py)")
+def md5_t():
+    raise NotImplementedError("Étape J3 — à coder ensemble, voir docs/cours/03-hachage.md (solution : git show main:cryptodetect/signatures/hashes.py)")
 
 SHA1_IV = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0]   # suite 0123456789abcdef...
 

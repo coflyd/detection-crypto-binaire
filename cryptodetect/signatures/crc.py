@@ -15,13 +15,7 @@ SOURCE = "IEEE Std 802.3 (CRC-32) ; RFC 3720 annexe B.4 (CRC-32C) ; Castagnoli e
 
 
 def crc_table(poly_reflected: int) -> list[int]:
-    t = []
-    for i in range(256):
-        c = i
-        for _ in range(8):
-            c = (c >> 1) ^ (poly_reflected if c & 1 else 0)
-        t.append(c)
-    return t
+    raise NotImplementedError("Étape J4 — à coder ensemble, voir docs/cours/04-chacha-rsa-courbes-crc.md (solution : git show main:cryptodetect/signatures/crc.py)")
 
 
 def signatures():

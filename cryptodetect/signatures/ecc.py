@@ -59,7 +59,7 @@ SC_REDUCE = [666643, 470296, 654183, -997805, 136657, -683901]
 
 
 def radix51(x: int) -> list[int]:
-    return [(x >> (51 * i)) & ((1 << 51) - 1) for i in range(5)]
+    raise NotImplementedError("Étape J4 — à coder ensemble, voir docs/cours/04-chacha-rsa-courbes-crc.md (solution : git show main:cryptodetect/signatures/ecc.py)")
 
 
 @dataclass

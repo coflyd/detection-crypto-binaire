@@ -61,22 +61,11 @@ def prediction(row, system, margin=None):
 
 # ----------------------------------------------------------------------------- métriques
 def confusion(rows, system, level, families=CRYPTO_FAMILIES, margin=None):
-    c = Counter()
-    for r in rows:
-        truth = set(r["gt"][level]) & set(families)
-        pred = prediction(r, system, margin) & set(families)
-        c["TP"] += len(truth & pred)
-        c["FP"] += len(pred - truth)
-        c["FN"] += len(truth - pred)
-        c["TN"] += len(set(families) - truth - pred)
-    return c
+    raise NotImplementedError("Étape J9 — à coder ensemble, voir docs/cours/07-evaluation.md (solution : git show main:evaluation/evaluate.py)")
 
 
 def prf(c):
-    p = c["TP"] / (c["TP"] + c["FP"]) if c["TP"] + c["FP"] else float("nan")
-    r = c["TP"] / (c["TP"] + c["FN"]) if c["TP"] + c["FN"] else float("nan")
-    f = 2 * p * r / (p + r) if p == p and r == r and p + r else float("nan")
-    return p, r, f
+    raise NotImplementedError("Étape J9 — à coder ensemble, voir docs/cours/07-evaluation.md (solution : git show main:evaluation/evaluate.py)")
 
 
 def bootstrap(rows, system, level, families=CRYPTO_FAMILIES):

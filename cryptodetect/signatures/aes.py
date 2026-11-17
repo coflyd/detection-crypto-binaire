@@ -16,26 +16,12 @@ SOURCE = "NIST FIPS 197 (2001, rév. 2023), §5.1.1 et §5.3.2 ; Daemen & Rijmen
 
 def gmul(a: int, b: int) -> int:
     """Multiplication dans GF(2^8) modulo x^8+x^4+x^3+x+1 (0x11b)."""
-    p = 0
-    while b:
-        if b & 1:
-            p ^= a
-        a = ((a << 1) ^ 0x11B) if a & 0x80 else (a << 1)
-        b >>= 1
-    return p
+    raise NotImplementedError("Étape J2 — à coder ensemble, voir docs/cours/02-aes.md (solution : git show main:cryptodetect/signatures/aes.py)")
 
 
 def ginv(a: int) -> int:
     """Inverse multiplicatif : a^254 = a^-1 car le groupe multiplicatif est d'ordre 255."""
-    if a == 0:
-        return 0
-    r, e, base = 1, 254, a
-    while e:
-        if e & 1:
-            r = gmul(r, base)
-        base = gmul(base, base)
-        e >>= 1
-    return r
+    raise NotImplementedError("Étape J2 — à coder ensemble, voir docs/cours/02-aes.md (solution : git show main:cryptodetect/signatures/aes.py)")
 
 
 def _rotl8(x, s):
@@ -43,29 +29,19 @@ def _rotl8(x, s):
 
 
 def sbox() -> bytes:
-    out = []
-    for x in range(256):
-        b = ginv(x)
-        out.append(b ^ _rotl8(b, 1) ^ _rotl8(b, 2) ^ _rotl8(b, 3) ^ _rotl8(b, 4) ^ 0x63)
-    return bytes(out)
+    raise NotImplementedError("Étape J2 — à coder ensemble, voir docs/cours/02-aes.md (solution : git show main:cryptodetect/signatures/aes.py)")
 
 
 def inv_sbox() -> bytes:
-    s = sbox()
-    inv = [0] * 256
-    for i, v in enumerate(s):
-        inv[v] = i
-    return bytes(inv)
+    raise NotImplementedError("Étape J2 — à coder ensemble, voir docs/cours/02-aes.md (solution : git show main:cryptodetect/signatures/aes.py)")
 
 
 def te0() -> list[int]:
-    s = sbox()
-    return [(gmul(v, 2) << 24) | (v << 16) | (v << 8) | gmul(v, 3) for v in s]
+    raise NotImplementedError("Étape J2 — à coder ensemble, voir docs/cours/02-aes.md (solution : git show main:cryptodetect/signatures/aes.py)")
 
 
 def td0() -> list[int]:
-    si = inv_sbox()
-    return [(gmul(v, 14) << 24) | (gmul(v, 9) << 16) | (gmul(v, 13) << 8) | gmul(v, 11) for v in si]
+    raise NotImplementedError("Étape J2 — à coder ensemble, voir docs/cours/02-aes.md (solution : git show main:cryptodetect/signatures/aes.py)")
 
 
 def _rot8(w):

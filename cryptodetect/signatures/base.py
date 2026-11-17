@@ -77,12 +77,7 @@ class BytesSig(Signature):
     patterns: dict = field(default_factory=dict)        # nom de variante -> octets
 
     def scan(self, region):
-        hits = []
-        for variant, pat in self.patterns.items():
-            for pos in _find_all(region.data, pat, limit=16):
-                hits.append(Hit(self.id, self.family, self.confidence, region.name,
-                                region.vaddr + pos, len(pat), variant, region.is_code))
-        return hits
+        raise NotImplementedError("Étape J6 — à coder ensemble, voir docs/cours/06-detecteur.md (solution : git show main:cryptodetect/signatures/base.py)")
 
 
 @dataclass
@@ -93,20 +88,7 @@ class ChunkSig(Signature):
     min_chunks: int = 4          # nombre de morceaux distincts requis
 
     def scan(self, region):
-        hits = []
-        n = len(self.words) // self.chunk
-        for order in ("little", "big"):
-            found = []
-            for c in range(n):
-                pat = words_to_bytes(self.words[c * self.chunk:(c + 1) * self.chunk], self.width, order)
-                pos = region.data.find(pat)
-                if pos != -1:
-                    found.append(pos)
-            if len(found) >= self.min_chunks:
-                start, end = min(found), max(found) + self.chunk * self.width
-                hits.append(Hit(self.id, self.family, self.confidence, region.name, region.vaddr + start,
-                                end - start, f"{len(found)}/{n} morceaux, {order}-endian", region.is_code))
-        return hits
+        raise NotImplementedError("Étape J6 — à coder ensemble, voir docs/cours/06-detecteur.md (solution : git show main:cryptodetect/signatures/base.py)")
 
 
 @dataclass
@@ -117,29 +99,4 @@ class WordSetSig(Signature):
     window: int = 512            # ...dans une fenêtre de cette taille (octets)
 
     def scan(self, region):
-        hits = []
-        for order in ("little", "big"):
-            occ = []                                       # (position, indice du mot)
-            for idx, w in enumerate(self.words):
-                for pos in _find_all(region.data, w.to_bytes(self.width, order), limit=2048):
-                    occ.append((pos, idx))
-            if len({i for _, i in occ}) < self.min_hits:
-                continue
-            occ.sort()
-            best, best_span, left, counts = 0, None, 0, {}
-            for right, (pos, idx) in enumerate(occ):        # fenêtre glissante (deux pointeurs)
-                counts[idx] = counts.get(idx, 0) + 1
-                while pos - occ[left][0] > self.window:
-                    li = occ[left][1]
-                    counts[li] -= 1
-                    if counts[li] == 0:
-                        del counts[li]
-                    left += 1
-                if len(counts) > best:
-                    best, best_span = len(counts), (occ[left][0], pos + self.width)
-            if best >= self.min_hits:
-                s, e = best_span
-                hits.append(Hit(self.id, self.family, self.confidence, region.name, region.vaddr + s,
-                                e - s, f"{best}/{len(self.words)} mots dans {self.window} o, {order}-endian",
-                                region.is_code))
-        return hits
+        raise NotImplementedError("Étape J6 — à coder ensemble, voir docs/cours/06-detecteur.md (solution : git show main:cryptodetect/signatures/base.py)")
