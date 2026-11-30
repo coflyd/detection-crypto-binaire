@@ -34,9 +34,9 @@ est le comportement voulu.
 La détection est déterministe : la relancer donne le même chiffre. L'incertitude vient du
 **corpus** (« si j'avais compilé d'autres programmes, aurais-je le même rappel ? »).
 **Bootstrap par grappes** : les 12 variantes d'un même programme ne sont pas indépendantes
-(même code source). On tire donc 1000 fois **27 programmes** *avec remise* (chaque programme
+(même code source). On tire donc 1000 fois **30 programmes** *avec remise* (chaque programme
 tiré apporte ses 12 variantes), on recalcule, on garde les percentiles 2,5 % et 97,5 %.
-Graine fixée (42) → reproductible. Un bootstrap naïf sur les 324 binaires donnerait des
+Graine fixée (42) → reproductible. Un bootstrap naïf sur les 360 binaires donnerait des
 intervalles artificiellement étroits : c'est un point de méthode à expliquer dans le rapport.
 
 Les **temps** (`make timing`), eux, varient : 5 répétitions par binaire, moyenne ± écart-type.

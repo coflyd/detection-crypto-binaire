@@ -1,16 +1,17 @@
-/* AES-128, chiffrement d'un bloc, implémentation pédagogique « octet par octet » (FIPS 197).
- * La S-box est passée en paramètre : les programmes ref_/trap_ ne diffèrent QUE par
- * l'endroit d'où elle vient (table en .rodata, calculée, ou masquée). C'est ce qui
- * permet d'isoler l'effet de la représentation sur la détection.
- * NE PAS UTILISER EN PRODUCTION : accès mémoire dépendant de la clé (fuite par cache). */
+/* AES-128 single-block encryption, a textbook "byte by byte" implementation (FIPS 197).
+ * The S-box is a parameter: the ref_/trap_ programs differ ONLY in where it comes from
+ * (table in .rodata, computed at run time, or masked). This isolates the effect of the
+ * representation on detection.
+ * DO NOT USE IN PRODUCTION: key-dependent memory accesses (cache-timing leak, Bernstein 2005).
+ * Acceptable here: it only produces a test binary and never protects a secret. */
 #ifndef AES128_CORE_H
 #define AES128_CORE_H
 #include <stdint.h>
 #include <string.h>
 
-static uint8_t xtime(uint8_t x) { return (uint8_t)((x << 1) ^ ((x >> 7) * 0x1b)); } /* x * {02} dans GF(2^8) */
+static uint8_t xtime(uint8_t x) { return (uint8_t)((x << 1) ^ ((x >> 7) * 0x1b)); } /* x * {02} in GF(2^8) */
 
-/* Expansion de clé, FIPS 197 §5.2. Rcon[i] = x^(i-1) dans GF(2^8). */
+/* Key expansion, FIPS 197 section 5.2. Rcon[i] = x^(i-1) in GF(2^8). */
 static void aes128_key_expansion(const uint8_t sbox[256], const uint8_t key[16], uint8_t rk[176]) {
     memcpy(rk, key, 16);
     uint8_t rcon = 0x01;
@@ -27,13 +28,13 @@ static void aes128_key_expansion(const uint8_t sbox[256], const uint8_t key[16],
 
 static void aes128_encrypt_block(const uint8_t sbox[256], const uint8_t rk[176], const uint8_t in[16], uint8_t out[16]) {
     uint8_t s[16];
-    for (int i = 0; i < 16; i++) s[i] = in[i] ^ rk[i];          /* AddRoundKey initial */
+    for (int i = 0; i < 16; i++) s[i] = in[i] ^ rk[i];          /* initial AddRoundKey */
     for (int r = 1; r <= 10; r++) {
         uint8_t t[16];
         for (int i = 0; i < 16; i++) t[i] = sbox[s[i]];           /* SubBytes */
-        for (int c = 0; c < 4; c++)                              /* ShiftRows : ligne r décalée de r */
+        for (int c = 0; c < 4; c++)                              /* ShiftRows: row r rotated by r */
             for (int row = 0; row < 4; row++) s[4 * c + row] = t[4 * ((c + row) % 4) + row];
-        if (r != 10)                                             /* MixColumns (pas au dernier tour) */
+        if (r != 10)                                             /* MixColumns (not in the last round) */
             for (int c = 0; c < 4; c++) {
                 uint8_t *a = s + 4 * c, a0 = a[0], a1 = a[1], a2 = a[2], a3 = a[3], x = a0 ^ a1 ^ a2 ^ a3;
                 a[0] ^= x ^ xtime(a0 ^ a1); a[1] ^= x ^ xtime(a1 ^ a2);
@@ -44,7 +45,7 @@ static void aes128_encrypt_block(const uint8_t sbox[256], const uint8_t rk[176],
     memcpy(out, s, 16);
 }
 
-/* Vecteur FIPS 197, annexe C.1. Retourne 0 si le chiffrement est correct. */
+/* FIPS 197 test vector, appendix C.1. Returns 0 when the encryption is correct. */
 static int aes128_selftest(const uint8_t sbox[256]) {
     static const uint8_t key[16] = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
     static const uint8_t pt[16] = {0x00,0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88,0x99,0xaa,0xbb,0xcc,0xdd,0xee,0xff};

@@ -1,15 +1,15 @@
-/* trap_runtime_sbox : même AES-128, mais la S-box est CALCULÉE au démarrage
- * (inverse dans GF(2^8) puis transformation affine, FIPS 197 §5.1.1).
- * Aucune table dans le fichier : faux négatif attendu pour la détection par constantes. */
+/* trap_runtime_sbox: the same AES-128, but the S-box is COMPUTED at start-up
+ * (inverse in GF(2^8) then affine transformation, FIPS 197 section 5.1.1).
+ * No table in the file: expected false negative for detection by constants. */
 #include "common.h"
 #include "aes128_core.h"
 
-static uint8_t gmul(uint8_t a, uint8_t b) {           /* produit dans GF(2^8) mod x^8+x^4+x^3+x+1 */
+static uint8_t gmul(uint8_t a, uint8_t b) {           /* product in GF(2^8) mod x^8+x^4+x^3+x+1 */
     uint8_t p = 0;
     while (b) { if (b & 1) p ^= a; a = xtime(a); b >>= 1; }
     return p;
 }
-static uint8_t ginv(uint8_t a) {                      /* a^254 = a^-1 (et 0 -> 0) */
+static uint8_t ginv(uint8_t a) {                      /* a^254 = a^-1 (and 0 -> 0) */
     uint8_t r = 1;
     for (int i = 0; i < 254; i++) r = gmul(r, a);
     return a ? r : 0;

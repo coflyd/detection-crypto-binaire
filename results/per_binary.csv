@@ -1,325 +1,361 @@
-id,program,lib,compiler,opt,link,present,used,pred_constants,pred_full,pred_yara,yara_unmapped_rules
-ref_aes128__gcc__O0__dynamic,ref_aes128,none,gcc,O0,dynamic,AES,AES,AES,AES,AES,
-ref_aes128__gcc__O0__static,ref_aes128,none,gcc,O0,static,AES,AES,AES,AES,AES,Big_Numbers1
-ref_aes128__gcc__O2__dynamic,ref_aes128,none,gcc,O2,dynamic,AES,AES,AES,AES,AES,
-ref_aes128__gcc__O2__static,ref_aes128,none,gcc,O2,static,AES,AES,AES,AES,AES,Big_Numbers1
-ref_aes128__gcc__Os__dynamic,ref_aes128,none,gcc,Os,dynamic,AES,AES,AES,AES,AES,
-ref_aes128__gcc__Os__static,ref_aes128,none,gcc,Os,static,AES,AES,AES,AES,AES,Big_Numbers1
-ref_aes128__clang__O0__dynamic,ref_aes128,none,clang,O0,dynamic,AES,AES,AES,AES,AES,
-ref_aes128__clang__O0__static,ref_aes128,none,clang,O0,static,AES,AES,AES,AES,AES,Big_Numbers1
-ref_aes128__clang__O2__dynamic,ref_aes128,none,clang,O2,dynamic,AES,AES,AES,AES,AES,
-ref_aes128__clang__O2__static,ref_aes128,none,clang,O2,static,AES,AES,AES,AES,AES,Big_Numbers1
-ref_aes128__clang__Os__dynamic,ref_aes128,none,clang,Os,dynamic,AES,AES,AES,AES,AES,
-ref_aes128__clang__Os__static,ref_aes128,none,clang,Os,static,AES,AES,AES,AES,AES,Big_Numbers1
-ref_sha256__gcc__O0__dynamic,ref_sha256,none,gcc,O0,dynamic,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
-ref_sha256__gcc__O0__static,ref_sha256,none,gcc,O0,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-ref_sha256__gcc__O2__dynamic,ref_sha256,none,gcc,O2,dynamic,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
-ref_sha256__gcc__O2__static,ref_sha256,none,gcc,O2,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-ref_sha256__gcc__Os__dynamic,ref_sha256,none,gcc,Os,dynamic,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
-ref_sha256__gcc__Os__static,ref_sha256,none,gcc,Os,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-ref_sha256__clang__O0__dynamic,ref_sha256,none,clang,O0,dynamic,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
-ref_sha256__clang__O0__static,ref_sha256,none,clang,O0,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-ref_sha256__clang__O2__dynamic,ref_sha256,none,clang,O2,dynamic,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
-ref_sha256__clang__O2__static,ref_sha256,none,clang,O2,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-ref_sha256__clang__Os__dynamic,ref_sha256,none,clang,Os,dynamic,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
-ref_sha256__clang__Os__static,ref_sha256,none,clang,Os,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-ref_chacha20__gcc__O0__dynamic,ref_chacha20,none,gcc,O0,dynamic,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
-ref_chacha20__gcc__O0__static,ref_chacha20,none,gcc,O0,static,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
-ref_chacha20__gcc__O2__dynamic,ref_chacha20,none,gcc,O2,dynamic,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
-ref_chacha20__gcc__O2__static,ref_chacha20,none,gcc,O2,static,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
-ref_chacha20__gcc__Os__dynamic,ref_chacha20,none,gcc,Os,dynamic,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
-ref_chacha20__gcc__Os__static,ref_chacha20,none,gcc,Os,static,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
-ref_chacha20__clang__O0__dynamic,ref_chacha20,none,clang,O0,dynamic,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
-ref_chacha20__clang__O0__static,ref_chacha20,none,clang,O0,static,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
-ref_chacha20__clang__O2__dynamic,ref_chacha20,none,clang,O2,dynamic,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
-ref_chacha20__clang__O2__static,ref_chacha20,none,clang,O2,static,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
-ref_chacha20__clang__Os__dynamic,ref_chacha20,none,clang,Os,dynamic,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
-ref_chacha20__clang__Os__static,ref_chacha20,none,clang,Os,static,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
-trap_runtime_sbox__gcc__O0__dynamic,trap_runtime_sbox,none,gcc,O0,dynamic,AES,AES,,,,
-trap_runtime_sbox__gcc__O0__static,trap_runtime_sbox,none,gcc,O0,static,AES,AES,,,,Big_Numbers1
-trap_runtime_sbox__gcc__O2__dynamic,trap_runtime_sbox,none,gcc,O2,dynamic,AES,AES,,,,
-trap_runtime_sbox__gcc__O2__static,trap_runtime_sbox,none,gcc,O2,static,AES,AES,,,,Big_Numbers1
-trap_runtime_sbox__gcc__Os__dynamic,trap_runtime_sbox,none,gcc,Os,dynamic,AES,AES,,,,
-trap_runtime_sbox__gcc__Os__static,trap_runtime_sbox,none,gcc,Os,static,AES,AES,,,,Big_Numbers1
-trap_runtime_sbox__clang__O0__dynamic,trap_runtime_sbox,none,clang,O0,dynamic,AES,AES,,,,
-trap_runtime_sbox__clang__O0__static,trap_runtime_sbox,none,clang,O0,static,AES,AES,,,,Big_Numbers1
-trap_runtime_sbox__clang__O2__dynamic,trap_runtime_sbox,none,clang,O2,dynamic,AES,AES,,,,
-trap_runtime_sbox__clang__O2__static,trap_runtime_sbox,none,clang,O2,static,AES,AES,,,,Big_Numbers1
-trap_runtime_sbox__clang__Os__dynamic,trap_runtime_sbox,none,clang,Os,dynamic,AES,AES,,,,
-trap_runtime_sbox__clang__Os__static,trap_runtime_sbox,none,clang,Os,static,AES,AES,,,,Big_Numbers1
-trap_xor_sbox__gcc__O0__dynamic,trap_xor_sbox,none,gcc,O0,dynamic,AES,AES,,,,
-trap_xor_sbox__gcc__O0__static,trap_xor_sbox,none,gcc,O0,static,AES,AES,,,,Big_Numbers1
-trap_xor_sbox__gcc__O2__dynamic,trap_xor_sbox,none,gcc,O2,dynamic,AES,AES,,,,
-trap_xor_sbox__gcc__O2__static,trap_xor_sbox,none,gcc,O2,static,AES,AES,,,,Big_Numbers1
-trap_xor_sbox__gcc__Os__dynamic,trap_xor_sbox,none,gcc,Os,dynamic,AES,AES,,,,
-trap_xor_sbox__gcc__Os__static,trap_xor_sbox,none,gcc,Os,static,AES,AES,,,,Big_Numbers1
-trap_xor_sbox__clang__O0__dynamic,trap_xor_sbox,none,clang,O0,dynamic,AES,AES,,,,
-trap_xor_sbox__clang__O0__static,trap_xor_sbox,none,clang,O0,static,AES,AES,,,,Big_Numbers1
-trap_xor_sbox__clang__O2__dynamic,trap_xor_sbox,none,clang,O2,dynamic,AES,AES,,,,
-trap_xor_sbox__clang__O2__static,trap_xor_sbox,none,clang,O2,static,AES,AES,,,,Big_Numbers1
-trap_xor_sbox__clang__Os__dynamic,trap_xor_sbox,none,clang,Os,dynamic,AES,AES,,,,
-trap_xor_sbox__clang__Os__static,trap_xor_sbox,none,clang,Os,static,AES,AES,,,,Big_Numbers1
-trap_dead_table__gcc__O0__dynamic,trap_dead_table,none,gcc,O0,dynamic,AES,,AES,,AES,
-trap_dead_table__gcc__O0__static,trap_dead_table,none,gcc,O0,static,AES,,AES,,AES,Big_Numbers1
-trap_dead_table__gcc__O2__dynamic,trap_dead_table,none,gcc,O2,dynamic,AES,,AES,,AES,
-trap_dead_table__gcc__O2__static,trap_dead_table,none,gcc,O2,static,AES,,AES,,AES,Big_Numbers1
-trap_dead_table__gcc__Os__dynamic,trap_dead_table,none,gcc,Os,dynamic,AES,,AES,,AES,
-trap_dead_table__gcc__Os__static,trap_dead_table,none,gcc,Os,static,AES,,AES,,AES,Big_Numbers1
-trap_dead_table__clang__O0__dynamic,trap_dead_table,none,clang,O0,dynamic,AES,,AES,,AES,
-trap_dead_table__clang__O0__static,trap_dead_table,none,clang,O0,static,AES,,AES,,AES,Big_Numbers1
-trap_dead_table__clang__O2__dynamic,trap_dead_table,none,clang,O2,dynamic,AES,,AES,,AES,
-trap_dead_table__clang__O2__static,trap_dead_table,none,clang,O2,static,AES,,AES,,AES,Big_Numbers1
-trap_dead_table__clang__Os__dynamic,trap_dead_table,none,clang,Os,dynamic,AES,,AES,,AES,
-trap_dead_table__clang__Os__static,trap_dead_table,none,clang,Os,static,AES,,AES,,AES,Big_Numbers1
-trap_aesni__gcc__O0__dynamic,trap_aesni,none,gcc,O0,dynamic,AES,AES,,AES,,Big_Numbers1
-trap_aesni__gcc__O0__static,trap_aesni,none,gcc,O0,static,AES,AES,,AES,,Big_Numbers1
-trap_aesni__gcc__O2__dynamic,trap_aesni,none,gcc,O2,dynamic,AES,AES,,AES,,Big_Numbers1
-trap_aesni__gcc__O2__static,trap_aesni,none,gcc,O2,static,AES,AES,,AES,,Big_Numbers1
-trap_aesni__gcc__Os__dynamic,trap_aesni,none,gcc,Os,dynamic,AES,AES,,AES,,Big_Numbers1
-trap_aesni__gcc__Os__static,trap_aesni,none,gcc,Os,static,AES,AES,,AES,,Big_Numbers1
-trap_aesni__clang__O0__dynamic,trap_aesni,none,clang,O0,dynamic,AES,AES,,AES,,Big_Numbers1
-trap_aesni__clang__O0__static,trap_aesni,none,clang,O0,static,AES,AES,,AES,,Big_Numbers1
-trap_aesni__clang__O2__dynamic,trap_aesni,none,clang,O2,dynamic,AES,AES,,AES,,Big_Numbers1
-trap_aesni__clang__O2__static,trap_aesni,none,clang,O2,static,AES,AES,,AES,,Big_Numbers1
-trap_aesni__clang__Os__dynamic,trap_aesni,none,clang,Os,dynamic,AES,AES,,AES,,Big_Numbers1
-trap_aesni__clang__Os__static,trap_aesni,none,clang,Os,static,AES,AES,,AES,,Big_Numbers1
-neg_none__gcc__O0__dynamic,neg_none,none,gcc,O0,dynamic,,,,,,
-neg_none__gcc__O0__static,neg_none,none,gcc,O0,static,,,,,,Big_Numbers1
-neg_none__gcc__O2__dynamic,neg_none,none,gcc,O2,dynamic,,,,,,
-neg_none__gcc__O2__static,neg_none,none,gcc,O2,static,,,,,,Big_Numbers1
-neg_none__gcc__Os__dynamic,neg_none,none,gcc,Os,dynamic,,,,,,
-neg_none__gcc__Os__static,neg_none,none,gcc,Os,static,,,,,,Big_Numbers1
-neg_none__clang__O0__dynamic,neg_none,none,clang,O0,dynamic,,,,,,
-neg_none__clang__O0__static,neg_none,none,clang,O0,static,,,,,,Big_Numbers1
-neg_none__clang__O2__dynamic,neg_none,none,clang,O2,dynamic,,,,,,
-neg_none__clang__O2__static,neg_none,none,clang,O2,static,,,,,,Big_Numbers1
-neg_none__clang__Os__dynamic,neg_none,none,clang,Os,dynamic,,,,,,
-neg_none__clang__Os__static,neg_none,none,clang,Os,static,,,,,,Big_Numbers1
-neg_crc32_bitwise__gcc__O0__dynamic,neg_crc32_bitwise,none,gcc,O0,dynamic,CRC32,CRC32,,,,
-neg_crc32_bitwise__gcc__O0__static,neg_crc32_bitwise,none,gcc,O0,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_bitwise__gcc__O2__dynamic,neg_crc32_bitwise,none,gcc,O2,dynamic,CRC32,CRC32,,,,
-neg_crc32_bitwise__gcc__O2__static,neg_crc32_bitwise,none,gcc,O2,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_bitwise__gcc__Os__dynamic,neg_crc32_bitwise,none,gcc,Os,dynamic,CRC32,CRC32,,,,
-neg_crc32_bitwise__gcc__Os__static,neg_crc32_bitwise,none,gcc,Os,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_bitwise__clang__O0__dynamic,neg_crc32_bitwise,none,clang,O0,dynamic,CRC32,CRC32,,,,
-neg_crc32_bitwise__clang__O0__static,neg_crc32_bitwise,none,clang,O0,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_bitwise__clang__O2__dynamic,neg_crc32_bitwise,none,clang,O2,dynamic,CRC32,CRC32,,,,
-neg_crc32_bitwise__clang__O2__static,neg_crc32_bitwise,none,clang,O2,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_bitwise__clang__Os__dynamic,neg_crc32_bitwise,none,clang,Os,dynamic,CRC32,CRC32,,,,
-neg_crc32_bitwise__clang__Os__static,neg_crc32_bitwise,none,clang,Os,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_zlib__gcc__O0__dynamic,neg_crc32_zlib,zlib,gcc,O0,dynamic,,CRC32,,,,
-neg_crc32_zlib__gcc__O0__static,neg_crc32_zlib,zlib,gcc,O0,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_zlib__gcc__O2__dynamic,neg_crc32_zlib,zlib,gcc,O2,dynamic,,CRC32,,,,
-neg_crc32_zlib__gcc__O2__static,neg_crc32_zlib,zlib,gcc,O2,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_zlib__gcc__Os__dynamic,neg_crc32_zlib,zlib,gcc,Os,dynamic,,CRC32,,,,
-neg_crc32_zlib__gcc__Os__static,neg_crc32_zlib,zlib,gcc,Os,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_zlib__clang__O0__dynamic,neg_crc32_zlib,zlib,clang,O0,dynamic,,CRC32,,,,
-neg_crc32_zlib__clang__O0__static,neg_crc32_zlib,zlib,clang,O0,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_zlib__clang__O2__dynamic,neg_crc32_zlib,zlib,clang,O2,dynamic,,CRC32,,,,
-neg_crc32_zlib__clang__O2__static,neg_crc32_zlib,zlib,clang,O2,static,CRC32,CRC32,,,,Big_Numbers1
-neg_crc32_zlib__clang__Os__dynamic,neg_crc32_zlib,zlib,clang,Os,dynamic,,CRC32,,,,
-neg_crc32_zlib__clang__Os__static,neg_crc32_zlib,zlib,clang,Os,static,CRC32,CRC32,,,,Big_Numbers1
-ossl_aes256gcm__gcc__O0__dynamic,ossl_aes256gcm,openssl,gcc,O0,dynamic,,AES,,AES,,Big_Numbers1
-ossl_aes256gcm__gcc__O0__static,ossl_aes256gcm,openssl,gcc,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_aes256gcm__gcc__O2__dynamic,ossl_aes256gcm,openssl,gcc,O2,dynamic,,AES,,AES,,Big_Numbers1
-ossl_aes256gcm__gcc__O2__static,ossl_aes256gcm,openssl,gcc,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_aes256gcm__gcc__Os__dynamic,ossl_aes256gcm,openssl,gcc,Os,dynamic,,AES,,AES,,Big_Numbers1
-ossl_aes256gcm__gcc__Os__static,ossl_aes256gcm,openssl,gcc,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_aes256gcm__clang__O0__dynamic,ossl_aes256gcm,openssl,clang,O0,dynamic,,AES,,AES,,Big_Numbers1
-ossl_aes256gcm__clang__O0__static,ossl_aes256gcm,openssl,clang,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_aes256gcm__clang__O2__dynamic,ossl_aes256gcm,openssl,clang,O2,dynamic,,AES,,AES,,Big_Numbers1
-ossl_aes256gcm__clang__O2__static,ossl_aes256gcm,openssl,clang,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_aes256gcm__clang__Os__dynamic,ossl_aes256gcm,openssl,clang,Os,dynamic,,AES,,AES,,Big_Numbers1
-ossl_aes256gcm__clang__Os__static,ossl_aes256gcm,openssl,clang,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha256__gcc__O0__dynamic,ossl_sha256,openssl,gcc,O0,dynamic,,SHA256,,SHA256,,Big_Numbers3
-ossl_sha256__gcc__O0__static,ossl_sha256,openssl,gcc,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha256__gcc__O2__dynamic,ossl_sha256,openssl,gcc,O2,dynamic,,SHA256,,SHA256,,Big_Numbers3
-ossl_sha256__gcc__O2__static,ossl_sha256,openssl,gcc,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha256__gcc__Os__dynamic,ossl_sha256,openssl,gcc,Os,dynamic,,SHA256,,SHA256,,Big_Numbers3
-ossl_sha256__gcc__Os__static,ossl_sha256,openssl,gcc,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha256__clang__O0__dynamic,ossl_sha256,openssl,clang,O0,dynamic,,SHA256,,SHA256,,Big_Numbers3
-ossl_sha256__clang__O0__static,ossl_sha256,openssl,clang,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha256__clang__O2__dynamic,ossl_sha256,openssl,clang,O2,dynamic,,SHA256,,SHA256,,Big_Numbers3
-ossl_sha256__clang__O2__static,ossl_sha256,openssl,clang,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha256__clang__Os__dynamic,ossl_sha256,openssl,clang,Os,dynamic,,SHA256,,SHA256,,Big_Numbers3
-ossl_sha256__clang__Os__static,ossl_sha256,openssl,clang,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha512__gcc__O0__dynamic,ossl_sha512,openssl,gcc,O0,dynamic,,SHA512,,SHA512,,Big_Numbers3 Big_Numbers4
-ossl_sha512__gcc__O0__static,ossl_sha512,openssl,gcc,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha512__gcc__O2__dynamic,ossl_sha512,openssl,gcc,O2,dynamic,,SHA512,,SHA512,,Big_Numbers3 Big_Numbers4
-ossl_sha512__gcc__O2__static,ossl_sha512,openssl,gcc,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha512__gcc__Os__dynamic,ossl_sha512,openssl,gcc,Os,dynamic,,SHA512,,SHA512,,Big_Numbers3 Big_Numbers4
-ossl_sha512__gcc__Os__static,ossl_sha512,openssl,gcc,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha512__clang__O0__dynamic,ossl_sha512,openssl,clang,O0,dynamic,,SHA512,,SHA512,,Big_Numbers3 Big_Numbers4
-ossl_sha512__clang__O0__static,ossl_sha512,openssl,clang,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha512__clang__O2__dynamic,ossl_sha512,openssl,clang,O2,dynamic,,SHA512,,SHA512,,Big_Numbers3 Big_Numbers4
-ossl_sha512__clang__O2__static,ossl_sha512,openssl,clang,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_sha512__clang__Os__dynamic,ossl_sha512,openssl,clang,Os,dynamic,,SHA512,,SHA512,,Big_Numbers3 Big_Numbers4
-ossl_sha512__clang__Os__static,ossl_sha512,openssl,clang,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_chacha20poly1305__gcc__O0__dynamic,ossl_chacha20poly1305,openssl,gcc,O0,dynamic,,CHACHA20,,CHACHA20,,
-ossl_chacha20poly1305__gcc__O0__static,ossl_chacha20poly1305,openssl,gcc,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_chacha20poly1305__gcc__O2__dynamic,ossl_chacha20poly1305,openssl,gcc,O2,dynamic,,CHACHA20,,CHACHA20,,
-ossl_chacha20poly1305__gcc__O2__static,ossl_chacha20poly1305,openssl,gcc,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_chacha20poly1305__gcc__Os__dynamic,ossl_chacha20poly1305,openssl,gcc,Os,dynamic,,CHACHA20,,CHACHA20,,
-ossl_chacha20poly1305__gcc__Os__static,ossl_chacha20poly1305,openssl,gcc,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_chacha20poly1305__clang__O0__dynamic,ossl_chacha20poly1305,openssl,clang,O0,dynamic,,CHACHA20,,CHACHA20,,
-ossl_chacha20poly1305__clang__O0__static,ossl_chacha20poly1305,openssl,clang,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_chacha20poly1305__clang__O2__dynamic,ossl_chacha20poly1305,openssl,clang,O2,dynamic,,CHACHA20,,CHACHA20,,
-ossl_chacha20poly1305__clang__O2__static,ossl_chacha20poly1305,openssl,clang,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_chacha20poly1305__clang__Os__dynamic,ossl_chacha20poly1305,openssl,clang,Os,dynamic,,CHACHA20,,CHACHA20,,
-ossl_chacha20poly1305__clang__Os__static,ossl_chacha20poly1305,openssl,clang,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_rsa2048_sign__gcc__O0__dynamic,ossl_rsa2048_sign,openssl,gcc,O0,dynamic,,AES RSA SHA256,,SHA256,,
-ossl_rsa2048_sign__gcc__O0__static,ossl_rsa2048_sign,openssl,gcc,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_rsa2048_sign__gcc__O2__dynamic,ossl_rsa2048_sign,openssl,gcc,O2,dynamic,,AES RSA SHA256,,SHA256,,
-ossl_rsa2048_sign__gcc__O2__static,ossl_rsa2048_sign,openssl,gcc,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_rsa2048_sign__gcc__Os__dynamic,ossl_rsa2048_sign,openssl,gcc,Os,dynamic,,AES RSA SHA256,,SHA256,,
-ossl_rsa2048_sign__gcc__Os__static,ossl_rsa2048_sign,openssl,gcc,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_rsa2048_sign__clang__O0__dynamic,ossl_rsa2048_sign,openssl,clang,O0,dynamic,,AES RSA SHA256,,SHA256,,
-ossl_rsa2048_sign__clang__O0__static,ossl_rsa2048_sign,openssl,clang,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_rsa2048_sign__clang__O2__dynamic,ossl_rsa2048_sign,openssl,clang,O2,dynamic,,AES RSA SHA256,,SHA256,,
-ossl_rsa2048_sign__clang__O2__static,ossl_rsa2048_sign,openssl,clang,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_rsa2048_sign__clang__Os__dynamic,ossl_rsa2048_sign,openssl,clang,Os,dynamic,,AES RSA SHA256,,SHA256,,
-ossl_rsa2048_sign__clang__Os__static,ossl_rsa2048_sign,openssl,clang,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_ecdsa_p256__gcc__O0__dynamic,ossl_ecdsa_p256,openssl,gcc,O0,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-ossl_ecdsa_p256__gcc__O0__static,ossl_ecdsa_p256,openssl,gcc,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_ecdsa_p256__gcc__O2__dynamic,ossl_ecdsa_p256,openssl,gcc,O2,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-ossl_ecdsa_p256__gcc__O2__static,ossl_ecdsa_p256,openssl,gcc,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_ecdsa_p256__gcc__Os__dynamic,ossl_ecdsa_p256,openssl,gcc,Os,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-ossl_ecdsa_p256__gcc__Os__static,ossl_ecdsa_p256,openssl,gcc,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_ecdsa_p256__clang__O0__dynamic,ossl_ecdsa_p256,openssl,clang,O0,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-ossl_ecdsa_p256__clang__O0__static,ossl_ecdsa_p256,openssl,clang,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_ecdsa_p256__clang__O2__dynamic,ossl_ecdsa_p256,openssl,clang,O2,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-ossl_ecdsa_p256__clang__O2__static,ossl_ecdsa_p256,openssl,clang,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_ecdsa_p256__clang__Os__dynamic,ossl_ecdsa_p256,openssl,clang,Os,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-ossl_ecdsa_p256__clang__Os__static,ossl_ecdsa_p256,openssl,clang,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_x25519__gcc__O0__dynamic,ossl_x25519,openssl,gcc,O0,dynamic,,AES CURVE25519,,,,
-ossl_x25519__gcc__O0__static,ossl_x25519,openssl,gcc,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_x25519__gcc__O2__dynamic,ossl_x25519,openssl,gcc,O2,dynamic,,AES CURVE25519,,,,
-ossl_x25519__gcc__O2__static,ossl_x25519,openssl,gcc,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_x25519__gcc__Os__dynamic,ossl_x25519,openssl,gcc,Os,dynamic,,AES CURVE25519,,,,
-ossl_x25519__gcc__Os__static,ossl_x25519,openssl,gcc,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_x25519__clang__O0__dynamic,ossl_x25519,openssl,clang,O0,dynamic,,AES CURVE25519,,,,
-ossl_x25519__clang__O0__static,ossl_x25519,openssl,clang,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_x25519__clang__O2__dynamic,ossl_x25519,openssl,clang,O2,dynamic,,AES CURVE25519,,,,
-ossl_x25519__clang__O2__static,ossl_x25519,openssl,clang,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-ossl_x25519__clang__Os__dynamic,ossl_x25519,openssl,clang,Os,dynamic,,AES CURVE25519,,,,
-ossl_x25519__clang__Os__static,ossl_x25519,openssl,clang,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
-sodium_chacha20poly1305__gcc__O0__dynamic,sodium_chacha20poly1305,sodium,gcc,O0,dynamic,,CHACHA20,,CHACHA20,,
-sodium_chacha20poly1305__gcc__O0__static,sodium_chacha20poly1305,sodium,gcc,O0,static,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_chacha20poly1305__gcc__O2__dynamic,sodium_chacha20poly1305,sodium,gcc,O2,dynamic,,CHACHA20,,CHACHA20,,
-sodium_chacha20poly1305__gcc__O2__static,sodium_chacha20poly1305,sodium,gcc,O2,static,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_chacha20poly1305__gcc__Os__dynamic,sodium_chacha20poly1305,sodium,gcc,Os,dynamic,,CHACHA20,,CHACHA20,,
-sodium_chacha20poly1305__gcc__Os__static,sodium_chacha20poly1305,sodium,gcc,Os,static,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_chacha20poly1305__clang__O0__dynamic,sodium_chacha20poly1305,sodium,clang,O0,dynamic,,CHACHA20,,CHACHA20,,
-sodium_chacha20poly1305__clang__O0__static,sodium_chacha20poly1305,sodium,clang,O0,static,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_chacha20poly1305__clang__O2__dynamic,sodium_chacha20poly1305,sodium,clang,O2,dynamic,,CHACHA20,,CHACHA20,,
-sodium_chacha20poly1305__clang__O2__static,sodium_chacha20poly1305,sodium,clang,O2,static,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_chacha20poly1305__clang__Os__dynamic,sodium_chacha20poly1305,sodium,clang,Os,dynamic,,CHACHA20,,CHACHA20,,
-sodium_chacha20poly1305__clang__Os__static,sodium_chacha20poly1305,sodium,clang,Os,static,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_sha256__gcc__O0__dynamic,sodium_sha256,sodium,gcc,O0,dynamic,,SHA256,,SHA256,,Big_Numbers3
-sodium_sha256__gcc__O0__static,sodium_sha256,sodium,gcc,O0,static,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
-sodium_sha256__gcc__O2__dynamic,sodium_sha256,sodium,gcc,O2,dynamic,,SHA256,,SHA256,,Big_Numbers3
-sodium_sha256__gcc__O2__static,sodium_sha256,sodium,gcc,O2,static,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
-sodium_sha256__gcc__Os__dynamic,sodium_sha256,sodium,gcc,Os,dynamic,,SHA256,,SHA256,,Big_Numbers3
-sodium_sha256__gcc__Os__static,sodium_sha256,sodium,gcc,Os,static,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
-sodium_sha256__clang__O0__dynamic,sodium_sha256,sodium,clang,O0,dynamic,,SHA256,,SHA256,,Big_Numbers3
-sodium_sha256__clang__O0__static,sodium_sha256,sodium,clang,O0,static,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
-sodium_sha256__clang__O2__dynamic,sodium_sha256,sodium,clang,O2,dynamic,,SHA256,,SHA256,,Big_Numbers3
-sodium_sha256__clang__O2__static,sodium_sha256,sodium,clang,O2,static,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
-sodium_sha256__clang__Os__dynamic,sodium_sha256,sodium,clang,Os,dynamic,,SHA256,,SHA256,,Big_Numbers3
-sodium_sha256__clang__Os__static,sodium_sha256,sodium,clang,Os,static,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
-sodium_ed25519__gcc__O0__dynamic,sodium_ed25519,sodium,gcc,O0,dynamic,,CURVE25519 SHA512,,CURVE25519 SHA512,,
-sodium_ed25519__gcc__O0__static,sodium_ed25519,sodium,gcc,O0,static,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
-sodium_ed25519__gcc__O2__dynamic,sodium_ed25519,sodium,gcc,O2,dynamic,,CURVE25519 SHA512,,CURVE25519 SHA512,,
-sodium_ed25519__gcc__O2__static,sodium_ed25519,sodium,gcc,O2,static,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
-sodium_ed25519__gcc__Os__dynamic,sodium_ed25519,sodium,gcc,Os,dynamic,,CURVE25519 SHA512,,CURVE25519 SHA512,,
-sodium_ed25519__gcc__Os__static,sodium_ed25519,sodium,gcc,Os,static,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
-sodium_ed25519__clang__O0__dynamic,sodium_ed25519,sodium,clang,O0,dynamic,,CURVE25519 SHA512,,CURVE25519 SHA512,,
-sodium_ed25519__clang__O0__static,sodium_ed25519,sodium,clang,O0,static,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
-sodium_ed25519__clang__O2__dynamic,sodium_ed25519,sodium,clang,O2,dynamic,,CURVE25519 SHA512,,CURVE25519 SHA512,,
-sodium_ed25519__clang__O2__static,sodium_ed25519,sodium,clang,O2,static,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
-sodium_ed25519__clang__Os__dynamic,sodium_ed25519,sodium,clang,Os,dynamic,,CURVE25519 SHA512,,CURVE25519 SHA512,,
-sodium_ed25519__clang__Os__static,sodium_ed25519,sodium,clang,Os,static,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
-sodium_aes256gcm__gcc__O0__dynamic,sodium_aes256gcm,sodium,gcc,O0,dynamic,,AES,,AES,,Big_Numbers1
-sodium_aes256gcm__gcc__O0__static,sodium_aes256gcm,sodium,gcc,O0,static,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_aes256gcm__gcc__O2__dynamic,sodium_aes256gcm,sodium,gcc,O2,dynamic,,AES,,AES,,Big_Numbers1
-sodium_aes256gcm__gcc__O2__static,sodium_aes256gcm,sodium,gcc,O2,static,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_aes256gcm__gcc__Os__dynamic,sodium_aes256gcm,sodium,gcc,Os,dynamic,,AES,,AES,,Big_Numbers1
-sodium_aes256gcm__gcc__Os__static,sodium_aes256gcm,sodium,gcc,Os,static,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_aes256gcm__clang__O0__dynamic,sodium_aes256gcm,sodium,clang,O0,dynamic,,AES,,AES,,Big_Numbers1
-sodium_aes256gcm__clang__O0__static,sodium_aes256gcm,sodium,clang,O0,static,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_aes256gcm__clang__O2__dynamic,sodium_aes256gcm,sodium,clang,O2,dynamic,,AES,,AES,,Big_Numbers1
-sodium_aes256gcm__clang__O2__static,sodium_aes256gcm,sodium,clang,O2,static,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-sodium_aes256gcm__clang__Os__dynamic,sodium_aes256gcm,sodium,clang,Os,dynamic,,AES,,AES,,Big_Numbers1
-sodium_aes256gcm__clang__Os__static,sodium_aes256gcm,sodium,clang,Os,static,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
-mbed_aes128cbc__gcc__O0__dynamic,mbed_aes128cbc,mbedtls,gcc,O0,dynamic,,AES,,AES,,Big_Numbers1
-mbed_aes128cbc__gcc__O0__static,mbed_aes128cbc,mbedtls,gcc,O0,static,AES,AES,,AES,,Big_Numbers1 Big_Numbers3
-mbed_aes128cbc__gcc__O2__dynamic,mbed_aes128cbc,mbedtls,gcc,O2,dynamic,,AES,,AES,,Big_Numbers1
-mbed_aes128cbc__gcc__O2__static,mbed_aes128cbc,mbedtls,gcc,O2,static,AES,AES,,AES,,Big_Numbers1 Big_Numbers3
-mbed_aes128cbc__gcc__Os__dynamic,mbed_aes128cbc,mbedtls,gcc,Os,dynamic,,AES,,AES,,Big_Numbers1
-mbed_aes128cbc__gcc__Os__static,mbed_aes128cbc,mbedtls,gcc,Os,static,AES,AES,,AES,,Big_Numbers1 Big_Numbers3
-mbed_aes128cbc__clang__O0__dynamic,mbed_aes128cbc,mbedtls,clang,O0,dynamic,,AES,,AES,,Big_Numbers1
-mbed_aes128cbc__clang__O0__static,mbed_aes128cbc,mbedtls,clang,O0,static,AES,AES,,AES,,Big_Numbers1 Big_Numbers3
-mbed_aes128cbc__clang__O2__dynamic,mbed_aes128cbc,mbedtls,clang,O2,dynamic,,AES,,AES,,Big_Numbers1
-mbed_aes128cbc__clang__O2__static,mbed_aes128cbc,mbedtls,clang,O2,static,AES,AES,,AES,,Big_Numbers1 Big_Numbers3
-mbed_aes128cbc__clang__Os__dynamic,mbed_aes128cbc,mbedtls,clang,Os,dynamic,,AES,,AES,,Big_Numbers1
-mbed_aes128cbc__clang__Os__static,mbed_aes128cbc,mbedtls,clang,Os,static,AES,AES,,AES,,Big_Numbers1 Big_Numbers3
-mbed_sha256__gcc__O0__dynamic,mbed_sha256,mbedtls,gcc,O0,dynamic,,SHA256,,SHA256,,Big_Numbers3
-mbed_sha256__gcc__O0__static,mbed_sha256,mbedtls,gcc,O0,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-mbed_sha256__gcc__O2__dynamic,mbed_sha256,mbedtls,gcc,O2,dynamic,,SHA256,,SHA256,,Big_Numbers3
-mbed_sha256__gcc__O2__static,mbed_sha256,mbedtls,gcc,O2,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-mbed_sha256__gcc__Os__dynamic,mbed_sha256,mbedtls,gcc,Os,dynamic,,SHA256,,SHA256,,Big_Numbers3
-mbed_sha256__gcc__Os__static,mbed_sha256,mbedtls,gcc,Os,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-mbed_sha256__clang__O0__dynamic,mbed_sha256,mbedtls,clang,O0,dynamic,,SHA256,,SHA256,,Big_Numbers3
-mbed_sha256__clang__O0__static,mbed_sha256,mbedtls,clang,O0,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-mbed_sha256__clang__O2__dynamic,mbed_sha256,mbedtls,clang,O2,dynamic,,SHA256,,SHA256,,Big_Numbers3
-mbed_sha256__clang__O2__static,mbed_sha256,mbedtls,clang,O2,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-mbed_sha256__clang__Os__dynamic,mbed_sha256,mbedtls,clang,Os,dynamic,,SHA256,,SHA256,,Big_Numbers3
-mbed_sha256__clang__Os__static,mbed_sha256,mbedtls,clang,Os,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-mbed_rsa2048_sign__gcc__O0__dynamic,mbed_rsa2048_sign,mbedtls,gcc,O0,dynamic,,AES RSA SHA256 SHA512,,RSA SHA256,,
-mbed_rsa2048_sign__gcc__O0__static,mbed_rsa2048_sign,mbedtls,gcc,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_rsa2048_sign__gcc__O2__dynamic,mbed_rsa2048_sign,mbedtls,gcc,O2,dynamic,,AES RSA SHA256 SHA512,,RSA SHA256,,
-mbed_rsa2048_sign__gcc__O2__static,mbed_rsa2048_sign,mbedtls,gcc,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_rsa2048_sign__gcc__Os__dynamic,mbed_rsa2048_sign,mbedtls,gcc,Os,dynamic,,AES RSA SHA256 SHA512,,RSA SHA256,,
-mbed_rsa2048_sign__gcc__Os__static,mbed_rsa2048_sign,mbedtls,gcc,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_rsa2048_sign__clang__O0__dynamic,mbed_rsa2048_sign,mbedtls,clang,O0,dynamic,,AES RSA SHA256 SHA512,,RSA SHA256,,
-mbed_rsa2048_sign__clang__O0__static,mbed_rsa2048_sign,mbedtls,clang,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_rsa2048_sign__clang__O2__dynamic,mbed_rsa2048_sign,mbedtls,clang,O2,dynamic,,AES RSA SHA256 SHA512,,RSA SHA256,,
-mbed_rsa2048_sign__clang__O2__static,mbed_rsa2048_sign,mbedtls,clang,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_rsa2048_sign__clang__Os__dynamic,mbed_rsa2048_sign,mbedtls,clang,Os,dynamic,,AES RSA SHA256 SHA512,,RSA SHA256,,
-mbed_rsa2048_sign__clang__Os__static,mbed_rsa2048_sign,mbedtls,clang,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_ecdsa_p256__gcc__O0__dynamic,mbed_ecdsa_p256,mbedtls,gcc,O0,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-mbed_ecdsa_p256__gcc__O0__static,mbed_ecdsa_p256,mbedtls,gcc,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_ecdsa_p256__gcc__O2__dynamic,mbed_ecdsa_p256,mbedtls,gcc,O2,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-mbed_ecdsa_p256__gcc__O2__static,mbed_ecdsa_p256,mbedtls,gcc,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_ecdsa_p256__gcc__Os__dynamic,mbed_ecdsa_p256,mbedtls,gcc,Os,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-mbed_ecdsa_p256__gcc__Os__static,mbed_ecdsa_p256,mbedtls,gcc,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_ecdsa_p256__clang__O0__dynamic,mbed_ecdsa_p256,mbedtls,clang,O0,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-mbed_ecdsa_p256__clang__O0__static,mbed_ecdsa_p256,mbedtls,clang,O0,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_ecdsa_p256__clang__O2__dynamic,mbed_ecdsa_p256,mbedtls,clang,O2,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-mbed_ecdsa_p256__clang__O2__static,mbed_ecdsa_p256,mbedtls,clang,O2,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-mbed_ecdsa_p256__clang__Os__dynamic,mbed_ecdsa_p256,mbedtls,clang,Os,dynamic,,AES P256 SHA256 SHA512,,SHA256,,
-mbed_ecdsa_p256__clang__Os__static,mbed_ecdsa_p256,mbedtls,clang,Os,static,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
-bear_aes_ct_cbc__gcc__O0__dynamic,bear_aes_ct_cbc,bearssl,gcc,O0,dynamic,,AES,,AES,,Big_Numbers1
-bear_aes_ct_cbc__gcc__O0__static,bear_aes_ct_cbc,bearssl,gcc,O0,static,AES,AES,,,,Big_Numbers1
-bear_aes_ct_cbc__gcc__O2__dynamic,bear_aes_ct_cbc,bearssl,gcc,O2,dynamic,,AES,,AES,,Big_Numbers1
-bear_aes_ct_cbc__gcc__O2__static,bear_aes_ct_cbc,bearssl,gcc,O2,static,AES,AES,,,,Big_Numbers1
-bear_aes_ct_cbc__gcc__Os__dynamic,bear_aes_ct_cbc,bearssl,gcc,Os,dynamic,,AES,,AES,,Big_Numbers1
-bear_aes_ct_cbc__gcc__Os__static,bear_aes_ct_cbc,bearssl,gcc,Os,static,AES,AES,,,,Big_Numbers1
-bear_aes_ct_cbc__clang__O0__dynamic,bear_aes_ct_cbc,bearssl,clang,O0,dynamic,,AES,,AES,,Big_Numbers1
-bear_aes_ct_cbc__clang__O0__static,bear_aes_ct_cbc,bearssl,clang,O0,static,AES,AES,,,,Big_Numbers1
-bear_aes_ct_cbc__clang__O2__dynamic,bear_aes_ct_cbc,bearssl,clang,O2,dynamic,,AES,,AES,,Big_Numbers1
-bear_aes_ct_cbc__clang__O2__static,bear_aes_ct_cbc,bearssl,clang,O2,static,AES,AES,,,,Big_Numbers1
-bear_aes_ct_cbc__clang__Os__dynamic,bear_aes_ct_cbc,bearssl,clang,Os,dynamic,,AES,,AES,,Big_Numbers1
-bear_aes_ct_cbc__clang__Os__static,bear_aes_ct_cbc,bearssl,clang,Os,static,AES,AES,,,,Big_Numbers1
-bear_sha256__gcc__O0__dynamic,bear_sha256,bearssl,gcc,O0,dynamic,,SHA256,,SHA256,,Big_Numbers3
-bear_sha256__gcc__O0__static,bear_sha256,bearssl,gcc,O0,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-bear_sha256__gcc__O2__dynamic,bear_sha256,bearssl,gcc,O2,dynamic,,SHA256,,SHA256,,Big_Numbers3
-bear_sha256__gcc__O2__static,bear_sha256,bearssl,gcc,O2,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-bear_sha256__gcc__Os__dynamic,bear_sha256,bearssl,gcc,Os,dynamic,,SHA256,,SHA256,,Big_Numbers3
-bear_sha256__gcc__Os__static,bear_sha256,bearssl,gcc,Os,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-bear_sha256__clang__O0__dynamic,bear_sha256,bearssl,clang,O0,dynamic,,SHA256,,SHA256,,Big_Numbers3
-bear_sha256__clang__O0__static,bear_sha256,bearssl,clang,O0,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-bear_sha256__clang__O2__dynamic,bear_sha256,bearssl,clang,O2,dynamic,,SHA256,,SHA256,,Big_Numbers3
-bear_sha256__clang__O2__static,bear_sha256,bearssl,clang,O2,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
-bear_sha256__clang__Os__dynamic,bear_sha256,bearssl,clang,Os,dynamic,,SHA256,,SHA256,,Big_Numbers3
-bear_sha256__clang__Os__static,bear_sha256,bearssl,clang,Os,static,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+id,program,lib,compiler,opt,link,library_axes,present,used,pred_constants,pred_constants_hw,pred_full,pred_yara,yara_unmapped_rules
+ref_aes128__gcc__O0__dynamic,ref_aes128,none,gcc,O0,dynamic,True,AES,AES,AES,AES,AES,AES,
+ref_aes128__gcc__O0__static,ref_aes128,none,gcc,O0,static,True,AES,AES,AES,AES,AES,AES,Big_Numbers1
+ref_aes128__gcc__O2__dynamic,ref_aes128,none,gcc,O2,dynamic,True,AES,AES,AES,AES,AES,AES,
+ref_aes128__gcc__O2__static,ref_aes128,none,gcc,O2,static,True,AES,AES,AES,AES,AES,AES,Big_Numbers1
+ref_aes128__gcc__Os__dynamic,ref_aes128,none,gcc,Os,dynamic,True,AES,AES,AES,AES,AES,AES,
+ref_aes128__gcc__Os__static,ref_aes128,none,gcc,Os,static,True,AES,AES,AES,AES,AES,AES,Big_Numbers1
+ref_aes128__clang__O0__dynamic,ref_aes128,none,clang,O0,dynamic,True,AES,AES,AES,AES,AES,AES,
+ref_aes128__clang__O0__static,ref_aes128,none,clang,O0,static,True,AES,AES,AES,AES,AES,AES,Big_Numbers1
+ref_aes128__clang__O2__dynamic,ref_aes128,none,clang,O2,dynamic,True,AES,AES,AES,AES,AES,AES,
+ref_aes128__clang__O2__static,ref_aes128,none,clang,O2,static,True,AES,AES,AES,AES,AES,AES,Big_Numbers1
+ref_aes128__clang__Os__dynamic,ref_aes128,none,clang,Os,dynamic,True,AES,AES,AES,AES,AES,AES,
+ref_aes128__clang__Os__static,ref_aes128,none,clang,Os,static,True,AES,AES,AES,AES,AES,AES,Big_Numbers1
+ref_sha256__gcc__O0__dynamic,ref_sha256,none,gcc,O0,dynamic,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
+ref_sha256__gcc__O0__static,ref_sha256,none,gcc,O0,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+ref_sha256__gcc__O2__dynamic,ref_sha256,none,gcc,O2,dynamic,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
+ref_sha256__gcc__O2__static,ref_sha256,none,gcc,O2,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+ref_sha256__gcc__Os__dynamic,ref_sha256,none,gcc,Os,dynamic,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
+ref_sha256__gcc__Os__static,ref_sha256,none,gcc,Os,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+ref_sha256__clang__O0__dynamic,ref_sha256,none,clang,O0,dynamic,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
+ref_sha256__clang__O0__static,ref_sha256,none,clang,O0,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+ref_sha256__clang__O2__dynamic,ref_sha256,none,clang,O2,dynamic,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
+ref_sha256__clang__O2__static,ref_sha256,none,clang,O2,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+ref_sha256__clang__Os__dynamic,ref_sha256,none,clang,Os,dynamic,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers3
+ref_sha256__clang__Os__static,ref_sha256,none,clang,Os,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+ref_chacha20__gcc__O0__dynamic,ref_chacha20,none,gcc,O0,dynamic,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
+ref_chacha20__gcc__O0__static,ref_chacha20,none,gcc,O0,static,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
+ref_chacha20__gcc__O2__dynamic,ref_chacha20,none,gcc,O2,dynamic,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
+ref_chacha20__gcc__O2__static,ref_chacha20,none,gcc,O2,static,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
+ref_chacha20__gcc__Os__dynamic,ref_chacha20,none,gcc,Os,dynamic,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
+ref_chacha20__gcc__Os__static,ref_chacha20,none,gcc,Os,static,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
+ref_chacha20__clang__O0__dynamic,ref_chacha20,none,clang,O0,dynamic,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
+ref_chacha20__clang__O0__static,ref_chacha20,none,clang,O0,static,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,,Big_Numbers1
+ref_chacha20__clang__O2__dynamic,ref_chacha20,none,clang,O2,dynamic,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
+ref_chacha20__clang__O2__static,ref_chacha20,none,clang,O2,static,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
+ref_chacha20__clang__Os__dynamic,ref_chacha20,none,clang,Os,dynamic,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
+ref_chacha20__clang__Os__static,ref_chacha20,none,clang,Os,static,True,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers1
+trap_runtime_sbox__gcc__O0__dynamic,trap_runtime_sbox,none,gcc,O0,dynamic,True,AES,AES,,,,,
+trap_runtime_sbox__gcc__O0__static,trap_runtime_sbox,none,gcc,O0,static,True,AES,AES,,,,,Big_Numbers1
+trap_runtime_sbox__gcc__O2__dynamic,trap_runtime_sbox,none,gcc,O2,dynamic,True,AES,AES,,,,,
+trap_runtime_sbox__gcc__O2__static,trap_runtime_sbox,none,gcc,O2,static,True,AES,AES,,,,,Big_Numbers1
+trap_runtime_sbox__gcc__Os__dynamic,trap_runtime_sbox,none,gcc,Os,dynamic,True,AES,AES,,,,,
+trap_runtime_sbox__gcc__Os__static,trap_runtime_sbox,none,gcc,Os,static,True,AES,AES,,,,,Big_Numbers1
+trap_runtime_sbox__clang__O0__dynamic,trap_runtime_sbox,none,clang,O0,dynamic,True,AES,AES,,,,,
+trap_runtime_sbox__clang__O0__static,trap_runtime_sbox,none,clang,O0,static,True,AES,AES,,,,,Big_Numbers1
+trap_runtime_sbox__clang__O2__dynamic,trap_runtime_sbox,none,clang,O2,dynamic,True,AES,AES,,,,,
+trap_runtime_sbox__clang__O2__static,trap_runtime_sbox,none,clang,O2,static,True,AES,AES,,,,,Big_Numbers1
+trap_runtime_sbox__clang__Os__dynamic,trap_runtime_sbox,none,clang,Os,dynamic,True,AES,AES,,,,,
+trap_runtime_sbox__clang__Os__static,trap_runtime_sbox,none,clang,Os,static,True,AES,AES,,,,,Big_Numbers1
+trap_xor_sbox__gcc__O0__dynamic,trap_xor_sbox,none,gcc,O0,dynamic,True,AES,AES,,,,,
+trap_xor_sbox__gcc__O0__static,trap_xor_sbox,none,gcc,O0,static,True,AES,AES,,,,,Big_Numbers1
+trap_xor_sbox__gcc__O2__dynamic,trap_xor_sbox,none,gcc,O2,dynamic,True,AES,AES,,,,,
+trap_xor_sbox__gcc__O2__static,trap_xor_sbox,none,gcc,O2,static,True,AES,AES,,,,,Big_Numbers1
+trap_xor_sbox__gcc__Os__dynamic,trap_xor_sbox,none,gcc,Os,dynamic,True,AES,AES,,,,,
+trap_xor_sbox__gcc__Os__static,trap_xor_sbox,none,gcc,Os,static,True,AES,AES,,,,,Big_Numbers1
+trap_xor_sbox__clang__O0__dynamic,trap_xor_sbox,none,clang,O0,dynamic,True,AES,AES,,,,,
+trap_xor_sbox__clang__O0__static,trap_xor_sbox,none,clang,O0,static,True,AES,AES,,,,,Big_Numbers1
+trap_xor_sbox__clang__O2__dynamic,trap_xor_sbox,none,clang,O2,dynamic,True,AES,AES,,,,,
+trap_xor_sbox__clang__O2__static,trap_xor_sbox,none,clang,O2,static,True,AES,AES,,,,,Big_Numbers1
+trap_xor_sbox__clang__Os__dynamic,trap_xor_sbox,none,clang,Os,dynamic,True,AES,AES,,,,,
+trap_xor_sbox__clang__Os__static,trap_xor_sbox,none,clang,Os,static,True,AES,AES,,,,,Big_Numbers1
+trap_dead_table__gcc__O0__dynamic,trap_dead_table,none,gcc,O0,dynamic,True,AES,,AES,AES,,AES,
+trap_dead_table__gcc__O0__static,trap_dead_table,none,gcc,O0,static,True,AES,,AES,AES,,AES,Big_Numbers1
+trap_dead_table__gcc__O2__dynamic,trap_dead_table,none,gcc,O2,dynamic,True,AES,,AES,AES,,AES,
+trap_dead_table__gcc__O2__static,trap_dead_table,none,gcc,O2,static,True,AES,,AES,AES,,AES,Big_Numbers1
+trap_dead_table__gcc__Os__dynamic,trap_dead_table,none,gcc,Os,dynamic,True,AES,,AES,AES,,AES,
+trap_dead_table__gcc__Os__static,trap_dead_table,none,gcc,Os,static,True,AES,,AES,AES,,AES,Big_Numbers1
+trap_dead_table__clang__O0__dynamic,trap_dead_table,none,clang,O0,dynamic,True,AES,,AES,AES,,AES,
+trap_dead_table__clang__O0__static,trap_dead_table,none,clang,O0,static,True,AES,,AES,AES,,AES,Big_Numbers1
+trap_dead_table__clang__O2__dynamic,trap_dead_table,none,clang,O2,dynamic,True,AES,,AES,AES,,AES,
+trap_dead_table__clang__O2__static,trap_dead_table,none,clang,O2,static,True,AES,,AES,AES,,AES,Big_Numbers1
+trap_dead_table__clang__Os__dynamic,trap_dead_table,none,clang,Os,dynamic,True,AES,,AES,AES,,AES,
+trap_dead_table__clang__Os__static,trap_dead_table,none,clang,Os,static,True,AES,,AES,AES,,AES,Big_Numbers1
+trap_dead_sha256__gcc__O0__dynamic,trap_dead_sha256,none,gcc,O0,dynamic,True,SHA256,,SHA256,SHA256,,,
+trap_dead_sha256__gcc__O0__static,trap_dead_sha256,none,gcc,O0,static,True,SHA256,,SHA256,SHA256,,,Big_Numbers1
+trap_dead_sha256__gcc__O2__dynamic,trap_dead_sha256,none,gcc,O2,dynamic,True,SHA256,,SHA256,SHA256,,,
+trap_dead_sha256__gcc__O2__static,trap_dead_sha256,none,gcc,O2,static,True,SHA256,,SHA256,SHA256,,,Big_Numbers1
+trap_dead_sha256__gcc__Os__dynamic,trap_dead_sha256,none,gcc,Os,dynamic,True,SHA256,,SHA256,SHA256,,,
+trap_dead_sha256__gcc__Os__static,trap_dead_sha256,none,gcc,Os,static,True,SHA256,,SHA256,SHA256,,,Big_Numbers1
+trap_dead_sha256__clang__O0__dynamic,trap_dead_sha256,none,clang,O0,dynamic,True,SHA256,,SHA256,SHA256,,,
+trap_dead_sha256__clang__O0__static,trap_dead_sha256,none,clang,O0,static,True,SHA256,,SHA256,SHA256,,,Big_Numbers1
+trap_dead_sha256__clang__O2__dynamic,trap_dead_sha256,none,clang,O2,dynamic,True,SHA256,,SHA256,SHA256,,,
+trap_dead_sha256__clang__O2__static,trap_dead_sha256,none,clang,O2,static,True,SHA256,,SHA256,SHA256,,,Big_Numbers1
+trap_dead_sha256__clang__Os__dynamic,trap_dead_sha256,none,clang,Os,dynamic,True,SHA256,,SHA256,SHA256,,,
+trap_dead_sha256__clang__Os__static,trap_dead_sha256,none,clang,Os,static,True,SHA256,,SHA256,SHA256,,,Big_Numbers1
+trap_aesni__gcc__O0__dynamic,trap_aesni,none,gcc,O0,dynamic,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__gcc__O0__static,trap_aesni,none,gcc,O0,static,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__gcc__O2__dynamic,trap_aesni,none,gcc,O2,dynamic,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__gcc__O2__static,trap_aesni,none,gcc,O2,static,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__gcc__Os__dynamic,trap_aesni,none,gcc,Os,dynamic,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__gcc__Os__static,trap_aesni,none,gcc,Os,static,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__clang__O0__dynamic,trap_aesni,none,clang,O0,dynamic,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__clang__O0__static,trap_aesni,none,clang,O0,static,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__clang__O2__dynamic,trap_aesni,none,clang,O2,dynamic,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__clang__O2__static,trap_aesni,none,clang,O2,static,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__clang__Os__dynamic,trap_aesni,none,clang,Os,dynamic,True,AES,AES,,AES,AES,,Big_Numbers1
+trap_aesni__clang__Os__static,trap_aesni,none,clang,Os,static,True,AES,AES,,AES,AES,,Big_Numbers1
+neg_none__gcc__O0__dynamic,neg_none,none,gcc,O0,dynamic,True,,,,,,,
+neg_none__gcc__O0__static,neg_none,none,gcc,O0,static,True,,,,,,,Big_Numbers1
+neg_none__gcc__O2__dynamic,neg_none,none,gcc,O2,dynamic,True,,,,,,,
+neg_none__gcc__O2__static,neg_none,none,gcc,O2,static,True,,,,,,,Big_Numbers1
+neg_none__gcc__Os__dynamic,neg_none,none,gcc,Os,dynamic,True,,,,,,,
+neg_none__gcc__Os__static,neg_none,none,gcc,Os,static,True,,,,,,,Big_Numbers1
+neg_none__clang__O0__dynamic,neg_none,none,clang,O0,dynamic,True,,,,,,,
+neg_none__clang__O0__static,neg_none,none,clang,O0,static,True,,,,,,,Big_Numbers1
+neg_none__clang__O2__dynamic,neg_none,none,clang,O2,dynamic,True,,,,,,,
+neg_none__clang__O2__static,neg_none,none,clang,O2,static,True,,,,,,,Big_Numbers1
+neg_none__clang__Os__dynamic,neg_none,none,clang,Os,dynamic,True,,,,,,,
+neg_none__clang__Os__static,neg_none,none,clang,Os,static,True,,,,,,,Big_Numbers1
+neg_crc32_bitwise__gcc__O0__dynamic,neg_crc32_bitwise,none,gcc,O0,dynamic,True,CRC32,CRC32,,,,,
+neg_crc32_bitwise__gcc__O0__static,neg_crc32_bitwise,none,gcc,O0,static,True,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_bitwise__gcc__O2__dynamic,neg_crc32_bitwise,none,gcc,O2,dynamic,True,CRC32,CRC32,,,,,
+neg_crc32_bitwise__gcc__O2__static,neg_crc32_bitwise,none,gcc,O2,static,True,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_bitwise__gcc__Os__dynamic,neg_crc32_bitwise,none,gcc,Os,dynamic,True,CRC32,CRC32,,,,,
+neg_crc32_bitwise__gcc__Os__static,neg_crc32_bitwise,none,gcc,Os,static,True,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_bitwise__clang__O0__dynamic,neg_crc32_bitwise,none,clang,O0,dynamic,True,CRC32,CRC32,,,,,
+neg_crc32_bitwise__clang__O0__static,neg_crc32_bitwise,none,clang,O0,static,True,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_bitwise__clang__O2__dynamic,neg_crc32_bitwise,none,clang,O2,dynamic,True,CRC32,CRC32,,,,,
+neg_crc32_bitwise__clang__O2__static,neg_crc32_bitwise,none,clang,O2,static,True,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_bitwise__clang__Os__dynamic,neg_crc32_bitwise,none,clang,Os,dynamic,True,CRC32,CRC32,,,,,
+neg_crc32_bitwise__clang__Os__static,neg_crc32_bitwise,none,clang,Os,static,True,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_zlib__gcc__O0__dynamic,neg_crc32_zlib,zlib,gcc,O0,dynamic,False,,CRC32,,,,,
+neg_crc32_zlib__gcc__O0__static,neg_crc32_zlib,zlib,gcc,O0,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_zlib__gcc__O2__dynamic,neg_crc32_zlib,zlib,gcc,O2,dynamic,False,,CRC32,,,,,
+neg_crc32_zlib__gcc__O2__static,neg_crc32_zlib,zlib,gcc,O2,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_zlib__gcc__Os__dynamic,neg_crc32_zlib,zlib,gcc,Os,dynamic,False,,CRC32,,,,,
+neg_crc32_zlib__gcc__Os__static,neg_crc32_zlib,zlib,gcc,Os,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_zlib__clang__O0__dynamic,neg_crc32_zlib,zlib,clang,O0,dynamic,False,,CRC32,,,,,
+neg_crc32_zlib__clang__O0__static,neg_crc32_zlib,zlib,clang,O0,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_zlib__clang__O2__dynamic,neg_crc32_zlib,zlib,clang,O2,dynamic,False,,CRC32,,,,,
+neg_crc32_zlib__clang__O2__static,neg_crc32_zlib,zlib,clang,O2,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_crc32_zlib__clang__Os__dynamic,neg_crc32_zlib,zlib,clang,Os,dynamic,False,,CRC32,,,,,
+neg_crc32_zlib__clang__Os__static,neg_crc32_zlib,zlib,clang,Os,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_sqlite__gcc__O0__dynamic,neg_sqlite,sqlite,gcc,O0,dynamic,False,,,,,,,
+neg_sqlite__gcc__O0__static,neg_sqlite,sqlite,gcc,O0,static,False,CHACHA20,,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers0 Big_Numbers1 Big_Numbers3
+neg_sqlite__gcc__O2__dynamic,neg_sqlite,sqlite,gcc,O2,dynamic,False,,,,,,,
+neg_sqlite__gcc__O2__static,neg_sqlite,sqlite,gcc,O2,static,False,CHACHA20,,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers0 Big_Numbers1 Big_Numbers3
+neg_sqlite__gcc__Os__dynamic,neg_sqlite,sqlite,gcc,Os,dynamic,False,,,,,,,
+neg_sqlite__gcc__Os__static,neg_sqlite,sqlite,gcc,Os,static,False,CHACHA20,,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers0 Big_Numbers1 Big_Numbers3
+neg_sqlite__clang__O0__dynamic,neg_sqlite,sqlite,clang,O0,dynamic,False,,,,,,,
+neg_sqlite__clang__O0__static,neg_sqlite,sqlite,clang,O0,static,False,CHACHA20,,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers0 Big_Numbers1 Big_Numbers3
+neg_sqlite__clang__O2__dynamic,neg_sqlite,sqlite,clang,O2,dynamic,False,,,,,,,
+neg_sqlite__clang__O2__static,neg_sqlite,sqlite,clang,O2,static,False,CHACHA20,,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers0 Big_Numbers1 Big_Numbers3
+neg_sqlite__clang__Os__dynamic,neg_sqlite,sqlite,clang,Os,dynamic,False,,,,,,,
+neg_sqlite__clang__Os__static,neg_sqlite,sqlite,clang,Os,static,False,CHACHA20,,CHACHA20,CHACHA20,CHACHA20,CHACHA20,Big_Numbers0 Big_Numbers1 Big_Numbers3
+neg_png__gcc__O0__dynamic,neg_png,png,gcc,O0,dynamic,False,,CRC32,,,,,
+neg_png__gcc__O0__static,neg_png,png,gcc,O0,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_png__gcc__O2__dynamic,neg_png,png,gcc,O2,dynamic,False,,CRC32,,,,,
+neg_png__gcc__O2__static,neg_png,png,gcc,O2,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_png__gcc__Os__dynamic,neg_png,png,gcc,Os,dynamic,False,,CRC32,,,,,
+neg_png__gcc__Os__static,neg_png,png,gcc,Os,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_png__clang__O0__dynamic,neg_png,png,clang,O0,dynamic,False,,CRC32,,,,,
+neg_png__clang__O0__static,neg_png,png,clang,O0,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_png__clang__O2__dynamic,neg_png,png,clang,O2,dynamic,False,,CRC32,,,,,
+neg_png__clang__O2__static,neg_png,png,clang,O2,static,False,CRC32,CRC32,,,,,Big_Numbers1
+neg_png__clang__Os__dynamic,neg_png,png,clang,Os,dynamic,False,,CRC32,,,,,
+neg_png__clang__Os__static,neg_png,png,clang,Os,static,False,CRC32,CRC32,,,,,Big_Numbers1
+ossl_aes256gcm__gcc__O0__dynamic,ossl_aes256gcm,openssl,gcc,O0,dynamic,False,,AES,,,AES,,Big_Numbers1
+ossl_aes256gcm__gcc__O0__static,ossl_aes256gcm,openssl,gcc,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_aes256gcm__gcc__O2__dynamic,ossl_aes256gcm,openssl,gcc,O2,dynamic,False,,AES,,,AES,,Big_Numbers1
+ossl_aes256gcm__gcc__O2__static,ossl_aes256gcm,openssl,gcc,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_aes256gcm__gcc__Os__dynamic,ossl_aes256gcm,openssl,gcc,Os,dynamic,False,,AES,,,AES,,Big_Numbers1
+ossl_aes256gcm__gcc__Os__static,ossl_aes256gcm,openssl,gcc,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_aes256gcm__clang__O0__dynamic,ossl_aes256gcm,openssl,clang,O0,dynamic,False,,AES,,,AES,,Big_Numbers1
+ossl_aes256gcm__clang__O0__static,ossl_aes256gcm,openssl,clang,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_aes256gcm__clang__O2__dynamic,ossl_aes256gcm,openssl,clang,O2,dynamic,False,,AES,,,AES,,Big_Numbers1
+ossl_aes256gcm__clang__O2__static,ossl_aes256gcm,openssl,clang,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_aes256gcm__clang__Os__dynamic,ossl_aes256gcm,openssl,clang,Os,dynamic,False,,AES,,,AES,,Big_Numbers1
+ossl_aes256gcm__clang__Os__static,ossl_aes256gcm,openssl,clang,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha256__gcc__O0__dynamic,ossl_sha256,openssl,gcc,O0,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+ossl_sha256__gcc__O0__static,ossl_sha256,openssl,gcc,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha256__gcc__O2__dynamic,ossl_sha256,openssl,gcc,O2,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+ossl_sha256__gcc__O2__static,ossl_sha256,openssl,gcc,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha256__gcc__Os__dynamic,ossl_sha256,openssl,gcc,Os,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+ossl_sha256__gcc__Os__static,ossl_sha256,openssl,gcc,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha256__clang__O0__dynamic,ossl_sha256,openssl,clang,O0,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+ossl_sha256__clang__O0__static,ossl_sha256,openssl,clang,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha256__clang__O2__dynamic,ossl_sha256,openssl,clang,O2,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+ossl_sha256__clang__O2__static,ossl_sha256,openssl,clang,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha256__clang__Os__dynamic,ossl_sha256,openssl,clang,Os,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+ossl_sha256__clang__Os__static,ossl_sha256,openssl,clang,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha512__gcc__O0__dynamic,ossl_sha512,openssl,gcc,O0,dynamic,False,,SHA512,,,SHA512,,Big_Numbers3 Big_Numbers4
+ossl_sha512__gcc__O0__static,ossl_sha512,openssl,gcc,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha512__gcc__O2__dynamic,ossl_sha512,openssl,gcc,O2,dynamic,False,,SHA512,,,SHA512,,Big_Numbers3 Big_Numbers4
+ossl_sha512__gcc__O2__static,ossl_sha512,openssl,gcc,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha512__gcc__Os__dynamic,ossl_sha512,openssl,gcc,Os,dynamic,False,,SHA512,,,SHA512,,Big_Numbers3 Big_Numbers4
+ossl_sha512__gcc__Os__static,ossl_sha512,openssl,gcc,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha512__clang__O0__dynamic,ossl_sha512,openssl,clang,O0,dynamic,False,,SHA512,,,SHA512,,Big_Numbers3 Big_Numbers4
+ossl_sha512__clang__O0__static,ossl_sha512,openssl,clang,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha512__clang__O2__dynamic,ossl_sha512,openssl,clang,O2,dynamic,False,,SHA512,,,SHA512,,Big_Numbers3 Big_Numbers4
+ossl_sha512__clang__O2__static,ossl_sha512,openssl,clang,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_sha512__clang__Os__dynamic,ossl_sha512,openssl,clang,Os,dynamic,False,,SHA512,,,SHA512,,Big_Numbers3 Big_Numbers4
+ossl_sha512__clang__Os__static,ossl_sha512,openssl,clang,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 Big_Numbers3 Big_Numbers4 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_chacha20poly1305__gcc__O0__dynamic,ossl_chacha20poly1305,openssl,gcc,O0,dynamic,False,,CHACHA20,,,CHACHA20,,
+ossl_chacha20poly1305__gcc__O0__static,ossl_chacha20poly1305,openssl,gcc,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_chacha20poly1305__gcc__O2__dynamic,ossl_chacha20poly1305,openssl,gcc,O2,dynamic,False,,CHACHA20,,,CHACHA20,,
+ossl_chacha20poly1305__gcc__O2__static,ossl_chacha20poly1305,openssl,gcc,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_chacha20poly1305__gcc__Os__dynamic,ossl_chacha20poly1305,openssl,gcc,Os,dynamic,False,,CHACHA20,,,CHACHA20,,
+ossl_chacha20poly1305__gcc__Os__static,ossl_chacha20poly1305,openssl,gcc,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_chacha20poly1305__clang__O0__dynamic,ossl_chacha20poly1305,openssl,clang,O0,dynamic,False,,CHACHA20,,,CHACHA20,,
+ossl_chacha20poly1305__clang__O0__static,ossl_chacha20poly1305,openssl,clang,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_chacha20poly1305__clang__O2__dynamic,ossl_chacha20poly1305,openssl,clang,O2,dynamic,False,,CHACHA20,,,CHACHA20,,
+ossl_chacha20poly1305__clang__O2__static,ossl_chacha20poly1305,openssl,clang,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_chacha20poly1305__clang__Os__dynamic,ossl_chacha20poly1305,openssl,clang,Os,dynamic,False,,CHACHA20,,,CHACHA20,,
+ossl_chacha20poly1305__clang__Os__static,ossl_chacha20poly1305,openssl,clang,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,CHACHA20,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_rsa2048_sign__gcc__O0__dynamic,ossl_rsa2048_sign,openssl,gcc,O0,dynamic,False,,AES RSA SHA256,,,RSA SHA256,,
+ossl_rsa2048_sign__gcc__O0__static,ossl_rsa2048_sign,openssl,gcc,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_rsa2048_sign__gcc__O2__dynamic,ossl_rsa2048_sign,openssl,gcc,O2,dynamic,False,,AES RSA SHA256,,,RSA SHA256,,
+ossl_rsa2048_sign__gcc__O2__static,ossl_rsa2048_sign,openssl,gcc,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_rsa2048_sign__gcc__Os__dynamic,ossl_rsa2048_sign,openssl,gcc,Os,dynamic,False,,AES RSA SHA256,,,RSA SHA256,,
+ossl_rsa2048_sign__gcc__Os__static,ossl_rsa2048_sign,openssl,gcc,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_rsa2048_sign__clang__O0__dynamic,ossl_rsa2048_sign,openssl,clang,O0,dynamic,False,,AES RSA SHA256,,,RSA SHA256,,
+ossl_rsa2048_sign__clang__O0__static,ossl_rsa2048_sign,openssl,clang,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_rsa2048_sign__clang__O2__dynamic,ossl_rsa2048_sign,openssl,clang,O2,dynamic,False,,AES RSA SHA256,,,RSA SHA256,,
+ossl_rsa2048_sign__clang__O2__static,ossl_rsa2048_sign,openssl,clang,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_rsa2048_sign__clang__Os__dynamic,ossl_rsa2048_sign,openssl,clang,Os,dynamic,False,,AES RSA SHA256,,,RSA SHA256,,
+ossl_rsa2048_sign__clang__Os__static,ossl_rsa2048_sign,openssl,clang,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_ecdsa_p256__gcc__O0__dynamic,ossl_ecdsa_p256,openssl,gcc,O0,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+ossl_ecdsa_p256__gcc__O0__static,ossl_ecdsa_p256,openssl,gcc,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_ecdsa_p256__gcc__O2__dynamic,ossl_ecdsa_p256,openssl,gcc,O2,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+ossl_ecdsa_p256__gcc__O2__static,ossl_ecdsa_p256,openssl,gcc,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_ecdsa_p256__gcc__Os__dynamic,ossl_ecdsa_p256,openssl,gcc,Os,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+ossl_ecdsa_p256__gcc__Os__static,ossl_ecdsa_p256,openssl,gcc,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_ecdsa_p256__clang__O0__dynamic,ossl_ecdsa_p256,openssl,clang,O0,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+ossl_ecdsa_p256__clang__O0__static,ossl_ecdsa_p256,openssl,clang,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_ecdsa_p256__clang__O2__dynamic,ossl_ecdsa_p256,openssl,clang,O2,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+ossl_ecdsa_p256__clang__O2__static,ossl_ecdsa_p256,openssl,clang,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_ecdsa_p256__clang__Os__dynamic,ossl_ecdsa_p256,openssl,clang,Os,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+ossl_ecdsa_p256__clang__Os__static,ossl_ecdsa_p256,openssl,clang,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_x25519__gcc__O0__dynamic,ossl_x25519,openssl,gcc,O0,dynamic,False,,AES CURVE25519,,,,,
+ossl_x25519__gcc__O0__static,ossl_x25519,openssl,gcc,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_x25519__gcc__O2__dynamic,ossl_x25519,openssl,gcc,O2,dynamic,False,,AES CURVE25519,,,,,
+ossl_x25519__gcc__O2__static,ossl_x25519,openssl,gcc,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_x25519__gcc__Os__dynamic,ossl_x25519,openssl,gcc,Os,dynamic,False,,AES CURVE25519,,,,,
+ossl_x25519__gcc__Os__static,ossl_x25519,openssl,gcc,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_x25519__clang__O0__dynamic,ossl_x25519,openssl,clang,O0,dynamic,False,,AES CURVE25519,,,,,
+ossl_x25519__clang__O0__static,ossl_x25519,openssl,clang,O0,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_x25519__clang__O2__dynamic,ossl_x25519,openssl,clang,O2,dynamic,False,,AES CURVE25519,,,,,
+ossl_x25519__clang__O2__static,ossl_x25519,openssl,clang,O2,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+ossl_x25519__clang__Os__dynamic,ossl_x25519,openssl,clang,Os,dynamic,False,,AES CURVE25519,,,,,
+ossl_x25519__clang__Os__static,ossl_x25519,openssl,clang,Os,static,False,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CURVE25519,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 RSA SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,BASE64_table BLOWFISH_Constants Big_Numbers1 DES_Long RIPEMD160_Constants TEA_DELTA WHIRLPOOL_Constants
+sodium_chacha20poly1305__gcc__O0__dynamic,sodium_chacha20poly1305,sodium,gcc,O0,dynamic,False,,CHACHA20,,,CHACHA20,,
+sodium_chacha20poly1305__gcc__O0__static,sodium_chacha20poly1305,sodium,gcc,O0,static,False,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_chacha20poly1305__gcc__O2__dynamic,sodium_chacha20poly1305,sodium,gcc,O2,dynamic,False,,CHACHA20,,,CHACHA20,,
+sodium_chacha20poly1305__gcc__O2__static,sodium_chacha20poly1305,sodium,gcc,O2,static,False,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_chacha20poly1305__gcc__Os__dynamic,sodium_chacha20poly1305,sodium,gcc,Os,dynamic,False,,CHACHA20,,,CHACHA20,,
+sodium_chacha20poly1305__gcc__Os__static,sodium_chacha20poly1305,sodium,gcc,Os,static,False,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_chacha20poly1305__clang__O0__dynamic,sodium_chacha20poly1305,sodium,clang,O0,dynamic,False,,CHACHA20,,,CHACHA20,,
+sodium_chacha20poly1305__clang__O0__static,sodium_chacha20poly1305,sodium,clang,O0,static,False,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_chacha20poly1305__clang__O2__dynamic,sodium_chacha20poly1305,sodium,clang,O2,dynamic,False,,CHACHA20,,,CHACHA20,,
+sodium_chacha20poly1305__clang__O2__static,sodium_chacha20poly1305,sodium,clang,O2,static,False,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_chacha20poly1305__clang__Os__dynamic,sodium_chacha20poly1305,sodium,clang,Os,dynamic,False,,CHACHA20,,,CHACHA20,,
+sodium_chacha20poly1305__clang__Os__static,sodium_chacha20poly1305,sodium,clang,Os,static,False,CHACHA20 CURVE25519,CHACHA20,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_sha256__gcc__O0__dynamic,sodium_sha256,sodium,gcc,O0,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+sodium_sha256__gcc__O0__static,sodium_sha256,sodium,gcc,O0,static,False,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
+sodium_sha256__gcc__O2__dynamic,sodium_sha256,sodium,gcc,O2,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+sodium_sha256__gcc__O2__static,sodium_sha256,sodium,gcc,O2,static,False,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
+sodium_sha256__gcc__Os__dynamic,sodium_sha256,sodium,gcc,Os,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+sodium_sha256__gcc__Os__static,sodium_sha256,sodium,gcc,Os,static,False,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
+sodium_sha256__clang__O0__dynamic,sodium_sha256,sodium,clang,O0,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+sodium_sha256__clang__O0__static,sodium_sha256,sodium,clang,O0,static,False,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
+sodium_sha256__clang__O2__dynamic,sodium_sha256,sodium,clang,O2,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+sodium_sha256__clang__O2__static,sodium_sha256,sodium,clang,O2,static,False,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
+sodium_sha256__clang__Os__dynamic,sodium_sha256,sodium,clang,Os,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+sodium_sha256__clang__Os__static,sodium_sha256,sodium,clang,Os,static,False,CHACHA20 CURVE25519 SHA256,SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 CURVE25519 SHA256,CHACHA20 SHA256,Big_Numbers1 Big_Numbers3
+sodium_ed25519__gcc__O0__dynamic,sodium_ed25519,sodium,gcc,O0,dynamic,False,,CURVE25519 SHA512,,,CURVE25519 SHA512,,
+sodium_ed25519__gcc__O0__static,sodium_ed25519,sodium,gcc,O0,static,False,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
+sodium_ed25519__gcc__O2__dynamic,sodium_ed25519,sodium,gcc,O2,dynamic,False,,CURVE25519 SHA512,,,CURVE25519 SHA512,,
+sodium_ed25519__gcc__O2__static,sodium_ed25519,sodium,gcc,O2,static,False,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
+sodium_ed25519__gcc__Os__dynamic,sodium_ed25519,sodium,gcc,Os,dynamic,False,,CURVE25519 SHA512,,,CURVE25519 SHA512,,
+sodium_ed25519__gcc__Os__static,sodium_ed25519,sodium,gcc,Os,static,False,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
+sodium_ed25519__clang__O0__dynamic,sodium_ed25519,sodium,clang,O0,dynamic,False,,CURVE25519 SHA512,,,CURVE25519 SHA512,,
+sodium_ed25519__clang__O0__static,sodium_ed25519,sodium,clang,O0,static,False,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
+sodium_ed25519__clang__O2__dynamic,sodium_ed25519,sodium,clang,O2,dynamic,False,,CURVE25519 SHA512,,,CURVE25519 SHA512,,
+sodium_ed25519__clang__O2__static,sodium_ed25519,sodium,clang,O2,static,False,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
+sodium_ed25519__clang__Os__dynamic,sodium_ed25519,sodium,clang,Os,dynamic,False,,CURVE25519 SHA512,,,CURVE25519 SHA512,,
+sodium_ed25519__clang__Os__static,sodium_ed25519,sodium,clang,Os,static,False,CHACHA20 CURVE25519 SHA512,CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 CURVE25519 SHA512,CHACHA20 SHA256 SHA512,Big_Numbers1
+sodium_aes256gcm__gcc__O0__dynamic,sodium_aes256gcm,sodium,gcc,O0,dynamic,False,,AES,,,AES,,Big_Numbers1
+sodium_aes256gcm__gcc__O0__static,sodium_aes256gcm,sodium,gcc,O0,static,False,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_aes256gcm__gcc__O2__dynamic,sodium_aes256gcm,sodium,gcc,O2,dynamic,False,,AES,,,AES,,Big_Numbers1
+sodium_aes256gcm__gcc__O2__static,sodium_aes256gcm,sodium,gcc,O2,static,False,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_aes256gcm__gcc__Os__dynamic,sodium_aes256gcm,sodium,gcc,Os,dynamic,False,,AES,,,AES,,Big_Numbers1
+sodium_aes256gcm__gcc__Os__static,sodium_aes256gcm,sodium,gcc,Os,static,False,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_aes256gcm__clang__O0__dynamic,sodium_aes256gcm,sodium,clang,O0,dynamic,False,,AES,,,AES,,Big_Numbers1
+sodium_aes256gcm__clang__O0__static,sodium_aes256gcm,sodium,clang,O0,static,False,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_aes256gcm__clang__O2__dynamic,sodium_aes256gcm,sodium,clang,O2,dynamic,False,,AES,,,AES,,Big_Numbers1
+sodium_aes256gcm__clang__O2__static,sodium_aes256gcm,sodium,clang,O2,static,False,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+sodium_aes256gcm__clang__Os__dynamic,sodium_aes256gcm,sodium,clang,Os,dynamic,False,,AES,,,AES,,Big_Numbers1
+sodium_aes256gcm__clang__Os__static,sodium_aes256gcm,sodium,clang,Os,static,False,AES CHACHA20 CURVE25519,AES,CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,AES CHACHA20 CURVE25519,CHACHA20 SHA256,Big_Numbers1
+mbed_aes128cbc__gcc__O0__dynamic,mbed_aes128cbc,mbedtls,gcc,O0,dynamic,False,,AES,,,AES,,Big_Numbers1
+mbed_aes128cbc__gcc__O0__static,mbed_aes128cbc,mbedtls,gcc,O0,static,True,AES,AES,,AES,AES,,Big_Numbers1 Big_Numbers3
+mbed_aes128cbc__gcc__O2__dynamic,mbed_aes128cbc,mbedtls,gcc,O2,dynamic,False,,AES,,,AES,,Big_Numbers1
+mbed_aes128cbc__gcc__O2__static,mbed_aes128cbc,mbedtls,gcc,O2,static,True,AES,AES,,AES,AES,,Big_Numbers1 Big_Numbers3
+mbed_aes128cbc__gcc__Os__dynamic,mbed_aes128cbc,mbedtls,gcc,Os,dynamic,False,,AES,,,AES,,Big_Numbers1
+mbed_aes128cbc__gcc__Os__static,mbed_aes128cbc,mbedtls,gcc,Os,static,True,AES,AES,,AES,AES,,Big_Numbers1 Big_Numbers3
+mbed_aes128cbc__clang__O0__dynamic,mbed_aes128cbc,mbedtls,clang,O0,dynamic,False,,AES,,,AES,,Big_Numbers1
+mbed_aes128cbc__clang__O0__static,mbed_aes128cbc,mbedtls,clang,O0,static,True,AES,AES,,AES,AES,,Big_Numbers1 Big_Numbers3
+mbed_aes128cbc__clang__O2__dynamic,mbed_aes128cbc,mbedtls,clang,O2,dynamic,False,,AES,,,AES,,Big_Numbers1
+mbed_aes128cbc__clang__O2__static,mbed_aes128cbc,mbedtls,clang,O2,static,True,AES,AES,,AES,AES,,Big_Numbers1 Big_Numbers3
+mbed_aes128cbc__clang__Os__dynamic,mbed_aes128cbc,mbedtls,clang,Os,dynamic,False,,AES,,,AES,,Big_Numbers1
+mbed_aes128cbc__clang__Os__static,mbed_aes128cbc,mbedtls,clang,Os,static,True,AES,AES,,AES,AES,,Big_Numbers1 Big_Numbers3
+mbed_sha256__gcc__O0__dynamic,mbed_sha256,mbedtls,gcc,O0,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+mbed_sha256__gcc__O0__static,mbed_sha256,mbedtls,gcc,O0,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+mbed_sha256__gcc__O2__dynamic,mbed_sha256,mbedtls,gcc,O2,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+mbed_sha256__gcc__O2__static,mbed_sha256,mbedtls,gcc,O2,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+mbed_sha256__gcc__Os__dynamic,mbed_sha256,mbedtls,gcc,Os,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+mbed_sha256__gcc__Os__static,mbed_sha256,mbedtls,gcc,Os,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,,Big_Numbers1 Big_Numbers3
+mbed_sha256__clang__O0__dynamic,mbed_sha256,mbedtls,clang,O0,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+mbed_sha256__clang__O0__static,mbed_sha256,mbedtls,clang,O0,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+mbed_sha256__clang__O2__dynamic,mbed_sha256,mbedtls,clang,O2,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+mbed_sha256__clang__O2__static,mbed_sha256,mbedtls,clang,O2,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+mbed_sha256__clang__Os__dynamic,mbed_sha256,mbedtls,clang,Os,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+mbed_sha256__clang__Os__static,mbed_sha256,mbedtls,clang,Os,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+mbed_rsa2048_sign__gcc__O0__dynamic,mbed_rsa2048_sign,mbedtls,gcc,O0,dynamic,False,,AES RSA SHA256 SHA512,,,RSA SHA256,,
+mbed_rsa2048_sign__gcc__O0__static,mbed_rsa2048_sign,mbedtls,gcc,O0,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
+mbed_rsa2048_sign__gcc__O2__dynamic,mbed_rsa2048_sign,mbedtls,gcc,O2,dynamic,False,,AES RSA SHA256 SHA512,,,RSA SHA256,,
+mbed_rsa2048_sign__gcc__O2__static,mbed_rsa2048_sign,mbedtls,gcc,O2,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
+mbed_rsa2048_sign__gcc__Os__dynamic,mbed_rsa2048_sign,mbedtls,gcc,Os,dynamic,False,,AES RSA SHA256 SHA512,,,RSA SHA256,,
+mbed_rsa2048_sign__gcc__Os__static,mbed_rsa2048_sign,mbedtls,gcc,Os,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox Prime_Constants_char RIPEMD160_Constants
+mbed_rsa2048_sign__clang__O0__dynamic,mbed_rsa2048_sign,mbedtls,clang,O0,dynamic,False,,AES RSA SHA256 SHA512,,,RSA SHA256,,
+mbed_rsa2048_sign__clang__O0__static,mbed_rsa2048_sign,mbedtls,clang,O0,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox Prime_Constants_char RIPEMD160_Constants
+mbed_rsa2048_sign__clang__O2__dynamic,mbed_rsa2048_sign,mbedtls,clang,O2,dynamic,False,,AES RSA SHA256 SHA512,,,RSA SHA256,,
+mbed_rsa2048_sign__clang__O2__static,mbed_rsa2048_sign,mbedtls,clang,O2,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox Prime_Constants_char RIPEMD160_Constants
+mbed_rsa2048_sign__clang__Os__dynamic,mbed_rsa2048_sign,mbedtls,clang,Os,dynamic,False,,AES RSA SHA256 SHA512,,,RSA SHA256,,
+mbed_rsa2048_sign__clang__Os__static,mbed_rsa2048_sign,mbedtls,clang,Os,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES RSA SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox Prime_Constants_char RIPEMD160_Constants
+mbed_ecdsa_p256__gcc__O0__dynamic,mbed_ecdsa_p256,mbedtls,gcc,O0,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+mbed_ecdsa_p256__gcc__O0__static,mbed_ecdsa_p256,mbedtls,gcc,O0,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
+mbed_ecdsa_p256__gcc__O2__dynamic,mbed_ecdsa_p256,mbedtls,gcc,O2,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+mbed_ecdsa_p256__gcc__O2__static,mbed_ecdsa_p256,mbedtls,gcc,O2,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox RIPEMD160_Constants
+mbed_ecdsa_p256__gcc__Os__dynamic,mbed_ecdsa_p256,mbedtls,gcc,Os,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+mbed_ecdsa_p256__gcc__Os__static,mbed_ecdsa_p256,mbedtls,gcc,Os,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox Prime_Constants_char RIPEMD160_Constants
+mbed_ecdsa_p256__clang__O0__dynamic,mbed_ecdsa_p256,mbedtls,clang,O0,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+mbed_ecdsa_p256__clang__O0__static,mbed_ecdsa_p256,mbedtls,clang,O0,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox Prime_Constants_char RIPEMD160_Constants
+mbed_ecdsa_p256__clang__O2__dynamic,mbed_ecdsa_p256,mbedtls,clang,O2,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+mbed_ecdsa_p256__clang__O2__static,mbed_ecdsa_p256,mbedtls,clang,O2,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox Prime_Constants_char RIPEMD160_Constants
+mbed_ecdsa_p256__clang__Os__dynamic,mbed_ecdsa_p256,mbedtls,clang,Os,dynamic,False,,AES P256 SHA256 SHA512,,,SHA256,,
+mbed_ecdsa_p256__clang__Os__static,mbed_ecdsa_p256,mbedtls,clang,Os,static,True,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES P256 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 CURVE25519 MD5 P256 P384 RSA SECP256K1 SHA1 SHA256 SHA512,AES CHACHA20 MD5 SHA1 SHA256 SHA512,Big_Numbers1 Big_Numbers2 Big_Numbers3 Big_Numbers4 Big_Numbers5 DES_sbox Prime_Constants_char RIPEMD160_Constants
+bear_aes_ct_cbc__gcc__O0__dynamic,bear_aes_ct_cbc,bearssl,gcc,O0,dynamic,False,,AES,,,AES,,Big_Numbers1
+bear_aes_ct_cbc__gcc__O0__static,bear_aes_ct_cbc,bearssl,gcc,O0,static,True,AES,AES,,,,,Big_Numbers1
+bear_aes_ct_cbc__gcc__O2__dynamic,bear_aes_ct_cbc,bearssl,gcc,O2,dynamic,False,,AES,,,AES,,Big_Numbers1
+bear_aes_ct_cbc__gcc__O2__static,bear_aes_ct_cbc,bearssl,gcc,O2,static,True,AES,AES,,,,,Big_Numbers1
+bear_aes_ct_cbc__gcc__Os__dynamic,bear_aes_ct_cbc,bearssl,gcc,Os,dynamic,False,,AES,,,AES,,Big_Numbers1
+bear_aes_ct_cbc__gcc__Os__static,bear_aes_ct_cbc,bearssl,gcc,Os,static,True,AES,AES,,,,,Big_Numbers1
+bear_aes_ct_cbc__clang__O0__dynamic,bear_aes_ct_cbc,bearssl,clang,O0,dynamic,False,,AES,,,AES,,Big_Numbers1
+bear_aes_ct_cbc__clang__O0__static,bear_aes_ct_cbc,bearssl,clang,O0,static,True,AES,AES,,,,,Big_Numbers1
+bear_aes_ct_cbc__clang__O2__dynamic,bear_aes_ct_cbc,bearssl,clang,O2,dynamic,False,,AES,,,AES,,Big_Numbers1
+bear_aes_ct_cbc__clang__O2__static,bear_aes_ct_cbc,bearssl,clang,O2,static,True,AES,AES,,,,,Big_Numbers1
+bear_aes_ct_cbc__clang__Os__dynamic,bear_aes_ct_cbc,bearssl,clang,Os,dynamic,False,,AES,,,AES,,Big_Numbers1
+bear_aes_ct_cbc__clang__Os__static,bear_aes_ct_cbc,bearssl,clang,Os,static,True,AES,AES,,,,,Big_Numbers1
+bear_sha256__gcc__O0__dynamic,bear_sha256,bearssl,gcc,O0,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+bear_sha256__gcc__O0__static,bear_sha256,bearssl,gcc,O0,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+bear_sha256__gcc__O2__dynamic,bear_sha256,bearssl,gcc,O2,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+bear_sha256__gcc__O2__static,bear_sha256,bearssl,gcc,O2,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+bear_sha256__gcc__Os__dynamic,bear_sha256,bearssl,gcc,Os,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+bear_sha256__gcc__Os__static,bear_sha256,bearssl,gcc,Os,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+bear_sha256__clang__O0__dynamic,bear_sha256,bearssl,clang,O0,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+bear_sha256__clang__O0__static,bear_sha256,bearssl,clang,O0,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+bear_sha256__clang__O2__dynamic,bear_sha256,bearssl,clang,O2,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+bear_sha256__clang__O2__static,bear_sha256,bearssl,clang,O2,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3
+bear_sha256__clang__Os__dynamic,bear_sha256,bearssl,clang,Os,dynamic,False,,SHA256,,,SHA256,,Big_Numbers3
+bear_sha256__clang__Os__static,bear_sha256,bearssl,clang,Os,static,True,SHA256,SHA256,SHA256,SHA256,SHA256,SHA256,Big_Numbers1 Big_Numbers3

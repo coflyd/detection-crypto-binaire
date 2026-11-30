@@ -1,10 +1,10 @@
-"""Moteur : applique toutes les signatures à un ELF et rend un verdict par famille.
+"""Engine: applies every signature to an ELF file and returns a verdict per family.
 
-Chaîne de traitement (chaque étape est désactivable pour mesurer ce qu'elle apporte) :
-    1. constantes   : signatures sur les sections chargées      -> « les octets sont là »
-    2. références   : la table est-elle adressée par du code ?  -> « ... et quelqu'un les lit »
-    3. opcodes      : AES-NI / SHA-NI                            -> crypto sans constante
-    4. imports      : noms d'API dynamiques                      -> crypto dans une .so
+Processing chain (each step can be switched off to measure what it brings):
+    1. constants  : signatures over the loaded sections   -> "the bytes are there"
+    2. references : is the table addressed by some code?   -> "... and something reads them"
+    3. opcodes    : AES-NI / SHA-NI                         -> crypto without any constant
+    4. imports    : names of dynamic APIs                   -> crypto inside a .so
 """
 import hashlib
 import time
@@ -17,33 +17,32 @@ from .signatures import all_signatures
 from .signatures.base import CONFIDENCE_RANK
 
 SIGNATURES = all_signatures()
+SIG_BY_ID = {s.id: s for s in SIGNATURES}
 
-# Marge par défaut du filtre de références (octets avant la constante). Choisie par
-# l'expérience de sensibilité (results/summary.md, figures/xref_margin.png) : avec 0, la table
-# morte n'est jamais retenue (0/12) et la précision « usage » est la meilleure, sans perte de
-# rappel « usage ». Une marge plus grande ne sert qu'à la vérité « présence » (paramètres de
-# courbes au milieu d'une structure OpenSSL), que ce filtre n'a pas vocation à servir.
+# Default margin of the reference filter (bytes before the constant). It is chosen on ONE trap
+# of the corpus (trap_dead_table) and then checked on a second trap that was never used to choose
+# it (trap_dead_sha256): see results/summary.md, "Reference filter".
 DEFAULT_MARGIN = 0
 
 MODES = {
-    # nom du mode       : (seuil, filtre références, opcodes, imports)
-    "constants":          ("medium", False, False, False),
-    "constants+xref":     ("medium", True,  False, False),
-    "constants+hw":       ("medium", False, True,  False),
-    "full":               ("medium", True,  True,  True),
+    # mode name           : (threshold, reference filter, opcodes, imports)
+    "constants":            ("medium", False, False, False),
+    "constants+xref":       ("medium", True,  False, False),
+    "constants+hw":         ("medium", False, True,  False),
+    "constants+xref+hw":    ("medium", True,  True,  False),
+    "full":                 ("medium", True,  True,  True),
 }
 
 
 def _apply_suppression(hits):
-    """Retire un hit englobé par un hit d'une signature plus spécifique (ex. SHA-256 H0
-    trouvé à l'intérieur des H0 de SHA-512, dont il n'est que la moitié haute)."""
+    """Drop a hit that lies inside a hit of a more specific signature (e.g. SHA-256 H0 found
+    inside SHA-512 H0, of which it is only the high half)."""
     by_sig = {}
     for h in hits:
         by_sig.setdefault(h.sig_id, []).append(h)
-    sup = {s.id: s.suppressed_by for s in SIGNATURES}
     kept = []
     for h in hits:
-        if any(h.overlaps(o) for sid in sup.get(h.sig_id, []) for o in by_sig.get(sid, [])):
+        if any(h.overlaps(o) for sid in SIG_BY_ID[h.sig_id].suppressed_by for o in by_sig.get(sid, [])):
             continue
         kept.append(h)
     return kept
@@ -66,11 +65,15 @@ def scan(path: str, with_code: bool = True) -> dict:
 
     out_hits = []
     for h in hits:
-        # un immédiat est DANS une instruction : il est « référencé » par définition (écart 0)
-        gap = 0 if h.in_code else (facts.ref_gap(h.vaddr, h.length) if facts else None)
+        if facts is None:
+            gap = None
+        elif h.in_code and not h.is_table:
+            gap = 0     # scattered immediates are INSIDE instructions: referenced by definition
+        else:
+            gap = facts.ref_gap(h.vaddr, h.length)   # a table, even one stored in .text
         out_hits.append(dict(sig=h.sig_id, family=h.family, confidence=h.confidence, section=h.section,
                              vaddr=hex(h.vaddr), length=h.length, detail=h.detail, in_code=h.in_code,
-                             ref_gap=gap))
+                             is_table=h.is_table, ref_gap=gap))
 
     families = summarize(out_hits, DEFAULT_MARGIN if with_code else None)
 
@@ -85,8 +88,8 @@ def scan(path: str, with_code: bool = True) -> dict:
 
 
 def summarize(hits, margin):
-    """Agrège les hits par famille : confiance max, et « référencée » si un hit de confiance
-    >= medium a une référence à moins de `margin` octets (None = pas d'analyse de code)."""
+    """Aggregate hits per family: highest confidence, and "referenced" if a hit of confidence
+    >= medium has a reference less than `margin` bytes before it (None = no code analysis)."""
     families = {}
     for h in hits:
         f = families.setdefault(h["family"], dict(confidence="low", referenced=False, signatures=[],
@@ -104,18 +107,20 @@ def summarize(hits, margin):
 
 
 def predict(result: dict, mode: str = "full", crypto_only: bool = False, margin: int = None) -> set:
-    """Transforme un résultat brut en ensemble de familles annoncées, selon le mode.
-    margin : surcharge la marge du filtre de références (expérience de sensibilité)."""
+    """Turn a raw result into the set of announced families, according to the mode.
+    margin: overrides the margin of the reference filter (sensitivity experiment)."""
     threshold, use_xref, use_hw, use_imports = MODES[mode]
     if margin is None:
         margin = DEFAULT_MARGIN
-    # on ré-agrège toujours depuis les distances stockées : le JSON reste valable si la marge change
+    # always re-aggregate from the stored distances: a JSON stays valid if the margin changes
     fams = summarize(result["hits"], margin if result.get("n_insn") is not None else None)
     out = set()
     for fam, info in fams.items():
         if CONFIDENCE_RANK[info["confidence"]] < CONFIDENCE_RANK[threshold]:
             continue
-        if use_xref and not info["referenced"]:
+        # referenced is None when the binary was scanned without disassembly (--no-code):
+        # unknown, so we do not drop the family (otherwise --no-code would never report anything).
+        if use_xref and info["referenced"] is False:
             continue
         out.add(fam)
     if use_hw and result.get("hardware"):

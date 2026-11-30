@@ -1,4 +1,5 @@
-/* mbed_ecdsa_p256 : ECDSA P-256 (secp256r1) + SHA-256 via mbedTLS 3.6, aléa CTR_DRBG (AES). */
+/* mbed_ecdsa_p256: ECDSA P-256 (secp256r1) + SHA-256 through mbedTLS 3.6; randomness from
+ * CTR_DRBG (AES-256) fed by the entropy accumulator (SHA-512). */
 #include "common.h"
 #include <mbedtls/ecdsa.h>
 #include <mbedtls/sha256.h>

@@ -1,17 +1,18 @@
-# Détection de primitives cryptographiques dans du binaire -- point d'entrée unique.
+# Detection of cryptographic primitives in binaries -- single entry point.
 #
-#   make image    construit l'image Docker figée (une fois, ~10 min la 1re fois)
-#   make corpus   compile le corpus (27 programmes x 12 variantes) + vérité terrain
-#   make detect   lance notre détecteur et YARA sur tout le corpus
-#   make eval     métriques, figures, statistiques du jeu -> results/
-#   make timing   mesures de temps répétées (long)
-#   make test     tests unitaires (ex. : make test ARGS="-k aes" pour une seule étape)
+#   make image    build the pinned Docker image (once, ~15 min the first time)
+#   make corpus   compile the corpus (30 programs x 12 variants) + ground truth
+#   make detect   run our detector and YARA over the whole corpus
+#   make eval     metrics, figures, dataset statistics -> results/
+#   make timing   repeated time measurements (long)
+#   make test     unit tests (e.g. make test ARGS="-k aes" for one step only)
+#   make report   compile report/rapport.pdf (needs latexmk on the host)
 #   make all      image + corpus + detect + eval + test
 #
-# Tout s'exécute DANS le conteneur : aucune dépendance sur la machine hôte hormis Docker.
-# Si l'on est déjà dans le conteneur (fichier /.dockerenv), on exécute directement.
+# Everything runs INSIDE the container: nothing is needed on the host except Docker.
+# If we are already inside the container (file /.dockerenv), commands run directly.
 
-IMAGE  := cryptodetect:1.0
+IMAGE  := cryptodetect:1.1
 JOBS   ?= 8
 ifeq ($(wildcard /.dockerenv),)
 RUN := docker run --rm --platform linux/amd64 -v "$(CURDIR)":/work -w /work $(IMAGE)
@@ -19,7 +20,7 @@ else
 RUN :=
 endif
 
-.PHONY: all image corpus corpus-quick detect eval timing test env clean shell
+.PHONY: all image corpus corpus-quick detect eval timing test env clean shell report
 
 all: image corpus detect eval test
 
@@ -42,6 +43,7 @@ eval: env
 
 timing:
 	$(RUN) python3 evaluation/timing.py
+	$(RUN) python3 evaluation/timing_table.py
 
 test:
 	$(RUN) python3 -m pytest -q tests $(ARGS)
@@ -49,6 +51,9 @@ test:
 env:
 	@mkdir -p results
 	$(RUN) bash evaluation/environment.sh > results/environment.txt
+
+report:
+	cd report && latexmk -pdf -interaction=nonstopmode rapport.tex
 
 shell:
 	docker run --rm -it --platform linux/amd64 -v "$(CURDIR)":/work -w /work $(IMAGE) bash

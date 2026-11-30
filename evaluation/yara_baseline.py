@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Outil de comparaison : règles YARA de findcrypt-yara (réf. [22] de l'énoncé), commit figé
-dans le Dockerfile. On les applique au même binaire strippé que notre détecteur, puis on
-traduit chaque nom de règle vers nos familles.
+"""Comparison tool: the findcrypt-yara rules (reference [22] of the assignment), pinned commit
+in the Dockerfile. They are applied to the same stripped binary as our detector, then every rule
+name is mapped to our families.
 
-Une règle sans équivalent dans nos familles (Big_Numbers*, BASE64_table, DES...) n'est pas
-comptée dans les métriques mais elle est conservée et dénombrée : elle montre le bruit
-qu'un analyste doit trier à la main.
+A rule without an equivalent in our families (Big_Numbers*, BASE64_table, DES...) is not
+counted in the metrics but it is kept and counted: it shows the noise an analyst has to sort
+by hand.
 
-Usage : python3 evaluation/yara_baseline.py build/corpus/bin build/yara
+Usage: python3 evaluation/yara_baseline.py build/corpus/bin build/yara
 """
 import json
 import os
@@ -27,7 +27,7 @@ YARA_TO_FAMILY = {
     "CRC32_poly_Constant": "CRC32", "CRC32_table": "CRC32", "CRC32_table_lookup": "CRC32",
     "CRC32b_poly_Constant": "CRC32", "CRC32c_poly_Constant": "CRC32",
 }
-# Règles RSA de findcrypt : motifs de CODE de bibliothèques précises (souvent 32 bits).
+# findcrypt's RSA rules: CODE patterns of specific libraries (often 32-bit).
 for prefix in ("OpenSSL_BN_mod_exp", "RsaRef2_", "RsaEuro_", "FGint_RSA", "FGint_Rsa", "CryptoPP_RsaFunction"):
     YARA_TO_FAMILY[prefix] = "RSA"
 
@@ -42,7 +42,7 @@ def family_of(rule: str):
 
 
 def main(indir, outdir, jobs=8):
-    """yara-python relâche le GIL pendant match() : des threads suffisent pour paralléliser."""
+    """yara-python releases the GIL during match(): threads are enough to parallelise."""
     os.makedirs(outdir, exist_ok=True)
     rules = yara.compile(filepath=RULES)
     files = sorted(os.listdir(indir))

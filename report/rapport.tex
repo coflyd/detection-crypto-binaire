@@ -1,73 +1,540 @@
 % Rapport -- Détection de primitives cryptographiques dans du binaire (sujet 9)
-% Compilation : latexmk -pdf rapport.tex   (ou pdflatex + bibtex + pdflatex x2)
+% Compilation : make report   (ou : cd report && latexmk -pdf rapport.tex)
+% Tous les chiffres viennent de results/ (générés par make eval et make timing).
 \documentclass[11pt,a4paper]{article}
 \usepackage[french]{babel}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,microtype,booktabs,graphicx,hyperref,listings,xcolor,amsmath,amssymb}
-\usepackage[margin=2.5cm]{geometry}
-\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible}
-% Sorties de terminal : TOUJOURS en lstlisting, JAMAIS en capture d'écran (énoncé §1.4 et §1.7).
+\usepackage{lmodern,microtype,booktabs,graphicx,listings,xcolor,amsmath,amssymb,tabularx,array}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,
+        literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1}
+% Sorties de terminal : TOUJOURS en lstlisting, jamais en capture d'écran (énoncé §1.4 et §1.7).
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ic}[2]{\,[#1\,;\,#2]}
 
 \title{Détection de primitives cryptographiques\\dans des binaires ELF x86-64}
-\author{NOM Prénom \\ ESIEA -- Atelier de cryptographie appliquée}
+\author{NOM Prénom \and NOM Prénom \\ ESIEA -- Atelier de cryptographie appliquée, sujet 9}
 \date{7 décembre 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-% 8-10 lignes : question, méthode (corpus à vérité terrain, détecteur, comparaison YARA),
-% principaux chiffres AVEC intervalles, principale limite.
+Nous mesurons ce que vaut une détection \emph{statique} de primitives cryptographiques par
+leurs constantes (S-box d'AES, tables de SHA-2, \og expand 32-byte k \fg{} de ChaCha20,
+paramètres de courbes\dots) sur un corpus de 360 binaires ELF x86-64 dont la cryptographie est
+connue par construction : 30 programmes, compilés avec gcc et clang, en \code{-O0/-O2/-Os},
+en liaison statique et dynamique, contre OpenSSL, libsodium, mbedTLS et BearSSL. Pour la
+question \og les octets de la primitive sont-ils dans le fichier ? \fg, notre détecteur atteint
+une précision de 1,000 et un rappel de 0,931\ic{0,844}{0,980} (0,962 avec la recherche
+d'instructions AES-NI/SHA-NI), contre 0,523\ic{0,468}{0,570} pour les règles YARA findcrypt.
+Pour la question de l'analyste, \og la primitive est-elle utilisée ? \fg, la précision chute à
+0,27--0,44 : la liaison statique embarque des bibliothèques entières. Les faux négatifs sont
+tous des AES sans table (instructions matérielles, bitslicing, tables générées ou masquées).
+Contre un auteur qui cherche à se cacher, un simple XOR suffit à rendre la méthode aveugle.
 \end{abstract}
+\setcounter{tocdepth}{1}
 \tableofcontents
 
-\section{Problématique et périmètre}           % barème : 3 points
-% Ce qu'on cherche à établir (pas la liste des étapes !) :
-% « Quelle précision et quel rappel une détection statique par invariants atteint-elle sur des
-%   binaires à cryptographie connue, comment varient-ils avec l'optimisation, la liaison et la
-%   bibliothèque, et quels cas lui échappent structurellement ? »
-% Deux sens de « contient » : présence (octets) vs usage (appel). Les définir ici.
-% Hors périmètre (et pourquoi) : ARM/PE, binaires packés/obfusqués par outil, post-quantique,
-% DES/Blowfish/ARIA..., binaires réels sans vérité terrain.
-% Modèles d'attaquant A0 (non hostile) et A1 (évasion active) : les poser dès maintenant.
+% =====================================================================================
+\section{Problématique et périmètre}
 
-\section{État de l'art}                         % barème : 3 points
-% Reprendre report/brouillons/introduction-etat-de-l-art.md.
-% Chaque référence DISCUTÉE : ce qu'elle apporte, ce qu'elle ne fait pas, lien avec notre travail.
-\subsection{Les invariants des primitives}  % \cite{fips197,fips180-4,rfc8439,rfc8017,sp800-186,rfc7748}
-\subsection{Détection par constantes : FindCrypt, YARA} % \cite{findcrypt,yara}
-\subsection{Approches structurelles et dynamiques} % \cite{lestringant2015,calvet2012,xu2017,grobert2011,meijer2021}
+\paragraph{Ce que nous cherchons à établir.}
+Un analyste qui reçoit un exécutable sans ses sources veut savoir quelle cryptographie il
+contient. La méthode la plus répandue consiste à chercher des \emph{constantes} propres à chaque
+algorithme. Nous posons trois questions mesurables :
+\begin{enumerate}
+  \item \textbf{Efficacité} : quelle précision et quel rappel cette méthode atteint-elle sur des
+        binaires dont on connaît la cryptographie ?
+  \item \textbf{Robustesse} : ces chiffres dépendent-ils du compilateur, du niveau
+        d'optimisation, du mode de liaison et de la bibliothèque ?
+  \item \textbf{Limites} : quels cas lui échappent \emph{structurellement}, et sous quel modèle
+        d'attaquant ?
+\end{enumerate}
 
-\section{Méthode et protocole expérimental}     % barème : 5 points
-\subsection{Environnement}      % results/environment.txt en lstlisting ; Docker figé ; matériel
-\subsection{Corpus et vérité terrain} % 27 programmes x 12 variantes ; KAT ; présence par symboles ; usage par construction
-\subsection{Détecteur}           % 3 types de signatures ; confiance ; suppression ; références ; opcodes ; imports
-\subsection{Protocole d'évaluation} % unité (binaire, famille) ; P/R/F1 ; bootstrap B=1000 ; YARA ; temps R=5
-% Une commande par chiffre :
+\paragraph{Deux sens de \og contenir \fg.}
+Nous distinguons deux vérités terrain, car elles répondent à deux questions différentes :
+\begin{itemize}
+  \item \textbf{présence} : le code ou les tables de la primitive sont dans le fichier analysé ;
+  \item \textbf{usage} : le programme se sert de la primitive (directement ou par la
+        bibliothèque, par exemple le générateur d'aléa).
+\end{itemize}
+En liaison dynamique, la primitive est dans \code{libcrypto.so}, pas dans le binaire : elle est
+\og utilisée \fg{} mais pas \og présente \fg. En liaison statique d'OpenSSL, onze familles sont
+présentes alors qu'une seule est utilisée.
+
+\paragraph{Modèles d'attaquant.}
+\begin{itemize}
+  \item \textbf{A0, non hostile} : un développeur compile normalement, sans chercher à cacher
+        sa cryptographie. Nos chiffres de rappel s'appliquent à ce cas.
+  \item \textbf{A1, évasion active} : un auteur (de logiciel malveillant, par exemple) connaît
+        les règles de détection et modifie ses tables pour les éviter. Nous ne prétendons à
+        aucune garantie contre A1, et le montrons (section~\ref{sec:limites}).
+\end{itemize}
+
+\paragraph{Hors périmètre.}
+Architectures autres que x86-64 et formats autres qu'ELF ; binaires packés ou obfusqués par un
+outil (UPX, O-LLVM, Tigress) ; cryptographie en boîte blanche ; primitives hors de nos onze
+familles (DES, Blowfish, Camellia, ARIA, SHA-3, BLAKE2, post-quantique) ; binaires réels
+(logiciels malveillants, micrologiciels), dont la vérité terrain est inconnue.
+La liste complète figure dans \code{results/dataset\_stats.md}.
+
+% =====================================================================================
+\section{État de l'art}
+
+\subsection{Les invariants des primitives}
+Beaucoup de primitives normalisées embarquent des constantes publiques, longues et fixes.
+Plusieurs sont des nombres \og \emph{nothing up my sleeve} \fg{}, dérivés d'objets
+mathématiques simples pour montrer qu'aucune porte dérobée n'y est cachée. Cette propriété,
+voulue pour la confiance, en fait d'excellentes signatures.
+\begin{itemize}
+  \item \textbf{AES}~\cite{fips197} : la S-box est l'inverse dans
+        $\mathrm{GF}(2^8)=\mathbb{F}_2[X]/(X^8+X^4+X^3+X+1)$ suivie d'une transformation affine
+        de constante \code{0x63}. Les implémentations 32 bits fusionnent SubBytes et MixColumns
+        en \og T-tables \fg~\cite{daemen2002}.
+  \item \textbf{SHA-2}~\cite{fips180-4} : les valeurs initiales sont les 32 (ou 64) premiers
+        bits de la partie fractionnaire de $\sqrt{p_i}$, les constantes $K$ ceux de
+        $\sqrt[3]{p_i}$, pour les premiers nombres premiers $p_i$. Conséquence utile : les
+        32~bits de poids fort des constantes de SHA-512 \emph{sont} celles de SHA-256.
+  \item \textbf{MD5}~\cite{rfc1321} : $T[i]=\lfloor 2^{32}\,|\sin(i+1)|\rfloor$.
+  \item \textbf{ChaCha20}~\cite{rfc8439,bernstein2008chacha} : la chaîne
+        \og expand 32-byte k \fg{} remplit le début de l'état ; elle est partagée avec Salsa20.
+  \item \textbf{RSA}~\cite{rfc8017} n'a pas de grande constante (la clé est propre à chaque
+        utilisateur). Restent les préfixes DER \og DigestInfo \fg{} de PKCS\#1~v1.5,
+        l'OID \code{rsaEncryption} et l'exposant $e=65537$, ce dernier beaucoup trop banal
+        pour conclure seul.
+  \item \textbf{Courbes}~\cite{sp800-186,sec2,rfc7748,rfc8032} : $p$, $b$, $n$, $G$ de P-256,
+        P-384, secp256k1 ; $p=2^{255}-19$ et $d=-121665/121666$ pour Curve25519/Ed25519, ce
+        dernier souvent stocké en \og limbs \fg{} de 51 ou 25,5 bits.
+  \item \textbf{CRC-32}~\cite{rfc3720} : une table de 256 mots dérivée d'un polynôme.
+        C'est un code détecteur d'erreurs, linéaire et sans clé : \emph{pas} de la
+        cryptographie, mais un faux ami classique.
+\end{itemize}
+
+\subsection{Détection par constantes : FindCrypt et YARA}
+FindCrypt, et sa traduction en règles YARA \code{findcrypt3.rules}~\cite{findcrypt,yara}
+(référence [22] de l'énoncé), cherchent des motifs d'octets dans le fichier. C'est rapide,
+sans exécution et facile à expliquer. Ces outils sont toutefois rarement évalués sur un corpus
+à vérité terrain : nous comblons ce manque, et notre analyse révèle des défauts dans les règles
+elles-mêmes (section~\ref{sec:yara}).
+
+\subsection{Approches structurelles et dynamiques}
+\textbf{Lestringant, Guihéry et Fouque}~\cite{lestringant2015} (référence [23] de l'énoncé)
+construisent le graphe de flot de données (DFG) de chaque fonction, le normalisent, puis y
+cherchent par isomorphisme de sous-graphe des motifs propres à une primitive (le quart de tour
+de ChaCha, un tour d'AES). L'approche ne dépend pas des constantes : elle reconnaît un AES
+bitslicé ou à tables générées tant que la forme du calcul est conservée. Son coût est
+l'écriture d'un motif par primitive et la complexité de l'isomorphisme de sous-graphe.
+\textbf{Gröbert, Willems et Holz}~\cite{grobert2011} et \textbf{Aligot}~\cite{calvet2012}
+exécutent le programme, extraient les boucles d'une trace et vérifient si la relation
+entrée/sortie coïncide avec une implémentation de référence. Seule compte la fonction
+calculée : ces méthodes résistent au masquage et à l'obfuscation de code, au prix d'une
+exécution instrumentée et d'une couverture limitée aux chemins parcourus.
+\textbf{CryptoHunt}~\cite{xu2017} remplace la comparaison concrète par une équivalence de
+formules symboliques au bit près, plus robuste encore et plus coûteuse.
+Enfin, \textbf{Meijer et al.}~\cite{meijer2021} étendent l'idée du DFG aux primitives
+propriétaires des micrologiciels. Nous discutons en section~\ref{sec:limites} ce que ces
+approches apporteraient sur \emph{nos} faux négatifs.
+
+% =====================================================================================
+\section{Méthode et protocole expérimental}
+
+\subsection{Environnement}
+Tout s'exécute dans une image Docker figée (\code{docker/Dockerfile}) : image de base Ubuntu
+24.04 désignée par son empreinte, \emph{chaque} paquet installé à une version exacte, sources
+de mbedTLS, BearSSL et des règles YARA vérifiées par SHA-256. Les mesures de ce rapport ont été
+faites sur la machine suivante (extrait de \code{results/environment.txt}) :
 \begin{lstlisting}
-make image && make corpus && make detect && make eval && make timing
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz (4 coeurs), drapeaux: aes sha_ni pclmulqdq avx2 vaes
+os: Ubuntu 24.04.5 LTS (conteneur), noyau Linux x86_64
+gcc 13.3.0, clang 17.0.6, binutils 2.42
+OpenSSL 3.0.13-0ubuntu3.16, libsodium 1.0.18, zlib 1.3, SQLite 3.45.1, libpng 1.6.43
+mbedTLS 3.6.8 et BearSSL 0.6 (compilés depuis les sources)
+YARA 4.5.0, findcrypt3.rules commit 044644b, Python 3.12.3, pyelftools 0.30
+\end{lstlisting}
+Une seule commande reproduit tous les chiffres :
+\begin{lstlisting}
+make image && make corpus && make detect && make eval && make timing && make test
 \end{lstlisting}
 
-\section{Résultats et analyse}                  % barème : 5 points
-% Tableau principal (results/summary.md) ; figures results/figures/*.png ; INTERPRÉTER chaque figure.
-% \begin{figure}[h]\centering\includegraphics[width=\linewidth]{../results/figures/per_family_present.png}\caption{...}\end{figure}
-\subsection{Présence : la détection par constantes fait-elle ce qu'elle promet ?}
+\subsection{Corpus et vérité terrain}
+Le corpus compte \textbf{30 programmes C} (tableau~\ref{tab:rigueur}), chacun compilé en
+\textbf{12 variantes} : 2 compilateurs (gcc, clang) $\times$ 3 niveaux d'optimisation
+(\code{-O0}, \code{-O2}, \code{-Os}) $\times$ 2 liaisons (statique, dynamique), soit
+\textbf{360 binaires}, tous strippés avant analyse. Les programmes se répartissent en
+4 rôles : 3 cas de base (notre propre AES, SHA-256 et ChaCha20), 7 pièges, 5 témoins
+négatifs et 15 programmes appelant une bibliothèque.
+
+\paragraph{Les bibliothèques suivent-elles les axes ?}
+Une bibliothèque statique fournie par la distribution est compilée une fois pour toutes. Si
+nous l'utilisions telle quelle, changer \code{-O0} en \code{-O2} ne modifierait que notre petit
+\code{main()}, jamais le code cryptographique. Nous avons donc recompilé \textbf{mbedTLS et
+BearSSL une fois par compilateur et par niveau d'optimisation} : une variante statique est liée
+à la bibliothèque compilée avec les \emph{mêmes} options. OpenSSL, libsodium, zlib, SQLite et
+libpng restent les versions précompilées d'Ubuntu. Chaque binaire porte l'indicateur
+\code{library\_axes}, et l'analyse par axe (section~\ref{sec:axes}) n'utilise que les 156
+binaires pour lesquels il est vrai.
+
+\paragraph{Vérité \og usage \fg{}} : par construction, dans \code{corpus/manifest.json}, y
+compris l'usage indirect. Par exemple, la génération de clés d'OpenSSL~3 tire son aléa d'un
+CTR-DRBG fondé sur AES-256, et la signature ECDSA dérive son nonce avec SHA-512.
+
+\paragraph{Vérité \og présence \fg{}} : une source \emph{indépendante} du détecteur, pour
+éviter toute circularité. Nous compilons chaque variante deux fois, avec et sans symboles,
+et lisons la table des symboles de la version non strippée (\code{nm}). Un symbole défini
+dont le nom désigne une primitive prouve que son code est lié. Les motifs ont été relus à la
+main ; deux faux amis ont été exclus (la sonde \code{sodium\_runtime\_has\_aesni} et les
+courbes Brainpool). Pour nos propres programmes, la présence est déclarée par construction.
+
+\paragraph{Preuve que chaque binaire fait ce qu'il annonce.} Chaque programme vérifie un
+vecteur de test officiel (KAT) ou un aller-retour chiffrement/déchiffrement avec rejet d'un
+chiffré altéré. \code{make corpus} exécute les 360 binaires : \textbf{360/360 réussissent}, et
+aucun test n'a été sauté faute d'AES-NI.
+
+\subsection{Détecteur}
+Le détecteur (\code{cryptodetect/}, environ 1\,000 lignes de Python) lit les sections chargées de
+l'ELF et applique \textbf{32 signatures} réparties en 12 familles. Aucune constante n'est
+recopiée : chacune est \emph{recalculée} à partir de sa définition (inverse dans
+$\mathrm{GF}(2^8)$, racines entières de nombres premiers, $\sin$ pour MD5\dots) puis confrontée
+aux valeurs publiées par 27 tests unitaires. Chaque signature porte son origine et sa source
+primaire (\code{docs/fiches-signatures.md}). Trois formes sont reconnues :
+\begin{itemize}
+  \item une suite d'octets exacte (S-box, chaîne ChaCha, préfixe DER) ;
+  \item une table de mots dont on cherche des morceaux consécutifs, \emph{proches les uns des
+        autres} (tables SHA-2, CRC) ;
+  \item un ensemble de mots présents dans une fenêtre, dans n'importe quel ordre : c'est la
+        forme des constantes \emph{immédiates} écrites dans les instructions.
+\end{itemize}
+La fenêtre est calculée par un algorithme à deux pointeurs en $O(n\log n)$.
+Chaque signature a une confiance (basse, moyenne, haute). Une famille n'est annoncée qu'à
+partir de \og moyenne \fg{}. Par exemple, les valeurs initiales de SHA-256/512 sont en
+confiance basse car BLAKE2 les réutilise~\cite{rfc7693}. Trois étapes s'ajoutent aux
+constantes, chacune désactivable pour mesurer son apport :
+\begin{enumerate}
+  \item \textbf{références} : la table est-elle adressée par une instruction ? On désassemble
+        avec \code{objdump} et on collecte les adresses des opérandes et les pointeurs rangés en
+        données. Une table est \og référencée \fg{} si une adresse tombe dedans ou au plus
+        \code{marge} octets avant ;
+  \item \textbf{opcodes} : instructions AES-NI~\cite{gueron2010} et SHA-NI ;
+  \item \textbf{imports} : noms d'API dynamiques sans ambiguïté (\code{EVP\_aes\_256\_gcm}\dots).
+\end{enumerate}
+
+\subsection{Protocole d'évaluation}
+L'unité est le couple (binaire, famille) sur les 11 familles cryptographiques. Le CRC est exclu
+des métriques et vérifié à part. Nous donnons la précision et le rappel sous deux formes :
+\begin{itemize}
+  \item \textbf{micro} : on compte TP, FP et FN sur tous les couples. Cette moyenne est
+        dominée par OpenSSL statique, qui apporte 11 familles à chacun de ses 42 binaires ;
+  \item \textbf{macro} : on calcule précision et rappel \emph{par programme}, puis on fait la
+        moyenne. Chaque programme pèse autant, quelle que soit sa bibliothèque.
+\end{itemize}
+La détection est déterministe : la variabilité qui compte est celle du corpus. Les intervalles
+à 95\,\% sont obtenus par \textbf{bootstrap par grappes} : on tire 1000 fois 30 programmes avec
+remise, chacun avec ses 12 variantes, qui ne sont pas indépendantes (graine 42). L'outil de
+comparaison est YARA 4.5.0 avec \code{findcrypt3.rules}, appliqué aux mêmes binaires strippés.
+Les temps sont mesurés à part : 5 répétitions par binaire et par outil, sur les 60 variantes
+\code{gcc -O2}, avec moyenne et écart-type.
+
+% =====================================================================================
+\section{Résultats et analyse}
+
+\subsection{Présence : la méthode fait-elle ce qu'elle promet ?}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Système & TP & FP & FN & Précision & Rappel micro [IC 95\,\%] \\\midrule
+Constantes & 732 & 0 & 54 & 1,000 & 0,931\ic{0,844}{0,980} \\
+Constantes + opcodes & 756 & 0 & 30 & 1,000 & 0,962\ic{0,896}{1,000} \\
+YARA findcrypt3 & 411 & 18 & 375 & 0,958 & 0,523\ic{0,468}{0,570} \\
+\quad (familles couvertes par YARA) & 411 & 18 & 135 & 0,958 & 0,753\ic{0,641}{0,825} \\\midrule
+ & \multicolumn{5}{c}{Rappel \emph{macro} (moyenne par programme)} \\
+Constantes / + opcodes / YARA & \multicolumn{5}{c}{0,795\ic{0,640}{0,931} \quad / \quad 0,885\ic{0,760}{1,000} \quad / \quad 0,511\ic{0,384}{0,633}} \\\bottomrule
+\end{tabular}
+\caption{Vérité \og présence \fg, 360 binaires, 11 familles (\code{results/summary.md}).}
+\label{tab:presence}
+\end{table}
+
+\textbf{Interprétation.}
+\begin{itemize}
+  \item \textbf{Aucun faux positif} sur 3\,174 couples négatifs, y compris sur les deux
+        programmes non cryptographiques réalistes : SQLite (1,2\,Mio en statique) et libpng.
+        L'explication tient à l'entropie des signatures : une table de 256 octets ou 8 mots de
+        32 bits précis n'apparaissent pas par hasard. Seules les constantes courtes, comme
+        $e=65537$, posent problème, et elles sont en confiance basse.
+  \item \textbf{Micro et macro divergent} (0,931 contre 0,795). Le rappel micro est porté par
+        OpenSSL statique, où tout est trouvé (462/462 couples). Le rappel macro, où chaque
+        programme pèse autant, montre que les échecs sont concentrés sur quelques programmes :
+        les pièges AES et mbedTLS. Ne donner que le chiffre micro surestimerait la méthode.
+  \item \textbf{Les opcodes rattrapent 24 des 54 faux négatifs} (AES-NI de \code{trap\_aesni},
+        de libsodium et de mbedTLS, dont les tables sont générées à l'exécution) pour un coût nul en précision.
+  \item \textbf{Le CRC est reconnu dans 24/24 binaires} qui en contiennent, et jamais annoncé
+        comme de la cryptographie.
+\end{itemize}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{../results/figures/per_family_present.png}
+\caption{Précision et rappel par famille (vérité \og présence \fg). Seul AES a un rappel
+inférieur à 1 pour nos constantes ; YARA n'a aucune règle de courbe ni de RSA x86-64.}
+\label{fig:famille}
+\end{figure}
+
+La figure~\ref{fig:famille} localise le problème : \textbf{tous nos faux négatifs sont des AES}
+(rappel 0,591, 0,773 avec les opcodes). Les autres familles ont un rappel de 1,000.
+
+\subsection{Robustesse : compilateur, optimisation, bibliothèque}\label{sec:axes}
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+Origine du code des vrais positifs (constantes, présence) & TP \\\midrule
+Recompilé à chaque variante (notre code, mbedTLS et BearSSL statiques) & 204 \\
+Précompilé par Ubuntu (OpenSSL 462, libsodium 60, SQLite 6) & 528 \\\bottomrule
+\end{tabular}
+\caption{72\,\% des détections portent sur des octets identiques dans toutes les variantes.}
+\label{tab:origine}
+\end{table}
+
+Le tableau~\ref{tab:origine} montre pourquoi il fallait recompiler des bibliothèques. Sans
+cela, l'axe \og optimisation \fg{} n'aurait porté que sur 60 détections, celles de nos propres
+programmes. Sur les 156 binaires dont le code cryptographique suit les axes, le rappel des
+constantes est de \textbf{0,810 pour \code{-O0}, \code{-O2} et \code{-Os}, et pour gcc comme
+pour clang} (figure~\ref{fig:axes}).
+L'optimisation n'a donc aucun effet mesurable, y compris sur le code de mbedTLS et de BearSSL.
+Ce résultat s'explique : une table \code{static const} est copiée telle quelle dans
+\code{.rodata} à tous les niveaux d'optimisation. Quant aux constantes immédiates (SHA-256
+déroulé, ChaCha20), elles restent dans le code, seul leur ordre change, ce que la recherche par
+fenêtre tolère.
+La \textbf{bibliothèque}, elle, compte beaucoup (rappel 0,958 pour mbedTLS, 0,500 pour BearSSL,
+1,000 pour OpenSSL) : c'est le choix d'implémentation, et non le compilateur, qui décide si une
+table existe.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{../results/figures/recall_by_axis.png}
+\caption{Rappel par axe, restreint aux 156 binaires dont le code cryptographique est recompilé
+pour chaque variante.}
+\label{fig:axes}
+\end{figure}
+
 \subsection{Usage : ce que veut savoir l'analyste}
-\subsection{Comparaison avec findcrypt (YARA)} % y compris les défauts de règles trouvés
-\subsection{Analyse des erreurs} % results/errors.md : chaque catégorie, un exemple, une explication
-\subsection{Coût} % results/timing.md
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Système & Précision micro [IC 95\,\%] & Rappel micro [IC 95\,\%] & Précision macro \\\midrule
+Constantes & 0,270\ic{0,192}{0,377} & 0,458\ic{0,368}{0,538} & 0,400 \\
++ références & 0,317\ic{0,232}{0,435} & 0,458\ic{0,368}{0,538} & 0,456 \\
++ références + opcodes & 0,343\ic{0,256}{0,472} & 0,514\ic{0,446}{0,597} & 0,524 \\
+Complet (+ imports) & 0,441\ic{0,353}{0,562} & 0,778\ic{0,680}{0,887} & 0,606 \\
+YARA findcrypt3 & 0,361\ic{0,260}{0,484} & 0,359\ic{0,283}{0,438} & 0,456 \\\bottomrule
+\end{tabular}
+\caption{Vérité \og usage \fg{} (\code{results/summary.md}).}
+\label{tab:usage}
+\end{table}
 
-\section{Limites}                              % énoncé §9.4
-% Bitslicé, tables générées (mbedTLS !), AES-NI/SHA-NI, masquage ; résultat négatif QUANTIFIÉ.
-% Approche alternative [23] \cite{lestringant2015} : ce qu'elle apporterait sur NOS faux négatifs.
+\textbf{Une table n'est pas un appel.} La première cause d'erreur est la liaison statique, qui
+embarque des bibliothèques entières (\code{results/errors.md}) : 72 faux positifs ChaCha20,
+66 Curve25519, 54 MD5, 54 SHA-1\dots{} sont du code \og lié mais non appelé \fg. Le filtre de
+références n'en élimine qu'environ 20\,\% (534 $\to$ 426 FP) : dans une bibliothèque liée,
+presque toutes les tables sont adressées par \emph{une} fonction, elle-même jamais appelée.
+Distinguer ce cas demanderait un graphe d'appels depuis \code{main}, voire une exécution.
+\textbf{Les imports} doublent presque le rappel (0,458 $\to$ 0,778), car ils retrouvent la
+cryptographie des binaires dynamiques, logée dans une \code{.so}.
 
-\section{Rigueur cryptographique}             % barème : 2 points
-% Tableau : programme / algorithme / taille de clé / mode / padding / KAT. Justifier les choix.
+\paragraph{Choix de la marge du filtre, et vérification sur un piège témoin.}
+La marge (en octets) est un paramètre. Pour éviter de le régler sur les données mêmes qui
+servent à l'évaluer, nous l'avons \emph{choisi} sur le seul piège \code{trap\_dead\_table}
+(S-box jamais lue), puis \emph{vérifié} sur un second piège, \code{trap\_dead\_sha256}, qui n'a
+jamais servi au réglage : autre primitive, autre forme de table (mots de 32 bits).
+Avec une marge de 0, les deux pièges donnent 0/12 faux positifs. Dès 8 octets, ils en donnent
+tous deux 3/12, puis 9/12 au-delà de 96 octets (figure~\ref{fig:marge}). Le comportement est
+identique sur le piège témoin : le choix généralise.
+Le prix est un rappel \og présence \fg{} plus faible (0,794 contre 0,924 à 1\,Kio) : certaines
+structures d'OpenSSL ne sont adressées qu'en leur début, quelques dizaines d'octets avant la
+constante.
 
-\section{Usage d'assistants de génération de code et audit} % §1.6 -- OBLIGATOIRE
-% Outil, parties concernées (AI_USAGE.md), puis l'audit ligne à ligne (report/AUDIT.md).
+\begin{figure}[h]\centering
+\includegraphics[width=0.7\linewidth]{../results/figures/xref_margin.png}
+\caption{Sensibilité à la marge du filtre de références.}
+\label{fig:marge}
+\end{figure}
 
+\subsection{Comparaison avec findcrypt (YARA)}\label{sec:yara}
+Sur les familles qu'il couvre, findcrypt a un rappel de 0,753 contre 0,901 pour nous. L'analyse
+de ses ratés (\code{results/errors.md}) révèle des défauts dans les règles elles-mêmes :
+\begin{itemize}
+  \item \textbf{aucune règle de courbe elliptique}, et des règles RSA qui sont des motifs de
+        \emph{code} 32 bits d'autres bibliothèques : 0 détection pour RSA et les quatre courbes ;
+  \item la règle \code{SHA256\_Constants} ne cherche que les 8 valeurs initiales. Or ce sont
+        aussi les moitiés hautes des valeurs initiales de SHA-512 et de BLAKE2b, d'où
+        \textbf{18 faux positifs}. Elle rate aussi une table $K$ isolée
+        (\code{trap\_dead\_sha256}) ;
+  \item la règle \code{SHA512\_Constants} cherche en réalité les mots de la table $K$ de
+        SHA-256 ;
+  \item la règle \code{salsa20} ne cherche que la chaîne ASCII, pas les 4 constantes
+        immédiates (12 ratés sur \code{ref\_chacha20}) ;
+  \item 12 règles sans équivalent chez nous se déclenchent souvent : \code{Big\_Numbers1}
+        sur 216 binaires, \code{BLOWFISH\_Constants} et \code{DES\_Long} sur 42. C'est du bruit
+        à trier à la main.
+\end{itemize}
+Ces écarts ne prouvent pas que notre méthode est meilleure en général : nos signatures ont été
+écrites en connaissant ce corpus, pas celles de findcrypt. La comparaison est équitable sur les
+\emph{binaires} (identiques), pas sur l'effort de mise au point.
+
+\subsection{Analyse des erreurs}
+Les 54 faux négatifs \og présence \fg{} des constantes sont tous expliqués :
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}\toprule
+Cause & Binaires & Exemple \\\midrule
+S-box calculée à l'exécution & 12 & \code{trap\_runtime\_sbox} \\
+S-box masquée par XOR & 12 & \code{trap\_xor\_sbox} \\
+AES-NI (la S-box est dans le processeur) & 12 & \code{trap\_aesni} \\
+libsodium AES-GCM : AES-NI uniquement & 6 & \code{sodium\_aes256gcm} \\
+mbedTLS 3.6 : tables AES générées au démarrage (\code{.bss}) & 6 & \code{mbed\_aes128cbc} \\
+AES bitslicé (BearSSL \code{aes\_ct}) & 6 & \code{bear\_aes\_ct\_cbc} \\\bottomrule
+\end{tabular}
+\end{center}
+mbedTLS mérite deux remarques. D'abord, sa configuration par défaut ne compile \emph{pas} les
+tables AES en dur : elle les calcule au premier appel, dans \code{.bss}. Ce n'est pas un piège
+fabriqué : une bibliothèque réelle, compilée par défaut, échappe à la méthode
+(\code{mbed\_aes128cbc}). Ensuite, dans \code{mbed\_rsa2048\_sign} et
+\code{mbed\_ecdsa\_p256}, AES \emph{est} trouvé, mais pour une mauvaise raison. La table
+détectée est \code{aria\_sb1} (adresse \code{0x4fe420} de la version non strippée) : la
+S-box $SB_1$ du chiffrement ARIA, qui \emph{est} la S-box d'AES~\cite{rfc5794}. ARIA est tiré
+par la couche \og cipher \fg{} de mbedTLS. La réponse \og AES présent \fg{} est juste, car AES
+est bien lié, mais l'indice ne prouve rien sur AES. Une constante identifie une \emph{table},
+pas un algorithme : plusieurs primitives peuvent partager la même.
+
+\subsection{Coût}
+\IfFileExists{timing_table.tex}{\input{timing_table.tex}}{\emph{(Tableau absent : lancer \code{make timing}.)}}
+
+% =====================================================================================
+\section{Limites}\label{sec:limites}
+
+\paragraph{Ce que la détection par constantes ne voit pas (résultat négatif quantifié).}
+Sur les 54 binaires qui contiennent un AES sans table utilisable, la méthode en manque 54 sur
+54, soit un rappel de 0 pour cette catégorie, alors qu'il est de 1,000 sur les familles à
+tables. Les opcodes en récupèrent 24 (les binaires qui contiennent des instructions AES-NI : \code{trap\_aesni}, libsodium et mbedTLS). Restent 30 binaires : 12 S-box
+calculées, 12 masquées, 6 bitslicées. Ce n'est pas un échec de l'expérience : le rappel mesuré
+sur les programmes de base montre que la méthode fonctionne quand la table existe.
+
+\paragraph{Contre l'adversaire A1.} Un unique XOR par un octet (\code{trap\_xor\_sbox}) fait
+tomber le rappel à 0 sur les 12 variantes. Contre un auteur qui connaît les règles, la détection
+par constantes n'apporte \emph{aucune} garantie. Elle reste utile comme premier filtre rapide
+contre A0.
+
+\paragraph{Limites de nos propres mesures.}
+\begin{itemize}
+  \item La vérité \og présence \fg{} dépend des noms de symboles des bibliothèques. Une primitive
+        anonyme y échapperait.
+  \item OpenSSL, libsodium, SQLite et libpng ne sont présents qu'en une version et compilés par
+        Ubuntu. Seuls mbedTLS et BearSSL couvrent l'axe compilateur/optimisation.
+  \item Le corpus est petit (30 programmes), d'où des intervalles larges, en particulier en
+        macro.
+  \item Le seuil \og confiance moyenne \fg{} et la confiance basse des valeurs initiales de
+        SHA-2 ont été fixés après observation des faux positifs BLAKE2 sur ce même corpus.
+  \item Un immédiat numérique peut être confondu avec une adresse dans du code non PIE, et
+        un binaire sans en-têtes de sections est refusé.
+\end{itemize}
+
+\paragraph{Ce qu'apporterait l'approche DFG~\cite{lestringant2015} sur nos faux négatifs.}
+L'isomorphisme de graphes de flot de données de Lestringant et al.~\cite{lestringant2015}
+regarde le \emph{calcul} et non les octets :
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Faux négatif (nombre) & Constantes & + opcodes & DFG~\cite{lestringant2015} & Aligot~\cite{calvet2012} \\\midrule
+AES-NI (24, dont 6 mbedTLS) & non & \textbf{oui} & non & oui si exécuté \\
+Bitslicé (6) & non & non & \textbf{oui} & oui \\
+S-box calculée (12) & non & non & \textbf{oui} (boucle inverse + affine) & oui \\
+S-box masquée, A1 (12) & non & non & partiel (reste du tour AES) & \textbf{oui} \\
+Code lié non appelé (FP usage) & non & non & non & \textbf{oui} (non exécuté) \\
+Coût (médiane) & 0,3 s & 0,4 s & statique, modéré & exécution, élevé \\\bottomrule
+\end{tabular}
+\end{center}
+En théorie, un DFG récupérerait 18 des 30 faux négatifs restants (bitslicé et S-box calculée),
+et partiellement les 12 masqués. Il faut cependant écrire un motif par primitive, et
+l'isomorphisme de sous-graphe est NP-complet dans le cas général.
+Les méthodes dynamiques (Aligot, CryptoHunt~\cite{xu2017}) traitent tous les cas, y compris
+le faux positif dominant de l'usage (code lié mais non appelé), au prix d'une exécution
+instrumentée.
+
+% =====================================================================================
+\section{Rigueur cryptographique}
+Le tableau~\ref{tab:rigueur} donne, pour chaque programme, ce qu'il appelle réellement et
+comment nous le vérifions. Chaque binaire s'exécute à la construction : si le KAT échoue, le
+binaire est marqué en échec et exclu.
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X@{}}\toprule
+Programme & Algorithme, clé, mode & Bibliothèque & Vérification \\\midrule
+\code{ref\_aes128} & AES-128, un bloc (notre code) & -- & KAT FIPS 197 annexe C.1 \\
+\code{ref\_sha256} & SHA-256, message court ($\le$ 55 o) & -- & KAT FIPS 180-4 \og abc \fg \\
+\code{ref\_chacha20} & ChaCha20, clé 256 bits, nonce 96 bits & -- & KAT RFC 8439 §2.4.2 \\
+\code{trap\_*} (AES) & AES-128 : S-box calculée, masquée, AES-NI & -- & KAT FIPS 197 C.1 \\
+\code{trap\_dead\_*} & aucune exécution (table morte) & -- & -- \\
+\code{ossl\_aes256gcm} & AES-256-GCM, IV 96 bits, tag 128 bits & OpenSSL 3.0.13 & KAT GCM test case 14 \\
+\code{ossl\_chacha20poly1305} & ChaCha20-Poly1305, clé 256 bits, nonce 96 bits & OpenSSL 3.0.13 & aller-retour + rejet d'un chiffré altéré \\
+\code{ossl\_sha256}, \code{ossl\_sha512} & SHA-256, SHA-512 & OpenSSL 3.0.13 & KAT \og abc \fg \\
+\code{ossl\_rsa2048\_sign} & RSA-2048, $e=65537$, PKCS\#1 v1.5 (explicite) + SHA-256 & OpenSSL 3.0.13 & signature puis vérification \\
+\code{ossl\_ecdsa\_p256} & ECDSA P-256 + SHA-256 & OpenSSL 3.0.13 & signature puis vérification \\
+\code{ossl\_x25519} & X25519 & OpenSSL 3.0.13 & secrets partagés identiques \\
+\code{sodium\_*} & ChaCha20-Poly1305 IETF, SHA-256, Ed25519, AES-256-GCM & libsodium 1.0.18 & KAT ou aller-retour \\
+\code{mbed\_aes128cbc} & AES-128-CBC, sans bourrage (un bloc) & mbedTLS 3.6.8 & KAT SP 800-38A F.2.1 \\
+\code{mbed\_rsa2048\_sign} & RSA-2048 PKCS\#1 v1.5 + SHA-256, CTR\_DRBG & mbedTLS 3.6.8 & signature puis vérification \\
+\code{mbed\_ecdsa\_p256}, \code{mbed\_sha256} & ECDSA P-256, SHA-256 & mbedTLS 3.6.8 & vérification, KAT \\
+\code{bear\_aes\_ct\_cbc} & AES-128-CBC bitslicé (\code{aes\_ct}) & BearSSL 0.6 & KAT SP 800-38A F.2.1 \\
+\code{bear\_sha256} & SHA-256 & BearSSL 0.6 & KAT \og abc \fg \\
+\code{neg\_*} & aucune crypto (tri, CRC-32, SQLite, PNG) & zlib, SQLite, libpng & valeur de contrôle CRC, résultat attendu \\\bottomrule
+\end{tabularx}
+\caption{Corpus : ce que chaque programme fait réellement.}
+\label{tab:rigueur}
+\end{table}
+
+\paragraph{Justification des choix.} RSA-2048 avec $e=65537$ est le minimum recommandé par le
+NIST jusqu'en 2030. PKCS\#1~v1.5 est choisi parce qu'il laisse une signature détectable (le
+préfixe DigestInfo), alors que PSS n'en laisse pas. AES-GCM et ChaCha20-Poly1305 sont les deux
+AEAD de TLS~1.3. L'IV de GCM fait 96 bits, la taille recommandée par SP 800-38D.
+\textbf{Nos implémentations \og école \fg{} ne sont pas sûres} : l'AES de
+\code{aes128\_core.h} fait des accès mémoire dépendant de la clé, ce qui l'expose à une
+attaque par cache. C'est acceptable ici car il ne sert qu'à produire des binaires de test et
+ne protège aucun secret. De même, la clé et l'IV nuls de GCM viennent du vecteur de test.
+
+% =====================================================================================
+\section{Usage d'assistants de génération de code et audit}
+\paragraph{Déclaration (énoncé §1.6).} Outil : Claude (Anthropic), modèle Claude Opus 5.5, via
+Claude Code. Parties concernées : l'ensemble du code (corpus, détecteur, évaluation, tests,
+Dockerfile) et la documentation, détaillés avec leurs dates dans \code{AI\_USAGE.md}.
+% À COMPLÉTER PAR VOUS : ce que vous avez écrit ou réécrit vous-mêmes, et comment.
+
+\paragraph{Audit.} L'audit ligne à ligne du code cryptographique figure dans
+\code{report/AUDIT.md}. Pour chaque fonction qui calcule une constante ou appelle une
+bibliothèque, il donne ce que fait le bloc, la référence de la norme et la vérification
+indépendante (test unitaire ou KAT). Défauts trouvés et corrigés :
+\begin{enumerate}
+  \item \code{ref\_sha256.c} : \code{sha256\_short} ne vérifiait pas la longueur du message.
+        À partir de 56 octets, la longueur écrasait le message ; au-delà de 63, débordement
+        de tampon. Correction : refus explicite au-delà de 55 octets.
+  \item \code{ossl\_rsa2048\_sign.c} : le bourrage PKCS\#1~v1.5 reposait sur la valeur par
+        défaut d'OpenSSL. Il est désormais fixé explicitement, pour que le code fasse
+        visiblement ce que le rapport annonce.
+  \item Détecteur : une table stockée dans \code{.text} (assembleur d'OpenSSL) était considérée
+        \og référencée par définition \fg, comme un immédiat. Les tables passent désormais par
+        le filtre de références.
+  \item Détecteur : des morceaux de table trouvés à des centaines de Kio d'intervalle formaient
+        un seul \og hit \fg{} géant, presque toujours référencé. L'étendue est désormais bornée.
+  \item Détecteur : en mode \code{--no-code}, le mode par défaut n'annonçait jamais rien.
+  \item Protocole : l'axe optimisation ne recompilait aucune bibliothèque. mbedTLS et BearSSL
+        sont désormais recompilés par variante (section~\ref{sec:axes}).
+  \item Protocole : la marge du filtre était réglée et évaluée sur le même piège. Un piège
+        témoin a été ajouté.
+\end{enumerate}
+
+% =====================================================================================
 \section{Conclusion}
+Contre un développeur non hostile, la recherche de constantes répond très bien à la question
+\og la primitive est-elle dans le fichier ? \fg{} : précision de 1,000 et rappel de 0,931 (0,962
+avec les opcodes), insensible au compilateur et à l'optimisation, et nettement au-dessus des
+règles findcrypt, dont nous avons identifié plusieurs défauts. Elle répond mal à la question de
+l'analyste, \og la primitive est-elle utilisée ? \fg{} : la liaison statique fait chuter la
+précision sous 0,45. Ses angles morts sont précis et quantifiés : AES sans table (instructions
+matérielles, bitslicing, tables générées) et tout adversaire qui masque ses tables. Pour ces
+cas, la littérature propose de regarder le calcul plutôt que les octets, avec des graphes de
+flot de données~\cite{lestringant2015} ou une exécution~\cite{calvet2012}.
 
 \bibliographystyle{plain}
 \bibliography{references}

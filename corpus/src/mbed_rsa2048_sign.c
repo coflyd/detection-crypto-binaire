@@ -1,6 +1,6 @@
-/* mbed_rsa2048_sign : RSA-2048, e = 65537, signature PKCS#1 v1.5 + SHA-256 (mbedTLS 3.6).
- * L'aléa vient de CTR_DRBG (SP 800-90A, fondé sur AES-256) alimenté par l'accumulateur
- * d'entropie (SHA-512) : AES et SHA-512 sont donc AUSSI utilisés, et la vérité terrain le dit. */
+/* mbed_rsa2048_sign: RSA-2048, e = 65537, PKCS#1 v1.5 signature + SHA-256 (mbedTLS 3.6).
+ * Randomness comes from CTR_DRBG (SP 800-90A, based on AES-256) fed by the entropy accumulator
+ * (SHA-512): AES and SHA-512 are therefore ALSO used, and the ground truth says so. */
 #include "common.h"
 #include <mbedtls/rsa.h>
 #include <mbedtls/sha256.h>

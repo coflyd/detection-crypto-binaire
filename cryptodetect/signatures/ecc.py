@@ -1,26 +1,26 @@
-"""Courbes elliptiques normalisées.
+"""Standardised elliptic curves.
 
-Une courbe est définie par des paramètres de domaine publics : le corps (premier p), l'équation
-(a, b ou d), un point de base G = (Gx, Gy) et son ordre n. Toute implémentation doit les
-connaître, donc les stocker. Ce qui varie, c'est la REPRÉSENTATION :
+A curve is defined by public domain parameters: the field (prime p), the equation (a, b or d),
+a base point G = (Gx, Gy) and its order n. Every implementation must know them, hence store
+them. What varies is the REPRESENTATION:
 
-* big-endian (tables d'OpenSSL ec_curve.c, encodages DER/SEC1) ;
-* little-endian par « limbs » de 32 ou 64 bits (mbedTLS, code assembleur) : mis bout à bout,
-  des limbs little-endian redonnent exactement l'entier en little-endian ;
-* radix 2^51 (5 limbs de 51 bits dans des mots de 64 bits) pour Curve25519/Ed25519
-  (libsodium « fe51 », OpenSSL) : l'entier n'apparaît JAMAIS d'un seul tenant.
+* big-endian (OpenSSL's ec_curve.c tables, DER/SEC1 encodings);
+* little-endian 32- or 64-bit "limbs" (mbedTLS, assembly code): little-endian limbs laid end
+  to end give exactly the little-endian integer;
+* radix 2^51 (5 limbs of 51 bits in 64-bit words) for Curve25519/Ed25519 (libsodium "fe51",
+  OpenSSL): the integer NEVER appears in one piece.
 
-Règle de confiance : un paramètre isolé peut être une coïncidence (surtout p, très structuré) ;
-deux paramètres distincts de la même courbe ne le sont presque jamais.
-Les tests unitaires vérifient que G est bien sur la courbe : nos constantes sont cohérentes.
+Confidence rule: a single parameter can be a coincidence (especially p, which is very
+structured); two distinct parameters of the same curve close to each other almost never are.
+The unit tests check that G lies on the curve: our constants are mutually consistent.
 """
 from dataclasses import dataclass, field
 
-from .base import Hit, Signature, WordSetSig
+from .base import Hit, Signature, WordSetSig, best_window, find_all
 
-SRC_NIST = "NIST SP 800-186 (2023) §3.2.1 ; FIPS 186-5"
-SRC_SEC2 = "Certicom, SEC 2 v2.0 (2010) §2.4.1"
-SRC_25519 = "RFC 7748 (2016) §4.1 ; RFC 8032 (2017) §5.1"
+SRC_NIST = "NIST SP 800-186 (2023) section 3.2.1; FIPS 186-5"
+SRC_SEC2 = "Certicom, SEC 2 v2.0 (2010) section 2.4.1"
+SRC_25519 = "RFC 7748 (2016) section 4.1; RFC 8032 (2017) section 5.1"
 
 P256 = dict(
     p=0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff,
@@ -43,82 +43,80 @@ SECP256K1 = dict(
 
 P25519 = 2**255 - 19
 ED25519_D = (-121665 * pow(121666, -1, P25519)) % P25519          # d = -121665/121666 mod p
-ED25519_L = 2**252 + 27742317777372353535851937790883648493       # ordre du sous-groupe premier
-SQRT_M1 = pow(2, (P25519 - 1) // 4, P25519)                         # racine de -1 mod p
+ED25519_L = 2**252 + 27742317777372353535851937790883648493       # order of the prime subgroup
+SQRT_M1 = pow(2, (P25519 - 1) // 4, P25519)                         # a square root of -1 mod p
 
 
-# Implémentations dérivées de « ref10 » (Bernstein et al., code de référence Ed25519) :
-# d est stocké en 10 limbs SIGNÉS de 26/25 bits alternés (radix 2^25.5). Le test unitaire
-# vérifie que sum(l_i * 2^ceil(25.5 i)) = d mod p : la constante est expliquée, pas recopiée.
+# Implementations derived from "ref10" (Bernstein et al., Ed25519 reference code) store d as
+# 10 SIGNED limbs of alternately 26 and 25 bits (radix 2^25.5). The unit test checks that
+# sum(l_i * 2^ceil(25.5 i)) = d mod p: the constant is explained, not copied.
 REF10_D = [-10913610, 13857413, -15372611, 6949391, 114729, -8787816, -6275908, -3247719, -18696448, -12055116]
 REF10_WEIGHTS = [0, 26, 51, 77, 102, 128, 153, 179, 204, 230]
-# Réduction modulo L (sc_reduce de ref10) : L = 2^252 + delta, donc 2^252 = -delta (mod L), et
-# -delta s'écrit en base 2^21 : 666643 + 470296*2^21 + 654183*2^42 - 997805*2^63 + 136657*2^84 - 683901*2^105.
-# Chaque limb de poids >= 2^252 est ainsi « replié » par 6 multiplications par ces constantes.
+# Reduction modulo L (ref10's sc_reduce): L = 2^252 + delta, so 2^252 = -delta (mod L), and
+# -delta written in base 2^21 is 666643 + 470296*2^21 + 654183*2^42 - 997805*2^63 + 136657*2^84
+# - 683901*2^105. Each limb of weight >= 2^252 is "folded back" by 6 multiplications by these.
 SC_REDUCE = [666643, 470296, 654183, -997805, 136657, -683901]
 
 
 def radix51(x: int) -> list[int]:
+    """Split x into 5 limbs of 51 bits, least significant first (x = sum l_i * 2^(51 i))."""
     return [(x >> (51 * i)) & ((1 << 51) - 1) for i in range(5)]
 
 
 @dataclass
 class CurveSig(Signature):
-    params: dict = field(default_factory=dict)   # nom -> entier
+    params: dict = field(default_factory=dict)   # name -> integer
     size: int = 32
-    skip_alone: tuple = ("p",)                   # paramètres trop structurés pour conclure seuls
-
-    def _patterns(self):
-        for name, v in self.params.items():
-            yield name, "BE", v.to_bytes(self.size, "big")
-            yield name, "LE", v.to_bytes(self.size, "little")
+    skip_alone: tuple = ("p",)                   # parameters too structured to conclude alone
 
     def scan(self, region):
-        found = {}
-        for name, order, pat in self._patterns():
-            pos = region.data.find(pat)
-            if pos != -1 and name not in found:
-                found[name] = (pos, order)
-        if not found:
+        occ = []
+        for name, v in self.params.items():
+            for order, pat in (("BE", v.to_bytes(self.size, "big")), ("LE", v.to_bytes(self.size, "little"))):
+                occ += [(pos, (name, order)) for pos in find_all(region.data, pat, limit=16)]
+        if not occ:
             return []
-        if len(found) >= 2:
+        # The parameters of one curve are stored together (one structure): we only count those
+        # that fall within 16 parameter sizes of each other.
+        _, (start, last) = best_window(occ, 16 * self.size)
+        found = sorted({key for pos, key in occ if start <= pos <= last})
+        names = {n for n, _ in found}
+        if len(names) >= 2:
             conf = "high"
-        elif set(found) <= set(self.skip_alone):
+        elif names <= set(self.skip_alone):
             conf = "low"
         else:
             conf = "medium"
-        start = min(p for p, _ in found.values())
-        end = max(p for p, _ in found.values()) + self.size
-        detail = ", ".join(f"{n}({o})" for n, (_, o) in sorted(found.items()))
-        return [Hit(self.id, self.family, conf, region.name, region.vaddr + start, end - start,
-                    f"{len(found)} paramètre(s) : {detail}", region.is_code)]
+        detail = ", ".join(f"{n}({o})" for n, o in found)
+        return [Hit(self.id, self.family, conf, region.name, region.vaddr + start, last + self.size - start,
+                    f"{len(names)} parameter(s): {detail}", region.is_code, True)]
 
 
 def signatures():
     def nist(c):
         return {k: c[k] for k in ("p", "b", "n", "gx", "gy")}
     return [
-        CurveSig("ecc.p256", "P256", "Paramètres de domaine P-256",
-                 "p = 2^256-2^224+2^192+2^96-1 (premier de Solinas), b, n, G.", SRC_NIST,
+        CurveSig("ecc.p256", "P256", "P-256 domain parameters",
+                 "p = 2^256-2^224+2^192+2^96-1 (a Solinas prime), b, n, G.", SRC_NIST,
                  params=nist(P256), size=32),
-        CurveSig("ecc.p384", "P384", "Paramètres de domaine P-384",
+        CurveSig("ecc.p384", "P384", "P-384 domain parameters",
                  "p = 2^384-2^128-2^96+2^32-1, b, n, G.", SRC_NIST, params=nist(P384), size=48),
-        CurveSig("ecc.secp256k1", "SECP256K1", "Paramètres de domaine secp256k1",
-                 "p = 2^256-2^32-977, y^2 = x^3+7 (courbe de Koblitz), n, G.", SRC_SEC2,
+        CurveSig("ecc.secp256k1", "SECP256K1", "secp256k1 domain parameters",
+                 "p = 2^256-2^32-977, y^2 = x^3+7 (a Koblitz curve), n, G.", SRC_SEC2,
                  params={k: SECP256K1[k] for k in ("p", "n", "gx", "gy")}, size=32),
-        CurveSig("ecc.25519", "CURVE25519", "Constantes Curve25519/Ed25519 (entiers 255 bits)",
-                 "p = 2^255-19, d = -121665/121666 mod p, ordre L du sous-groupe.", SRC_25519,
+        CurveSig("ecc.25519", "CURVE25519", "Curve25519/Ed25519 constants (255-bit integers)",
+                 "p = 2^255-19, d = -121665/121666 mod p, order L of the prime subgroup.", SRC_25519,
                  params={"p": P25519, "d": ED25519_D, "L": ED25519_L}, size=32),
-        WordSetSig("ecc.25519_fe51", "CURVE25519", "Constantes Ed25519 en radix 2^51 (fe51)",
-                   "d, 2d et sqrt(-1) découpés en 5 limbs de 51 bits (arithmétique 64 bits rapide).",
+        WordSetSig("ecc.25519_fe51", "CURVE25519", "Ed25519 constants in radix 2^51 (fe51)",
+                   "d, 2d and sqrt(-1) split into 5 limbs of 51 bits (fast 64-bit arithmetic).",
                    SRC_25519, "high",
                    words=radix51(ED25519_D) + radix51(2 * ED25519_D % P25519) + radix51(SQRT_M1),
                    width=8, min_hits=5, window=512),
-        WordSetSig("ecc.25519_ref10", "CURVE25519", "Constante d d'Ed25519 en radix 2^25.5 (ref10)",
-                   "d découpé en 10 limbs signés de 26/25 bits (int32).", SRC_25519, "high",
+        WordSetSig("ecc.25519_ref10", "CURVE25519", "Ed25519 constant d in radix 2^25.5 (ref10)",
+                   "d split into 10 signed limbs of 26/25 bits (int32).", SRC_25519, "high",
                    words=[v & 0xFFFFFFFF for v in REF10_D], width=4, min_hits=8, window=128),
-        WordSetSig("ecc.25519_scred", "CURVE25519", "Constantes de réduction modulo L (sc_reduce)",
-                   "delta = L - 2^252 en base 2^21 ; multiplicateurs immédiats de la réduction des scalaires.",
+        WordSetSig("ecc.25519_scred", "CURVE25519", "Reduction constants modulo L (sc_reduce)",
+                   "delta = L - 2^252 in base 2^21; immediate multipliers of the scalar reduction.",
                    SRC_25519, "medium",
                    words=[v & 0xFFFFFFFF for v in SC_REDUCE] + [(-v) & 0xFFFFFFFF for v in SC_REDUCE],
                    width=4, min_hits=5, window=8192),

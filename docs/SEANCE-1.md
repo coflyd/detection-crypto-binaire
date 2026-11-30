@@ -11,7 +11,7 @@
   cd ~/Desktop/Cryptography/detection-crypto-binaire
   git checkout main     # la solution : le détecteur y fonctionne déjà
   make image          # si l'image n'existe pas déjà (≈ 10 min)
-  ls build/corpus/bin | wc -l   # 324 : le corpus complet a été construit cette nuit, rien à refaire
+  ls build/corpus/bin | wc -l   # 360 : le corpus complet a été construit cette nuit, rien à refaire
   ```
 - [ ] Lire [`00-COMMENCER-ICI.md`](00-COMMENCER-ICI.md).
 

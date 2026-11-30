@@ -1,6 +1,6 @@
-/* ref_sha256 : SHA-256 « école » (FIPS 180-4 §6.2), table K et valeurs initiales H0 en clair.
- * K[i]  = 32 premiers bits de la partie fractionnaire de la racine CUBIQUE  du i-ème nombre premier.
- * H0[i] = 32 premiers bits de la partie fractionnaire de la racine CARRÉE   du i-ème nombre premier. */
+/* ref_sha256: textbook SHA-256 (FIPS 180-4 section 6.2), K table and initial values H0 in clear.
+ * K[i]  = first 32 bits of the fractional part of the CUBE root   of the i-th prime.
+ * H0[i] = first 32 bits of the fractional part of the SQUARE root of the i-th prime. */
 #include "common.h"
 
 static const uint32_t K[64] = {
@@ -33,8 +33,12 @@ static void compress(uint32_t h[8], const uint8_t blk[64]) {
     h[0]+=a; h[1]+=b; h[2]+=c; h[3]+=d; h[4]+=e; h[5]+=f; h[6]+=g; h[7]+=hh;
 }
 
-/* Message court (< 56 octets) : un seul bloc après remplissage. Suffit pour le KAT. */
-static void sha256_short(const uint8_t *m, size_t n, uint8_t out[32]) {
+/* Short message only (at most 55 bytes): one block after padding (FIPS 180-4 section 5.1.1:
+ * message || 0x80 || zeros || 64-bit length). Enough for the KAT.
+ * Audit fix: the original version did not check n; n >= 56 would overwrite the length field
+ * and n > 63 would overflow blk[]. It now refuses such inputs. */
+static int sha256_short(const uint8_t *m, size_t n, uint8_t out[32]) {
+    if (n > 55) return -1;
     uint32_t h[8] = {0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
     uint8_t blk[64] = {0};
     memcpy(blk, m, n); blk[n] = 0x80;
@@ -42,11 +46,12 @@ static void sha256_short(const uint8_t *m, size_t n, uint8_t out[32]) {
     for (int i = 0; i < 8; i++) blk[63 - i] = (uint8_t)(bits >> (8 * i));
     compress(h, blk);
     for (int i = 0; i < 8; i++) { out[4*i]=h[i]>>24; out[4*i+1]=h[i]>>16; out[4*i+2]=h[i]>>8; out[4*i+3]=h[i]; }
+    return 0;
 }
 
 int main(void) {
     uint8_t d[32];
-    sha256_short((const uint8_t *)"abc", 3, d);
+    CHECK(sha256_short((const uint8_t *)"abc", 3, d) == 0);
     CHECK(hexeq(d, 32, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"));
     puts("ref_sha256: KAT FIPS 180-4 'abc' OK");
     return 0;

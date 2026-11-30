@@ -1,2 +1,2 @@
-"""cryptodetect : détection statique de primitives cryptographiques dans des ELF x86-64."""
-__version__ = "1.0.0"
+"""cryptodetect: static detection of cryptographic primitives in x86-64 ELF binaries."""
+__version__ = "1.1.0"

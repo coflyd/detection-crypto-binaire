@@ -1,6 +1,7 @@
-/* ossl_aes256gcm : AES-256-GCM via l'API EVP d'OpenSSL 3.0.
- * Clé 256 bits, IV 96 bits (taille recommandée NIST SP 800-38D §5.2.1.1), tag 128 bits.
- * KAT : McGrew & Viega, « The GCM mode », test case 14 (K=0^256, IV=0^96, P=0^128). */
+/* ossl_aes256gcm: AES-256-GCM through the EVP API of OpenSSL 3.0.
+ * 256-bit key, 96-bit IV (size recommended by NIST SP 800-38D section 5.2.1.1), 128-bit tag.
+ * KAT: McGrew & Viega, "The Galois/Counter Mode of Operation", test case 14 (K=0^256, IV=0^96, P=0^128).
+ * The all-zero key and IV come from the test vector: never reuse a (key, IV) pair in real use. */
 #include "common.h"
 #include <openssl/evp.h>
 

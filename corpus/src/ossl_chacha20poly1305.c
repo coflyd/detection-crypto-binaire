@@ -1,5 +1,5 @@
-/* ossl_chacha20poly1305 : AEAD ChaCha20-Poly1305 (RFC 8439) via EVP. Clé 256 bits, nonce 96 bits.
- * Vérifie l'aller-retour et le rejet d'un chiffré modifié. */
+/* ossl_chacha20poly1305: ChaCha20-Poly1305 AEAD (RFC 8439) through EVP. 256-bit key, 96-bit nonce,
+ * 128-bit tag. Checks the round trip and the rejection of a modified ciphertext. */
 #include "common.h"
 #include <openssl/evp.h>
 
@@ -17,12 +17,12 @@ static int run(int enc, const unsigned char *key, const unsigned char *iv, const
 
 int main(void) {
     unsigned char key[32], iv[12] = {7}, ct[32], back[32], tag[16];
-    const unsigned char msg[32] = "message de trente-deux octets!!";
+    const unsigned char msg[32] = "a thirty-two byte long message!";
     for (int i = 0; i < 32; i++) key[i] = (unsigned char)i;
     CHECK(run(1, key, iv, msg, 32, ct, tag));
     CHECK(run(0, key, iv, ct, 32, back, tag) && memcmp(back, msg, 32) == 0);
     ct[0] ^= 1;
-    CHECK(!run(0, key, iv, ct, 32, back, tag));          /* le tag doit refuser le chiffré altéré */
-    puts("ossl_chacha20poly1305: aller-retour + rejet OK");
+    CHECK(!run(0, key, iv, ct, 32, back, tag));          /* the tag must reject the altered ciphertext */
+    puts("ossl_chacha20poly1305: round trip + rejection OK");
     return 0;
 }

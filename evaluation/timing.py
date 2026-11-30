@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Temps d'analyse, avec répétitions (l'énoncé exige plusieurs mesures, pas une seule).
+"""Analysis time, with repetitions (the assignment asks for several measurements, not one).
 
-Échantillon : toutes les variantes gcc -O2 (dynamiques et statiques) ; R = 5 répétitions par
-binaire et par outil ; on rapporte moyenne et écart-type. Attention : sous Docker sur Mac
-Apple Silicon, le code x86-64 est ÉMULÉ ; les temps absolus ne valent que pour cette machine,
-seule la comparaison entre outils sur la même machine a un sens.
+Sample: every gcc -O2 variant (dynamic and static); R = 5 repetitions per binary and per tool;
+we report mean and standard deviation. Warning: under Docker on an Apple Silicon Mac, x86-64
+code is EMULATED; absolute times are only valid for that machine, only the comparison between
+tools on the same machine is meaningful.
 """
 import json
 import os
@@ -34,10 +34,10 @@ def measure(fn, path):
 
 def main(corpus="build/corpus", out="results"):
     rules = yara.compile(filepath=os.environ.get("FINDCRYPT_RULES", "/opt/findcrypt/findcrypt3.rules"))
-    idx = [e for e in json.load(open(os.path.join(corpus, "index.json")))
-           if e["status"] == "ok" and e["compiler"] == "gcc" and e["opt"] == "O2"]
-    tools = {"constantes seules": lambda p: scan(p, with_code=False),
-             "complet (avec désassemblage)": lambda p: scan(p, with_code=True),
+    with open(os.path.join(corpus, "index.json")) as f:
+        idx = [e for e in json.load(f) if e["status"] == "ok" and e["compiler"] == "gcc" and e["opt"] == "O2"]
+    tools = {"constants only": lambda p: scan(p, with_code=False),
+             "full (with disassembly)": lambda p: scan(p, with_code=True),
              "YARA findcrypt3": lambda p: rules.match(p, timeout=120)}
     res = []
     for i, e in enumerate(idx, 1):
@@ -47,18 +47,19 @@ def main(corpus="build/corpus", out="results"):
             row[name] = measure(fn, path)
         res.append(row)
         print(f"[{i}/{len(idx)}] {e['id']}", flush=True)
+    os.makedirs(os.path.join(out, "figures"), exist_ok=True)
     with open(os.path.join(out, "timing.json"), "w") as f:
         json.dump(dict(machine=platform.machine(), python=platform.python_version(), repeats=R, rows=res), f, indent=1)
     fig, ax = plt.subplots(figsize=(7, 4))
     for name, mk in zip(tools, "os^"):
         ax.errorbar([r["size"] / 2**20 for r in res], [r[name][0] for r in res],
                     yerr=[r[name][1] for r in res], fmt=mk, label=name, capsize=2)
-    ax.set_xlabel("taille du binaire strippé (Mio)"); ax.set_ylabel(f"temps (s), moyenne ± écart-type, R={R}")
-    ax.set_yscale("log"); ax.legend(fontsize=8); ax.set_title("Coût de l'analyse selon la taille")
+    ax.set_xlabel("size of the stripped binary (MiB)"); ax.set_ylabel(f"time (s), mean ± std. dev., R={R}")
+    ax.set_yscale("log"); ax.legend(fontsize=8); ax.set_title("Analysis cost versus size")
     fig.tight_layout(); fig.savefig(os.path.join(out, "figures", "timing.png"), dpi=130)
     with open(os.path.join(out, "timing.md"), "w") as f:
-        f.write(f"# Temps d'analyse (R = {R} répétitions, machine {platform.machine()} émulée si Mac ARM)\n\n")
-        f.write("| Binaire | Taille (Kio) | " + " | ".join(tools) + " |\n|---|---|" + "---|" * len(tools) + "\n")
+        f.write(f"# Analysis time (R = {R} repetitions, machine {platform.machine()}; see results/environment.txt)\n\n")
+        f.write("| Binary | Size (KiB) | " + " | ".join(tools) + " |\n|---|---|" + "---|" * len(tools) + "\n")
         for r in res:
             f.write(f"| `{r['id']}` | {r['size'] // 1024} | " +
                     " | ".join(f"{r[n][0]:.3f} ± {r[n][1]:.3f}" for n in tools) + " |\n")

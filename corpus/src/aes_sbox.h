@@ -1,4 +1,4 @@
-/* S-box AES, FIPS 197 figure 7. Incluse par les programmes qui veulent la table en clair. */
+/* AES S-box, FIPS 197 figure 7. Included by the programs that want the table in clear. */
 #ifndef AES_SBOX_H
 #define AES_SBOX_H
 #include <stdint.h>

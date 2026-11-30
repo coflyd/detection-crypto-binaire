@@ -1,4 +1,5 @@
-/* ossl_x25519 : échange de clé X25519 (RFC 7748) entre deux paires générées, via EVP. */
+/* ossl_x25519: X25519 key exchange (RFC 7748) between two generated key pairs, through EVP.
+ * Indirect use: key generation draws randomness from OpenSSL's CTR-DRBG (AES-256). */
 #include "common.h"
 #include <openssl/evp.h>
 
@@ -14,6 +15,6 @@ int main(void) {
     EVP_PKEY *a = EVP_PKEY_Q_keygen(NULL, NULL, "X25519"), *b = EVP_PKEY_Q_keygen(NULL, NULL, "X25519");
     unsigned char ka[32], kb[32];
     CHECK(a && b && derive(a, b, ka) && derive(b, a, kb) && memcmp(ka, kb, 32) == 0);
-    puts("ossl_x25519: secret partagé identique OK");
+    puts("ossl_x25519: identical shared secret OK");
     return 0;
 }

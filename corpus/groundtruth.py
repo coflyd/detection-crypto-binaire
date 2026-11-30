@@ -1,22 +1,22 @@
-"""Vérité terrain « présence » : quelles primitives sont DANS le fichier ?
+"""Ground truth for "presence": which primitives are INSIDE the file?
 
-On ne peut pas utiliser le détecteur pour fabriquer sa propre vérité terrain (ce serait
-circulaire). On utilise donc une source INDÉPENDANTE : la table des symboles de la version
-NON strippée du même binaire (mêmes octets de code, symboles en plus). Un symbole local ou
-global défini dont le nom désigne une primitive prouve que son code est lié dans le fichier.
+The detector cannot be used to build its own ground truth (that would be circular). We use an
+INDEPENDENT source instead: the symbol table of the UNSTRIPPED build of the same binary (same
+code bytes, plus symbols). A defined local or global symbol whose name designates a primitive
+proves that its code is linked into the file.
 
-Limites (à discuter dans le rapport) :
- * dépend des conventions de nommage des bibliothèques (motifs ci-dessous, relus à la main) ;
- * « présent » != « exécuté » : la liaison statique tire des objets entiers ;
- * ne voit pas la crypto anonyme (fonctions sans symbole parlant) : nos ref_/trap_ sont donc
-   nommés explicitement ;
- * une famille peut être présente uniquement sous forme matérielle (AES-NI) : c'est voulu,
-   c'est exactement ce que la détection par constantes doit rater.
+Limitations (discussed in the report):
+ * depends on the libraries' naming conventions (patterns below, reviewed by hand);
+ * "present" != "executed": static linking pulls whole object files;
+ * blind to anonymous cryptography (functions without a meaningful symbol): our ref_/trap_
+   programs are therefore declared explicitly in manifest.json ("own");
+ * a family may be present only in hardware form (AES-NI): this is intended, it is exactly
+   what detection by constants is expected to miss.
 """
 import re
 import subprocess
 
-# Motifs sur les noms de symboles DÉFINIS. Insensibles à la casse.
+# Patterns over the names of DEFINED symbols. Case-insensitive.
 PATTERNS = {
     "AES":        r"(^|_)aes|rijndael|^FSb$|^RSb$|^FT[0-3]$|^RT[0-3]$|^Te[0-4]$|^Td[0-4]$",
     "SHA1":       r"sha1(?![0-9])|sha_1",
@@ -31,9 +31,9 @@ PATTERNS = {
     "CURVE25519": r"25519|ed25519|x25519",
     "CRC32":      r"crc32|crc_table|crc_braid",
 }
-# Faux amis connus, trouvés en relisant les preuves (present_evidence) du corpus :
-#  - sondes CPU (sodium_runtime_has_aesni) : tester la présence d'AES-NI n'est pas faire de l'AES ;
-#  - courbes Brainpool (brainpoolP256r1) : même taille que P-256, mais AUTRE courbe.
+# Known false friends, found by reviewing the evidence (present_evidence) of the corpus:
+#  - CPU probes (sodium_runtime_has_aesni): testing for AES-NI is not doing AES;
+#  - Brainpool curves (brainpoolP256r1): same size as P-256, but ANOTHER curve.
 EXCLUDE = re.compile(r"^(_?_?(libc|GLOBAL|IO_|dl_|nss_))|errstr|_str$|^ossl_param|has_aesni|has_pclmul", re.I)
 FAMILY_EXCLUDE = {"P256": re.compile("brainpool", re.I), "P384": re.compile("brainpool", re.I)}
 _COMPILED = {f: re.compile(p, re.I) for f, p in PATTERNS.items()}
@@ -45,7 +45,7 @@ def defined_symbols(path: str) -> list[str]:
 
 
 def present_families(path: str, max_evidence: int = 5) -> dict:
-    """famille -> quelques symboles qui prouvent sa présence."""
+    """family -> a few symbols that prove its presence."""
     found = {}
     for sym in defined_symbols(path):
         if EXCLUDE.search(sym):
