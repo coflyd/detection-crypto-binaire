@@ -1,4 +1,4 @@
-/* ossl_sha512 : SHA-512 via EVP_Digest (OpenSSL 3.0). KAT FIPS 180-4 « abc ». */
+/* ossl_sha512: SHA-512 through EVP_Digest (OpenSSL 3.0). KAT FIPS 180-4 "abc". */
 #include "common.h"
 #include <openssl/evp.h>
 

@@ -1,4 +1,4 @@
-/* mbed_sha256 : SHA-256 via mbedtls_sha256 (mbedTLS 3.6). KAT « abc ». */
+/* mbed_sha256: SHA-256 through mbedtls_sha256 (mbedTLS 3.6). KAT "abc". */
 #include "common.h"
 #include <mbedtls/sha256.h>
 

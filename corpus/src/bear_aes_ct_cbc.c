@@ -1,6 +1,6 @@
-/* bear_aes_ct_cbc : AES-128-CBC avec l'implémentation « aes_ct » de BearSSL 0.6 :
- * AES BITSLICÉ à temps constant (Käsper & Schwabe 2009 ; Pornin). La S-box est calculée
- * par un circuit booléen (Boyar-Peralta), elle n'existe jamais en mémoire. Faux négatif attendu. */
+/* bear_aes_ct_cbc: AES-128-CBC with BearSSL 0.6's "aes_ct" implementation: constant-time
+ * BITSLICED AES (Kasper & Schwabe 2009; Pornin). The S-box is computed by a boolean circuit
+ * (Boyar-Peralta) and never exists in memory. Expected false negative. */
 #include "common.h"
 #include <bearssl.h>
 

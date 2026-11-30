@@ -1,17 +1,17 @@
-"""Types de signatures et moteur de recherche.
+"""Signature types and the search engine.
 
-Trois façons de reconnaître une constante, selon la forme qu'elle prend dans le binaire :
+There are three ways to recognise a constant, depending on the shape it takes in a binary:
 
-* BytesSig   : une suite d'octets exacte (S-box AES, chaîne "expand 32-byte k", OID DER...).
-* ChunkSig   : une TABLE de mots (32/64 bits). On cherche des morceaux de k mots consécutifs et
-               on compte combien de morceaux distincts sont présents. Résiste aux tables
-               dupliquées ou réordonnées par les implémentations assembleur.
-* WordSetSig : un ENSEMBLE de mots qui doivent apparaître proches les uns des autres, dans
-               n'importe quel ordre et sans alignement. C'est la forme des constantes
-               « immédiates » encodées dans les instructions (mov reg, 0x6a09e667).
+* BytesSig   : an exact byte string (AES S-box, the "expand 32-byte k" string, a DER OID...).
+* ChunkSig   : a TABLE of 32/64-bit words. We look for chunks of k consecutive words and count
+               how many distinct chunks are present close to each other. This survives tables
+               that assembly implementations duplicate or reorder.
+* WordSetSig : a SET of words that must appear close to each other, in any order and without
+               alignment. This is the shape of "immediate" constants encoded inside
+               instructions (mov reg, 0x6a09e667).
 
-Chaque signature porte son explication (origin) et sa source primaire (source) :
-une signature qu'on ne sait pas expliquer ne compte pas.
+Every signature carries its explanation (origin) and its primary source (source):
+a signature we cannot explain does not count (assignment, section 9.2).
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ CONFIDENCE_RANK = {"low": 0, "medium": 1, "high": 2}
 
 @dataclass
 class Region:
-    """Un morceau du binaire chargé en mémoire (une section ELF)."""
+    """A piece of the binary that is loaded in memory (one ELF section)."""
     name: str
     vaddr: int
     data: bytes
@@ -35,23 +35,46 @@ class Hit:
     family: str
     confidence: str
     section: str
-    vaddr: int          # adresse virtuelle du début de la correspondance
-    length: int         # étendue couverte (octets)
-    detail: str         # ex. "8/8 mots, little-endian"
-    in_code: bool       # trouvé dans une section exécutable (constante immédiate)
+    vaddr: int          # virtual address of the start of the match
+    length: int         # covered span (bytes)
+    detail: str         # e.g. "8/8 words, little-endian"
+    in_code: bool       # found in an executable section
+    is_table: bool      # contiguous data (a table) rather than scattered instruction immediates
 
     def overlaps(self, other: "Hit") -> bool:
         return self.section == other.section and \
             self.vaddr < other.vaddr + other.length and other.vaddr < self.vaddr + self.length
 
 
-def _find_all(data: bytes, pat: bytes, limit: int = 4096):
-    """Toutes les positions de pat dans data (plafonné pour borner le coût)."""
+def find_all(data: bytes, pat: bytes, limit: int = 4096) -> list[int]:
+    """Every position of pat in data (capped, to bound the cost on huge binaries)."""
     out, i = [], data.find(pat)
     while i != -1 and len(out) < limit:
         out.append(i)
         i = data.find(pat, i + 1)
     return out
+
+
+def best_window(occ: list[tuple[int, int]], window: int):
+    """Sliding window (two pointers) over occurrences.
+
+    occ: list of (position, key). Returns (number of DISTINCT keys, (first position, last position))
+    for the window of at most `window` bytes that contains the most distinct keys.
+    Cost: O(n log n) for the sort, then O(n): each occurrence enters and leaves the window once.
+    """
+    occ = sorted(occ)
+    best, span, left, counts = 0, None, 0, {}
+    for pos, key in occ:
+        counts[key] = counts.get(key, 0) + 1
+        while pos - occ[left][0] > window:          # shrink from the left until it fits
+            k = occ[left][1]
+            counts[k] -= 1
+            if counts[k] == 0:
+                del counts[k]
+            left += 1
+        if len(counts) > best:
+            best, span = len(counts), (occ[left][0], pos)
+    return best, span
 
 
 def words_to_bytes(words, width: int, order: str) -> bytes:
@@ -66,22 +89,22 @@ class Signature:
     origin: str
     source: str
     confidence: str = "high"
-    suppressed_by: list = field(default_factory=list)   # ids de signatures qui « englobent » celle-ci
+    suppressed_by: list = field(default_factory=list)   # ids of signatures that "contain" this one
 
-    def scan(self, region: Region) -> list[Hit]:  # pragma: no cover - abstrait
+    def scan(self, region: Region) -> list[Hit]:  # pragma: no cover - abstract
         raise NotImplementedError
 
 
 @dataclass
 class BytesSig(Signature):
-    patterns: dict = field(default_factory=dict)        # nom de variante -> octets
+    patterns: dict = field(default_factory=dict)        # variant name -> bytes
 
     def scan(self, region):
         hits = []
         for variant, pat in self.patterns.items():
-            for pos in _find_all(region.data, pat, limit=16):
+            for pos in find_all(region.data, pat, limit=16):
                 hits.append(Hit(self.id, self.family, self.confidence, region.name,
-                                region.vaddr + pos, len(pat), variant, region.is_code))
+                                region.vaddr + pos, len(pat), variant, region.is_code, True))
         return hits
 
 
@@ -89,23 +112,30 @@ class BytesSig(Signature):
 class ChunkSig(Signature):
     words: list = field(default_factory=list)
     width: int = 4
-    chunk: int = 4               # nombre de mots consécutifs par morceau
-    min_chunks: int = 4          # nombre de morceaux distincts requis
+    chunk: int = 4               # number of consecutive words per chunk
+    min_chunks: int = 4          # number of distinct chunks required...
+    # ...within this many bytes (0 = twice the table size). Without this bound, chunks found
+    # hundreds of KiB apart would form one huge "hit" that almost any reference falls into,
+    # which would defeat the "is the table referenced?" filter.
+    window: int = 0
 
     def scan(self, region):
         hits = []
         n = len(self.words) // self.chunk
+        size = self.chunk * self.width
+        window = self.window or 2 * len(self.words) * self.width
         for order in ("little", "big"):
-            found = []
+            occ = []
             for c in range(n):
                 pat = words_to_bytes(self.words[c * self.chunk:(c + 1) * self.chunk], self.width, order)
-                pos = region.data.find(pat)
-                if pos != -1:
-                    found.append(pos)
-            if len(found) >= self.min_chunks:
-                start, end = min(found), max(found) + self.chunk * self.width
+                occ += [(pos, c) for pos in find_all(region.data, pat, limit=64)]
+            if len({c for _, c in occ}) < self.min_chunks:
+                continue
+            found, (start, last) = best_window(occ, window)
+            if found >= self.min_chunks:
                 hits.append(Hit(self.id, self.family, self.confidence, region.name, region.vaddr + start,
-                                end - start, f"{len(found)}/{n} morceaux, {order}-endian", region.is_code))
+                                last + size - start, f"{found}/{n} chunks, {order}-endian",
+                                region.is_code, True))
         return hits
 
 
@@ -113,33 +143,25 @@ class ChunkSig(Signature):
 class WordSetSig(Signature):
     words: list = field(default_factory=list)
     width: int = 4
-    min_hits: int = 4            # nombre de mots DISTINCTS requis...
-    window: int = 512            # ...dans une fenêtre de cette taille (octets)
+    min_hits: int = 4            # number of DISTINCT words required...
+    window: int = 512            # ...within a window of this many bytes
 
     def scan(self, region):
         hits = []
         for order in ("little", "big"):
-            occ = []                                       # (position, indice du mot)
+            occ = []                                       # (position, word index)
             for idx, w in enumerate(self.words):
-                for pos in _find_all(region.data, w.to_bytes(self.width, order), limit=2048):
-                    occ.append((pos, idx))
+                occ += [(pos, idx) for pos in find_all(region.data, w.to_bytes(self.width, order), limit=2048)]
             if len({i for _, i in occ}) < self.min_hits:
                 continue
-            occ.sort()
-            best, best_span, left, counts = 0, None, 0, {}
-            for right, (pos, idx) in enumerate(occ):        # fenêtre glissante (deux pointeurs)
-                counts[idx] = counts.get(idx, 0) + 1
-                while pos - occ[left][0] > self.window:
-                    li = occ[left][1]
-                    counts[li] -= 1
-                    if counts[li] == 0:
-                        del counts[li]
-                    left += 1
-                if len(counts) > best:
-                    best, best_span = len(counts), (occ[left][0], pos + self.width)
+            best, (s, last) = best_window(occ, self.window)
             if best >= self.min_hits:
-                s, e = best_span
+                e = last + self.width
+                # Dense = the words sit next to each other: a table stored in memory, even when it
+                # lives in .text (OpenSSL's assembly keeps its tables there).
+                # Sparse = words separated by opcode bytes: real instruction immediates.
+                dense = best * self.width >= 0.9 * (e - s)
                 hits.append(Hit(self.id, self.family, self.confidence, region.name, region.vaddr + s,
-                                e - s, f"{best}/{len(self.words)} mots dans {self.window} o, {order}-endian",
-                                region.is_code))
+                                e - s, f"{best}/{len(self.words)} words within {self.window} B, {order}-endian",
+                                region.is_code, dense))
         return hits

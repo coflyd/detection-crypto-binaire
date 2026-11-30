@@ -1,4 +1,4 @@
-/* sodium_sha256 : SHA-256 via crypto_hash_sha256 (libsodium 1.0.18). KAT « abc ». */
+/* sodium_sha256: SHA-256 through crypto_hash_sha256 (libsodium 1.0.18). KAT "abc". */
 #include "common.h"
 #include <sodium.h>
 

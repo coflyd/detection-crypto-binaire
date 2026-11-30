@@ -1,5 +1,5 @@
-/* mbed_aes128cbc : AES-128-CBC via mbedTLS 3.6 (API historique mbedtls_aes_*).
- * KAT NIST SP 800-38A F.2.1 (CBC-AES128.Encrypt, premier bloc). */
+/* mbed_aes128cbc: AES-128-CBC through mbedTLS 3.6 (legacy mbedtls_aes_* API), no padding
+ * (exactly one block). KAT NIST SP 800-38A F.2.1 (CBC-AES128.Encrypt, first block). */
 #include "common.h"
 #include <mbedtls/aes.h>
 

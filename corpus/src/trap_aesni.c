@@ -1,6 +1,8 @@
-/* trap_aesni : AES-128 via les instructions matérielles AES-NI (Intel, Gueron 2010).
- * La S-box est dans le processeur : rien à trouver en mémoire. Faux négatif attendu
- * pour les constantes ; détectable par les opcodes (aesenc, aeskeygenassist). */
+/* trap_aesni: AES-128 with the AES-NI hardware instructions (Intel, Gueron 2010).
+ * The S-box lives in the processor: nothing to find in memory. Expected false negative for
+ * constants; detectable through the opcodes (aesenc, aeskeygenassist).
+ * Key expansion: aeskeygenassist computes SubWord(RotWord(w)) ^ Rcon; the three shifted XORs
+ * compute w[i] ^ w[i-1] ^ ... (FIPS 197 section 5.2); Rcon = 01,02,04,...,80,1b,36. */
 #include "common.h"
 #include <wmmintrin.h>
 #include <cpuid.h>
@@ -16,7 +18,7 @@ static __m128i expand_step(__m128i k, __m128i kg) {
 
 int main(void) {
     unsigned a, b, c, d;
-    if (!__get_cpuid(1, &a, &b, &c, &d) || !(c & bit_AES)) { puts("trap_aesni: AES-NI absent, test sauté"); return 0; }
+    if (!__get_cpuid(1, &a, &b, &c, &d) || !(c & bit_AES)) { puts("trap_aesni: no AES-NI on this CPU, test skipped"); return 0; }
     static const uint8_t key[16] = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
     static const uint8_t pt[16] = {0x00,0x11,0x22,0x33,0x44,0x55,0x66,0x77,0x88,0x99,0xaa,0xbb,0xcc,0xdd,0xee,0xff};
     __m128i rk[11];

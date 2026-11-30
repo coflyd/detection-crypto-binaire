@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""Banc d'évaluation : confronte les détections à la vérité terrain et produit results/.
+"""Evaluation bench: compares the detections with the ground truth and writes results/.
 
-Unité d'évaluation : le couple (binaire, famille). Pour chaque binaire et chaque famille de
-CRYPTO_FAMILIES (le CRC est exclu des métriques : c'est justement ce qu'on ne veut pas
-annoncer comme de la crypto), on a une vérité (oui/non) et une prédiction (oui/non) :
-    TP = annoncée et vraie, FP = annoncée à tort, FN = ratée, TN = correctement absente.
-    précision = TP / (TP + FP)       rappel = TP / (TP + FN)       F1 = moyenne harmonique
+Unit of evaluation: the pair (binary, family). For every binary and every family of
+CRYPTO_FAMILIES (CRC is left out of the metrics: it is precisely what must NOT be announced as
+cryptography) we have a truth (yes/no) and a prediction (yes/no):
+    TP = announced and true, FP = wrongly announced, FN = missed, TN = correctly absent.
+    precision = TP / (TP + FP)      recall = TP / (TP + FN)      F1 = harmonic mean
 
-Deux vérités terrain, deux questions :
-    présence (present) : « les octets de la primitive sont-ils dans le fichier ? »
-    usage    (used)    : « le programme se sert-il de la primitive ? »
+Two ground truths, two questions:
+    presence (present): "are the bytes of the primitive in the file?"
+    usage    (used)   : "does the program use the primitive?"
 
-Répétitions : la détection est déterministe ; la variabilité qui compte est celle du corpus.
-On la mesure par bootstrap PAR GRAPPES : on tire des PROGRAMMES avec remise (chacun apporte ses
-12 variantes, qui ne sont pas indépendantes entre elles), B = 1000 tirages, graine fixée, et on
-donne des intervalles à 95 % (percentiles 2,5 et 97,5). Les temps sont mesurés à part
-(evaluation/timing.py) avec plusieurs répétitions.
+Two ways of averaging, because the corpus is unbalanced (statically linked OpenSSL alone
+brings 11 families to each of its binaries):
+    micro : count TP/FP/FN over every (binary, family) pair, then divide;
+    macro : compute precision and recall PER PROGRAM (its 12 variants together), then average
+            over programs. Each program weighs the same, whatever its library.
+
+Uncertainty: detection is deterministic; the variability that matters is that of the corpus.
+We measure it with a CLUSTER bootstrap: we draw PROGRAMS with replacement (each brings its 12
+variants, which are not independent of each other), B = 1000 draws, fixed seed, and report 95 %
+intervals (2.5 and 97.5 percentiles). Times are measured separately (evaluation/timing.py).
 """
 import argparse
 import csv
@@ -27,28 +32,41 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from cryptodetect.detector import DEFAULT_MARGIN, predict  # noqa: E402
-from cryptodetect.families import CRYPTO_FAMILIES, FAMILIES  # noqa: E402
+from cryptodetect.families import CRYPTO_FAMILIES  # noqa: E402
 
 import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-SYSTEMS = ["constants", "constants+xref", "constants+hw", "full", "yara"]
-LABEL = {"constants": "constantes", "constants+xref": "constantes + références",
-         "constants+hw": "constantes + opcodes", "full": "complet (+réf. +opcodes +imports)",
-         "yara": "YARA findcrypt3"}
-YARA_FAMILIES = {"AES", "SHA1", "SHA256", "SHA512", "MD5", "CHACHA20", "RSA"}   # couvertes par findcrypt
+LABEL = {"constants": "constants", "constants+xref": "constants + references",
+         "constants+hw": "constants + opcodes", "constants+xref+hw": "constants + references + opcodes",
+         "full": "full (+ imports)", "yara": "YARA findcrypt3"}
+# Which systems make sense for which question. The reference filter and the imports are
+# evidence of USE: evaluating them against "presence" would count their intended behaviour
+# as errors, so they are only evaluated against "usage".
+SYSTEMS_FOR = {"present": ["constants", "constants+hw", "yara"],
+               "used": ["constants", "constants+xref", "constants+xref+hw", "full", "yara"]}
+YARA_FAMILIES = {"AES", "SHA1", "SHA256", "SHA512", "MD5", "CHACHA20", "RSA"}   # covered by findcrypt
+TUNING_TRAP, HELDOUT_TRAP = "trap_dead_table", "trap_dead_sha256"
 B, SEED = 1000, 42
 
 
-# ----------------------------------------------------------------------------- chargement
+# ----------------------------------------------------------------------------- loading
 def load(corpus, detections, yaradir):
     rows = []
-    for e in json.load(open(os.path.join(corpus, "index.json"))):
+    with open(os.path.join(corpus, "index.json")) as f:
+        index = json.load(f)
+    for e in index:
         if e["status"] != "ok":
+            print(f"WARNING {e['id']} skipped: {e['status']}", file=sys.stderr)
             continue
-        det = json.load(open(os.path.join(detections, e["id"] + ".json")))
-        yr = json.load(open(os.path.join(yaradir, e["id"] + ".json")))
+        with open(os.path.join(detections, e["id"] + ".json")) as f:
+            det = json.load(f)
+        if "error" in det:          # a binary the detector could not read: report it, do not crash
+            print(f"WARNING {e['id']} skipped: {det['error']}", file=sys.stderr)
+            continue
+        with open(os.path.join(yaradir, e["id"] + ".json")) as f:
+            yr = json.load(f)
         rows.append(dict(gt=e, det=det, yara=yr))
     return rows
 
@@ -59,9 +77,9 @@ def prediction(row, system, margin=None):
     return predict(row["det"], system, crypto_only=True, margin=margin)
 
 
-# ----------------------------------------------------------------------------- métriques
+# ----------------------------------------------------------------------------- metrics
 def confusion(rows, system, level, families=CRYPTO_FAMILIES, margin=None):
-    c = Counter()
+    c = Counter(TP=0, FP=0, FN=0, TN=0)
     for r in rows:
         truth = set(r["gt"][level]) & set(families)
         pred = prediction(r, system, margin) & set(families)
@@ -73,59 +91,90 @@ def confusion(rows, system, level, families=CRYPTO_FAMILIES, margin=None):
 
 
 def prf(c):
+    """Precision, recall, F1; nan (not a number) when the ratio is undefined (0/0)."""
     p = c["TP"] / (c["TP"] + c["FP"]) if c["TP"] + c["FP"] else float("nan")
     r = c["TP"] / (c["TP"] + c["FN"]) if c["TP"] + c["FN"] else float("nan")
     f = 2 * p * r / (p + r) if p == p and r == r and p + r else float("nan")
     return p, r, f
 
 
+def _mean(v):
+    v = [x for x in v if x == x]
+    return sum(v) / len(v) if v else float("nan")
+
+
+def macro(rows, system, level, families=CRYPTO_FAMILIES):
+    """Average over PROGRAMS of the per-program precision and recall."""
+    by_prog = defaultdict(list)
+    for r in rows:
+        by_prog[r["gt"]["program"]].append(r)
+    per = [prf(confusion(v, system, level, families)) for v in by_prog.values()]
+    return _mean([p for p, _, _ in per]), _mean([r for _, r, _ in per])
+
+
+def metrics(rows, system, level, families=CRYPTO_FAMILIES):
+    p, r, f = prf(confusion(rows, system, level, families))
+    mp, mr = macro(rows, system, level, families)
+    return dict(precision=p, recall=r, f1=f, macro_precision=mp, macro_recall=mr)
+
+
 def bootstrap(rows, system, level, families=CRYPTO_FAMILIES):
+    """95 % intervals of every metric, by resampling PROGRAMS (clusters) with replacement."""
     rng = random.Random(SEED)
     clusters = defaultdict(list)
     for r in rows:
         clusters[r["gt"]["program"]].append(r)
     progs = sorted(clusters)
-    ps, rs = [], []
+    draws = defaultdict(list)
     for _ in range(B):
-        sample = [r for _ in progs for r in clusters[progs[rng.randrange(len(progs))]]]
-        p, r, _ = prf(confusion(sample, system, level, families))
-        ps.append(p); rs.append(r)
+        sample = []
+        for k in range(len(progs)):
+            # each drawn copy gets its own name, so that macro() counts it as a separate program
+            prog = progs[rng.randrange(len(progs))]
+            sample += [dict(r, gt=dict(r["gt"], program=f"{prog}#{k}")) for r in clusters[prog]]
+        for key, v in metrics(sample, system, level, families).items():
+            draws[key].append(v)
 
     def ci(v):
         v = sorted(x for x in v if x == x)
-        return (v[int(0.025 * len(v))], v[int(0.975 * len(v)) - 1]) if v else (float("nan"),) * 2
-    return ci(ps), ci(rs)
+        return [v[int(0.025 * len(v))], v[int(0.975 * len(v)) - 1]] if v else [float("nan")] * 2
+    return {k: ci(v) for k, v in draws.items()}
 
 
 def fmt(x):
-    return "n/d" if x != x else f"{x:.3f}"
+    return "n/a" if x != x else f"{x:.3f}"
+
+
+def fmt_ci(m, ci, key):
+    return f"{fmt(m[key])} [{fmt(ci[key][0])} ; {fmt(ci[key][1])}]"
 
 
 # ----------------------------------------------------------------------------- analyses
 def table_main(rows, out):
-    lines = ["| Système | Vérité | Familles | TP | FP | FN | Précision [IC 95 %] | Rappel [IC 95 %] | F1 |",
-             "|---|---|---|---|---|---|---|---|---|"]
-    metrics = {}
+    lines = ["| Truth | Families | System | TP | FP | FN | Precision (micro) [95 % CI] | Recall (micro) [95 % CI] "
+             "| F1 | Precision (macro) [95 % CI] | Recall (macro) [95 % CI] |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    out_metrics = {}
     for level in ("present", "used"):
-        for fams_name, fams in (("toutes", CRYPTO_FAMILIES), ("couvertes par YARA", sorted(YARA_FAMILIES))):
-            for s in SYSTEMS:
+        for fams_name, fams in (("all", CRYPTO_FAMILIES), ("covered by YARA", sorted(YARA_FAMILIES))):
+            for s in SYSTEMS_FOR[level]:
                 c = confusion(rows, s, level, fams)
-                p, r, f = prf(c)
-                (pl, ph), (rl, rh) = bootstrap(rows, s, level, fams)
-                metrics[f"{level}|{fams_name}|{s}"] = dict(c, precision=p, recall=r, f1=f,
-                                                           precision_ci=[pl, ph], recall_ci=[rl, rh])
-                lines.append(f"| {LABEL[s]} | {level} | {fams_name} | {c['TP']} | {c['FP']} | {c['FN']} | "
-                             f"{fmt(p)} [{fmt(pl)} ; {fmt(ph)}] | {fmt(r)} [{fmt(rl)} ; {fmt(rh)}] | {fmt(f)} |")
+                m = metrics(rows, s, level, fams)
+                ci = bootstrap(rows, s, level, fams)
+                out_metrics[f"{level}|{fams_name}|{s}"] = dict(c, **m, ci=ci)
+                lines.append(f"| {level} | {fams_name} | {LABEL[s]} | {c['TP']} | {c['FP']} | {c['FN']} | "
+                             f"{fmt_ci(m, ci, 'precision')} | {fmt_ci(m, ci, 'recall')} | {fmt(m['f1'])} | "
+                             f"{fmt_ci(m, ci, 'macro_precision')} | {fmt_ci(m, ci, 'macro_recall')} |")
     with open(os.path.join(out, "metrics.json"), "w") as f:
-        json.dump(metrics, f, indent=1)
-    return "\n".join(lines), metrics
+        json.dump(out_metrics, f, indent=1)
+    return "\n".join(lines), out_metrics
 
 
 def per_family(rows, level):
     out = {}
     for fam in CRYPTO_FAMILIES:
         out[fam] = {s: prf(confusion(rows, s, level, [fam])) + (confusion(rows, s, level, [fam]),)
-                    for s in ("constants", "full", "yara")}
+                    for s in ("constants", "constants+hw" if level == "present" else "full", "yara")}
     return out
 
 
@@ -136,69 +185,83 @@ def by_axis(rows, axis, system, level):
     return {k: prf(confusion(v, system, level)) for k, v in sorted(groups.items())}
 
 
+def tp_origin(rows):
+    """Where do the true positives (presence, constants) come from? Answers: does the
+    compiler/optimisation axis really change the bytes that are detected?"""
+    c = Counter()
+    for r in rows:
+        truth = set(r["gt"]["present"]) & set(CRYPTO_FAMILIES)
+        tp = len(truth & prediction(r, "constants"))
+        c["rebuilt" if r["gt"]["library_axes"] else "precompiled"] += tp
+        c[f"lib={r['gt']['lib']}/{r['gt']['link']}"] += tp
+    return c
+
+
 def margin_sweep(rows):
     margins = [0, 8, 16, 24, 32, 40, 48, 56, 64, 96, 128, 256, 512, 1024]
+    tuning = [r for r in rows if r["gt"]["program"] == TUNING_TRAP]
+    heldout = [r for r in rows if r["gt"]["program"] == HELDOUT_TRAP]
     res = []
     for m in margins:
         pu, ru, _ = prf(confusion(rows, "constants+xref", "used", margin=m))
-        pp, rp, _ = prf(confusion(rows, "constants+xref", "present", margin=m))
-        dead = [r for r in rows if r["gt"]["program"] == "trap_dead_table"]
-        dead_fp = sum(1 for r in dead if "AES" in prediction(r, "constants+xref", m))
-        res.append(dict(margin=m, used_p=pu, used_r=ru, present_p=pp, present_r=rp,
-                        dead_table_fp=f"{dead_fp}/{len(dead)}"))
+        _, rp, _ = prf(confusion(rows, "constants+xref", "present", margin=m))
+        res.append(dict(margin=m, used_p=pu, used_r=ru, present_r=rp,
+                        tuning_fp=f"{sum('AES' in prediction(r, 'constants+xref', m) for r in tuning)}/{len(tuning)}",
+                        heldout_fp=f"{sum('SHA256' in prediction(r, 'constants+xref', m) for r in heldout)}/{len(heldout)}"))
     return res
 
 
 FN_REASON = {
-    "trap_runtime_sbox": "S-box calculée à l'exécution",
-    "trap_xor_sbox": "S-box masquée (XOR)",
-    "trap_aesni": "AES-NI : S-box dans le processeur",
-    "sodium_aes256gcm": "libsodium AES-GCM : AES-NI uniquement",
-    "bear_aes_ct_cbc": "AES bitslicé (BearSSL aes_ct)",
+    "trap_runtime_sbox": "S-box computed at run time",
+    "trap_xor_sbox": "S-box masked (XOR)",
+    "trap_aesni": "AES-NI: the S-box is inside the processor",
+    "sodium_aes256gcm": "libsodium AES-GCM: AES-NI only",
+    "bear_aes_ct_cbc": "bitsliced AES (BearSSL aes_ct)",
 }
 
 
 def classify_error(r, fam, kind, level, system):
-    """Attribue une cause à chaque erreur. Les causes viennent de l'analyse manuelle des cas
-    (leçons 2 à 8) ; « autre » signale un cas qu'il reste à expliquer."""
+    """Give a cause to each error. The causes come from the manual analysis of the cases;
+    "other" flags a case that is still unexplained."""
     g = r["gt"]
     if kind == "FN":
         if system == "yara" and fam in {"P256", "P384", "SECP256K1", "CURVE25519"}:
-            return "findcrypt n'a aucune règle de courbe"
+            return "findcrypt has no curve rule"
         if system == "yara" and fam == "RSA":
-            return "règles RSA de findcrypt = motifs de code 32 bits d'autres bibliothèques"
+            return "findcrypt RSA rules = 32-bit code patterns of other libraries"
         if system == "yara" and fam == "CHACHA20":
-            return "règle salsa20 = chaîne ASCII seulement, pas les immédiats"
+            return "findcrypt salsa20 rule = ASCII string only, not the immediates"
+        if system == "yara" and fam in ("SHA256", "MD5"):
+            return "findcrypt rule only looks for the initial values (+2 round constants for MD5), not the K/T table"
+        if level == "used" and fam not in g["present"]:
+            return "primitive inside a shared library (.so), not in the binary"
         if g["program"] in FN_REASON and fam == "AES":
             return FN_REASON[g["program"]]
         if g["lib"] == "mbedtls" and fam == "AES":
-            return "mbedTLS : tables AES générées à l'exécution (.bss)"
-        if g["program"] == "trap_dead_table":
-            return "filtre de références : table jamais adressée (voulu)"
-        if level == "used" and fam not in g["present"]:
-            return "primitive dans une bibliothèque partagée (.so), pas dans le binaire"
+            return "mbedTLS: AES tables generated at run time (.bss)"
+        if g["program"] in (TUNING_TRAP, HELDOUT_TRAP):
+            return "reference filter: table never addressed (intended)"
         if "xref" in system or system == "full":
-            return "filtre de références : constante non adressée directement"
-        return "autre (à analyser)"
+            return "reference filter: constant not addressed directly"
+        return "other (to analyse)"
     if level == "used" and fam in g["present"]:
-        return "code lié statiquement mais non appelé"
-    if level == "present" and system == "full" and fam in r["det"].get("imports", {}):
-        return "indice d'import (usage) compté contre la vérité « présence »"
-    if level == "present" and system == "full" and fam in (r["det"].get("hardware") or {}):
-        return "opcodes matériels d'une primitive dont le code logiciel n'est pas étiqueté"
+        return "code linked statically but not called"
+    if level == "used" and fam in r["det"].get("imports", {}):
+        return "imported API not used by this program"
     if fam == "SHA512" and g["lib"] == "sodium":
-        return "IV de BLAKE2b = IV de SHA-512"
+        return "BLAKE2b IV = SHA-512 IV"
     if system == "yara" and fam == "SHA256":
-        return "règle SHA256_Constants : IV SHA-256 = moitiés hautes de l'IV SHA-512/BLAKE2b"
-    return "autre (à analyser)"
+        return "SHA256_Constants rule: SHA-256 IV = high halves of the SHA-512/BLAKE2b IV"
+    if fam in (r["det"].get("hardware") or {}):
+        return "hardware opcodes of a primitive whose software code is not labelled"
+    return "other (to analyse)"
 
 
 def errors(rows, out):
-    lines = ["# Analyse des erreurs (générée)\n"]
+    lines = ["# Error analysis (generated by `make eval`)\n"]
     for level in ("present", "used"):
-        for s in ("constants", "full", "yara"):
-            cats = Counter()
-            examples = {}
+        for s in SYSTEMS_FOR[level]:
+            cats, examples = Counter(), {}
             for r in rows:
                 truth = set(r["gt"][level]) & set(CRYPTO_FAMILIES)
                 pred = prediction(r, s)
@@ -207,8 +270,8 @@ def errors(rows, out):
                         key = (kind, fam, classify_error(r, fam, kind, level, s))
                         cats[key] += 1
                         examples.setdefault(key, r["gt"]["id"])
-            lines.append(f"\n## Vérité « {level} », système « {LABEL[s]} »\n")
-            lines.append("| Type | Famille | Cause | Nombre | Exemple |\n|---|---|---|---|---|")
+            lines.append(f"\n## Truth \"{level}\", system \"{LABEL[s]}\"\n")
+            lines.append("| Type | Family | Cause | Count | Example |\n|---|---|---|---|---|")
             for (kind, fam, why), n in sorted(cats.items(), key=lambda kv: -kv[1]):
                 lines.append(f"| {kind} | {fam} | {why} | {n} | `{examples[(kind, fam, why)]}` |")
     with open(os.path.join(out, "errors.md"), "w") as f:
@@ -216,48 +279,52 @@ def errors(rows, out):
 
 
 # ----------------------------------------------------------------------------- figures
-def fig_per_family(pf, level, path):
+def fig_per_family(pf, level, systems, path):
     fams = CRYPTO_FAMILIES
     x = range(len(fams))
     fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=True)
-    for ax, idx, name in ((axes[0], 0, "Précision"), (axes[1], 1, "Rappel")):
-        for k, (s, color) in enumerate((("constants", "#3b6ea8"), ("full", "#6aa84f"), ("yara", "#cc6633"))):
+    for ax, idx, name in ((axes[0], 0, "Precision"), (axes[1], 1, "Recall")):
+        for k, (s, color) in enumerate(zip(systems, ("#3b6ea8", "#6aa84f", "#cc6633"))):
             vals = [pf[f][s][idx] for f in fams]
             ax.bar([i + (k - 1) * 0.27 for i in x], [0 if v != v else v for v in vals], 0.27,
                    label=LABEL[s], color=color)
         ax.set_xticks(list(x)); ax.set_xticklabels(fams, rotation=45, ha="right")
-        ax.set_title(f"{name} par famille (vérité : {level})"); ax.set_ylim(0, 1.05)
+        ax.set_title(f"{name} per family (truth: {level})"); ax.set_ylim(0, 1.05)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=8, frameon=False)
-    fig.text(0.5, 0.11, "Barre absente = non défini (aucune annonce, ou famille absente) ; "
-             "YARA n'a aucune règle pour RSA (x86-64) ni pour les courbes.", ha="center", fontsize=7)
+    fig.text(0.5, 0.11, "Missing bar = undefined (nothing announced, or family absent); "
+             "YARA has no rule for RSA (x86-64) nor for any curve.", ha="center", fontsize=7)
     fig.tight_layout(rect=(0, 0.12, 1, 1)); fig.savefig(path, dpi=130); plt.close(fig)
 
 
 def fig_axis(rows, path):
-    fig, axes = plt.subplots(1, 4, figsize=(14, 3.6), sharey=True)
-    for ax, axis in zip(axes, ("opt", "compiler", "link", "lib")):
+    """Recall per axis, ONLY on the binaries whose library code follows the axes (own code and
+    rebuilt mbedTLS/BearSSL): elsewhere the compiler and optimisation do not touch the constants."""
+    sub = [r for r in rows if r["gt"]["library_axes"]]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharey=True)
+    for ax, axis in zip(axes, ("opt", "compiler", "lib")):
         for k, (s, color) in enumerate((("constants", "#3b6ea8"), ("yara", "#cc6633"))):
-            d = by_axis(rows, axis, s, "present")
+            d = by_axis(sub, axis, s, "present")
             keys = list(d)
             ax.bar([i + (k - 0.5) * 0.38 for i in range(len(keys))], [0 if d[q][1] != d[q][1] else d[q][1] for q in keys],
                    0.38, color=color, label=LABEL[s])
             ax.set_xticks(range(len(keys))); ax.set_xticklabels(keys, rotation=30)
-        ax.set_title(f"Rappel selon « {axis} »"); ax.set_ylim(0, 1.05)
+        ax.set_title(f"Recall by \"{axis}\""); ax.set_ylim(0, 1.05)
     axes[0].legend(fontsize=8)
+    fig.suptitle("Binaries whose crypto code is recompiled for each variant", fontsize=9)
     fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
 
 
 def fig_margin(sweep, path):
     fig, ax = plt.subplots(figsize=(7, 4))
     m = [s["margin"] for s in sweep]
-    ax.plot(m, [s["used_p"] for s in sweep], "o-", label="précision (vérité : usage)")
-    ax.plot(m, [s["used_r"] for s in sweep], "s-", label="rappel (vérité : usage)")
-    ax.plot(m, [s["present_r"] for s in sweep], "^--", label="rappel (vérité : présence)")
-    ax.axvline(DEFAULT_MARGIN, color="grey", ls=":", label=f"marge retenue ({DEFAULT_MARGIN} o)")
+    ax.plot(m, [s["used_p"] for s in sweep], "o-", label="precision (truth: usage)")
+    ax.plot(m, [s["used_r"] for s in sweep], "s-", label="recall (truth: usage)")
+    ax.plot(m, [s["present_r"] for s in sweep], "^--", label="recall (truth: presence)")
+    ax.axvline(DEFAULT_MARGIN, color="grey", ls=":", label=f"chosen margin ({DEFAULT_MARGIN} B)")
     ax.set_xscale("symlog", linthresh=16); ax.set_xlim(0, 1100)
-    ax.set_xlabel("marge du filtre de références (octets, échelle linéaire puis log au-delà de 16)")
-    ax.set_ylim(0, 1.05); ax.legend(fontsize=8); ax.set_title("Sensibilité du filtre « une table n'est pas un appel »")
+    ax.set_xlabel("margin of the reference filter (bytes, linear up to 16 then log)")
+    ax.set_ylim(0, 1.05); ax.legend(fontsize=8); ax.set_title("Sensitivity of the filter \"a table is not a call\"")
     fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
 
 
@@ -271,12 +338,13 @@ def main():
     a = ap.parse_args()
     os.makedirs(os.path.join(a.out, "figures"), exist_ok=True)
     rows = load(a.corpus, a.detections, a.yara)
-    print(f"{len(rows)} binaires évalués")
+    print(f"{len(rows)} binaries evaluated")
 
-    main_table, metrics = table_main(rows, a.out)
+    main_table, _ = table_main(rows, a.out)
     pf_present, pf_used = per_family(rows, "present"), per_family(rows, "used")
-    fig_per_family(pf_present, "présence", os.path.join(a.out, "figures", "per_family_present.png"))
-    fig_per_family(pf_used, "usage", os.path.join(a.out, "figures", "per_family_used.png"))
+    fig_per_family(pf_present, "presence", ("constants", "constants+hw", "yara"),
+                   os.path.join(a.out, "figures", "per_family_present.png"))
+    fig_per_family(pf_used, "usage", ("constants", "full", "yara"), os.path.join(a.out, "figures", "per_family_used.png"))
     fig_axis(rows, os.path.join(a.out, "figures", "recall_by_axis.png"))
     sweep = margin_sweep(rows)
     fig_margin(sweep, os.path.join(a.out, "figures", "xref_margin.png"))
@@ -284,47 +352,70 @@ def main():
 
     with open(os.path.join(a.out, "per_binary.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["id", "program", "lib", "compiler", "opt", "link", "present", "used",
-                    "pred_constants", "pred_full", "pred_yara", "yara_unmapped_rules"])
+        w.writerow(["id", "program", "lib", "compiler", "opt", "link", "library_axes", "present", "used",
+                    "pred_constants", "pred_constants_hw", "pred_full", "pred_yara", "yara_unmapped_rules"])
         for r in rows:
             g = r["gt"]
-            w.writerow([g["id"], g["program"], g["lib"], g["compiler"], g["opt"], g["link"],
+            w.writerow([g["id"], g["program"], g["lib"], g["compiler"], g["opt"], g["link"], g["library_axes"],
                         " ".join(g["present"]), " ".join(g["used"]),
-                        " ".join(sorted(prediction(r, "constants"))), " ".join(sorted(prediction(r, "full"))),
-                        " ".join(sorted(prediction(r, "yara"))), " ".join(r["yara"]["unmapped"])])
+                        " ".join(sorted(prediction(r, "constants"))), " ".join(sorted(prediction(r, "constants+hw"))),
+                        " ".join(sorted(prediction(r, "full"))), " ".join(sorted(prediction(r, "yara"))),
+                        " ".join(r["yara"]["unmapped"])])
 
     unm = Counter(x for r in rows for x in r["yara"]["unmapped"])
     crc_rows = [r for r in rows if "CRC32" in r["gt"]["present"]]
     crc_ours = sum(1 for r in crc_rows if "CRC32" in predict(r["det"], "constants"))
     crc_yara = sum(1 for r in crc_rows if "CRC32" in r["yara"]["families"])
-    crc_as_crypto = sum(1 for r in rows if r["gt"]["program"].startswith("neg_") and prediction(r, "constants"))
+    neg_rows = [r for r in rows if r["gt"]["role"] == "negative"]
+    origin = tp_origin(rows)
     with open(os.path.join(a.out, "summary.md"), "w") as f:
-        f.write("# Résultats (fichier généré par `make eval`, ne pas éditer)\n\n")
-        f.write(f"{len(rows)} binaires, {len(CRYPTO_FAMILIES)} familles crypto évaluées "
-                f"(CRC exclu des métriques), bootstrap par programme (grappes) B={B}, graine {SEED}.\n\n")
-        f.write("## Tableau principal\n\n" + main_table + "\n\n")
-        for lvl, pf in (("présence", pf_present), ("usage", pf_used)):
-            f.write(f"## Par famille (vérité : {lvl})\n\n| Famille | constantes P / R | complet P / R | YARA P / R |\n|---|---|---|---|\n")
+        f.write("# Results (file generated by `make eval`, do not edit)\n\n")
+        f.write(f"{len(rows)} binaries, {len(CRYPTO_FAMILIES)} cryptographic families evaluated (CRC left out "
+                f"of the metrics), cluster bootstrap over programs B={B}, seed {SEED}.\n"
+                "Micro = over every (binary, family) pair; macro = per program, then averaged over programs.\n\n")
+        f.write("## Main table\n\n" + main_table + "\n\n")
+        for lvl, pf, mid in (("presence", pf_present, "constants+hw"), ("usage", pf_used, "full")):
+            f.write(f"## Per family (truth: {lvl})\n\n| Family | constants P / R | {LABEL[mid]} P / R | YARA P / R |\n"
+                    "|---|---|---|---|\n")
             for fam in CRYPTO_FAMILIES:
-                cells = [f"{fmt(pf[fam][s][0])} / {fmt(pf[fam][s][1])}" for s in ("constants", "full", "yara")]
+                cells = [f"{fmt(pf[fam][s][0])} / {fmt(pf[fam][s][1])}" for s in ("constants", mid, "yara")]
                 f.write(f"| {fam} | " + " | ".join(cells) + " |\n")
             f.write("\n")
-        f.write("## Rappel par axe (constantes, vérité : présence)\n\n")
-        for axis in ("opt", "compiler", "link", "lib"):
-            d = by_axis(rows, axis, "constants", "present")
-            f.write(f"- **{axis}** : " + ", ".join(f"{k} P={fmt(v[0])} R={fmt(v[1])}" for k, v in d.items()) + "\n")
-        f.write("\n## Sensibilité à la marge du filtre de références\n\n| marge (o) | P usage | R usage | R présence | FP table morte |\n|---|---|---|---|---|\n")
+        f.write("## Where do the detections come from?\n\n"
+                "True positives (truth: presence, system: constants), by origin of the library code:\n\n")
+        f.write(f"- code recompiled for each variant (own code, static mbedTLS/BearSSL): **{origin['rebuilt']}**\n"
+                f"- precompiled library (Ubuntu's OpenSSL, libsodium...: identical bytes in every variant): "
+                f"**{origin['precompiled']}**\n")
+        f.write("- detail: " + ", ".join(f"{k}: {v}" for k, v in sorted(origin.items()) if k.startswith("lib=") and v) + "\n\n")
+        f.write("## Recall by axis (constants, truth: presence)\n\n"
+                "Only the binaries whose crypto code is recompiled for each variant "
+                "(`library_axes` = true); for the others the axes do not change the constants.\n\n")
+        sub = [r for r in rows if r["gt"]["library_axes"]]
+        for axis in ("opt", "compiler", "lib"):
+            d = by_axis(sub, axis, "constants", "present")
+            f.write(f"- **{axis}**: " + ", ".join(f"{k} P={fmt(v[0])} R={fmt(v[1])}" for k, v in d.items()) + "\n")
+        f.write("\n## Reference filter: choice of the margin and held-out check\n\n"
+                f"The margin is CHOSEN on `{TUNING_TRAP}` only; `{HELDOUT_TRAP}` was never used to choose it.\n\n"
+                f"| margin (B) | P usage | R usage | R presence | FP on {TUNING_TRAP} (tuning) | FP on {HELDOUT_TRAP} (held out) |\n"
+                "|---|---|---|---|---|---|\n")
         for s in sweep:
-            f.write(f"| {s['margin']} | {fmt(s['used_p'])} | {fmt(s['used_r'])} | {fmt(s['present_r'])} | {s['dead_table_fp']} |\n")
-        f.write(f"\n## CRC : reconnu, et jamais annoncé comme de la crypto\n\n"
-                f"- binaires contenant un CRC-32 : {len(crc_rows)} ; reconnu (famille CRC32, non crypto) : "
-                f"nous {crc_ours}/{len(crc_rows)}, YARA {crc_yara}/{len(crc_rows)}\n"
-                f"- témoins négatifs (`neg_*`) où une famille CRYPTO est annoncée à tort : {crc_as_crypto}\n")
-        f.write("\n## Règles YARA déclenchées hors de nos familles (bruit à trier)\n\n")
+            f.write(f"| {s['margin']} | {fmt(s['used_p'])} | {fmt(s['used_r'])} | {fmt(s['present_r'])} | "
+                    f"{s['tuning_fp']} | {s['heldout_fp']} |\n")
+        f.write("\n## Negative programs (no cryptography used)\n\n| Program | binaries | binaries where a crypto "
+                "family is announced (constants) | (constants + references) | (YARA) |\n|---|---|---|---|---|\n")
+        for prog in sorted({r["gt"]["program"] for r in neg_rows}):
+            pr = [r for r in neg_rows if r["gt"]["program"] == prog]
+            cnt = [sum(1 for r in pr if prediction(r, s)) for s in ("constants", "constants+xref", "yara")]
+            f.write(f"| `{prog}` | {len(pr)} | {cnt[0]} | {cnt[1]} | {cnt[2]} |\n")
+        f.write(f"\n## CRC: recognised, and never announced as cryptography\n\n"
+                f"- binaries containing a CRC-32: {len(crc_rows)}; recognised (family CRC32, not crypto): "
+                f"us {crc_ours}/{len(crc_rows)}, YARA {crc_yara}/{len(crc_rows)}\n")
+        f.write("\n## YARA rules fired outside our families (noise to sort by hand)\n\n")
         for rule, n in unm.most_common():
-            f.write(f"- `{rule}` : {n} binaires\n")
-        f.write("\nFigures : `results/figures/`. Erreurs détaillées : `results/errors.md`.\n")
-    print(open(os.path.join(a.out, "summary.md")).read()[:3000])
+            f.write(f"- `{rule}`: {n} binaries\n")
+        f.write("\nFigures: `results/figures/`. Detailed errors: `results/errors.md`.\n")
+    with open(os.path.join(a.out, "summary.md")) as f:
+        print(f.read()[:3000])
 
 
 if __name__ == "__main__":

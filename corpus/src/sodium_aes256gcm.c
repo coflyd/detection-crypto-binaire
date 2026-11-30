@@ -1,11 +1,11 @@
-/* sodium_aes256gcm : AES-256-GCM de libsodium. Cette implémentation n'existe QU'EN AES-NI
- * (+ PCLMULQDQ) : aucune S-box dans la bibliothèque. Cas « piège » réel, pas fabriqué. */
+/* sodium_aes256gcm: libsodium's AES-256-GCM. This implementation ONLY exists with AES-NI
+ * (+ PCLMULQDQ): no S-box anywhere in the library. A real-world trap, not a fabricated one. */
 #include "common.h"
 #include <sodium.h>
 
 int main(void) {
     CHECK(sodium_init() >= 0);
-    if (!crypto_aead_aes256gcm_is_available()) { puts("sodium_aes256gcm: AES-NI absent, test sauté"); return 0; }
+    if (!crypto_aead_aes256gcm_is_available()) { puts("sodium_aes256gcm: no AES-NI on this CPU, test skipped"); return 0; }
     unsigned char k[32] = {0}, n[12] = {0}, m[16] = {0}, c[32];
     unsigned long long cl;
     CHECK(crypto_aead_aes256gcm_encrypt(c, &cl, m, 16, NULL, 0, NULL, n, k) == 0 && cl == 32);

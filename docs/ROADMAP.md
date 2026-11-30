@@ -77,7 +77,7 @@
 ### J8 · mer. 25 nov. — Corpus et vérité terrain
 - [ ] Leçon [05 – corpus et vérité terrain](cours/05-corpus-verite-terrain.md).
 - [ ] Relire chaque programme de `corpus/src/` : algorithme, taille de clé, mode, KAT (rigueur crypto).
-- [ ] `make corpus` complet (324 binaires).
+- [ ] `make corpus` complet (360 binaires).
 - [ ] Rapport : section « Corpus » + statistiques (`results/dataset_stats.md`).
 
 ### J9 · jeu. 26 nov. — Évaluation

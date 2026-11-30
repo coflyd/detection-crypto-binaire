@@ -1,4 +1,6 @@
-/* ossl_ecdsa_p256 : ECDSA sur P-256 (FIPS 186-5, SP 800-186) avec SHA-256, via EVP. */
+/* ossl_ecdsa_p256: ECDSA over P-256 (FIPS 186-5, SP 800-186) with SHA-256, through EVP.
+ * Indirect use declared in the ground truth: OpenSSL derives the nonce k with SHA-512
+ * (BN_generate_dsa_nonce) and draws randomness from its default DRBG, CTR-DRBG with AES-256. */
 #include "common.h"
 #include <openssl/evp.h>
 

@@ -1,5 +1,5 @@
-/* ref_aes128 : AES-128 « école », S-box en table constante (.rodata).
- * Cas de base : la détection par constante DOIT réussir ici. */
+/* ref_aes128: textbook AES-128, S-box as a constant table (.rodata).
+ * Baseline case: detection by constants MUST succeed here. */
 #include "common.h"
 #include "aes_sbox.h"
 #include "aes128_core.h"

@@ -1,4 +1,4 @@
-/* neg_crc32_zlib : CRC-32 via zlib (table de 256 mots dérivée du polynôme). Non cryptographique. */
+/* neg_crc32_zlib: CRC-32 through zlib (256-word table derived from the polynomial). Not cryptographic. */
 #include "common.h"
 #include <zlib.h>
 

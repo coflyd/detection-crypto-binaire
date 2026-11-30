@@ -42,7 +42,7 @@ Le sujet ne demande pas un détecteur parfait : il demande de **mesurer** ses er
 ```
    corpus/                       cryptodetect/                    evaluation/
  ┌───────────────┐   binaires   ┌──────────────────┐  JSON     ┌────────────────────┐
- │ 27 programmes │ ───────────▶ │ notre détecteur  │ ────────▶ │ précision / rappel │
+ │ 30 programmes │ ───────────▶ │ notre détecteur  │ ────────▶ │ précision / rappel │
  │ C, crypto     │   strippés   │ (constantes,     │           │ vs vérité terrain  │
  │ CONNUE        │              │  références,     │           │ et vs YARA         │
  │ x 12 variantes│ ── vérité ──▶│  opcodes...)     │           │ -> results/        │

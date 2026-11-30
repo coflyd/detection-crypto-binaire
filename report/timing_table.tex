@@ -1,0 +1,9 @@
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & Constantes seules & Complet (+ désassemblage) & YARA findcrypt3 \\\midrule
+Plus gros binaire (4{,}9 Mio)$^*$ & 4{,}593 $\pm$ 0{,}246 s & 6{,}507 $\pm$ 0{,}373 s & 1{,}146 $\pm$ 0{,}069 s \\
+Médiane sur les 60 binaires & 0{,}330 s & 0{,}441 s & 0{,}071 s \\
+Médiane, binaires < 100 Kio (30) & 0{,}030 s & 0{,}034 s & 0{,}003 s \\\bottomrule
+\end{tabular}
+\end{center}
+$^*$\code{ossl\_aes256gcm\_\_gcc\_\_O2\_\_static}. Temps moyen $\pm$ écart-type sur R = 5 répétitions, variantes \code{gcc -O2} (\code{results/timing.md}). Médiane du rapport constantes / YARA : 4{,}9. YARA est plus rapide car il compile ses motifs en un automate parcouru une seule fois, alors que notre prototype Python fait une recherche par signature. Le désassemblage (\code{objdump}) domine le coût du mode complet sur les gros binaires. Ces temps restent de l'ordre de la seconde, négligeables devant une analyse manuelle.

@@ -1,5 +1,5 @@
-/* sodium_ed25519 : signature Ed25519 (RFC 8032) via crypto_sign_detached.
- * Ed25519 utilise SHA-512 en interne (RFC 8032 §5.1) : la vérité terrain le mentionne. */
+/* sodium_ed25519: Ed25519 signature (RFC 8032) through crypto_sign_detached.
+ * Ed25519 uses SHA-512 internally (RFC 8032 section 5.1): the ground truth says so. */
 #include "common.h"
 #include <sodium.h>
 

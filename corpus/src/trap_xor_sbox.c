@@ -1,6 +1,6 @@
-/* trap_xor_sbox : S-box stockée masquée (chaque octet XOR 0xA5), démasquée à l'exécution.
- * Modélise un auteur qui cache délibérément la constante (obfuscation minimale).
- * Table masquée générée par : python3 -c "...[v ^ 0xA5 for v in SBOX]" (voir docs). */
+/* trap_xor_sbox: S-box stored masked (every byte XOR 0xA5), unmasked at run time.
+ * Models an author who deliberately hides the constant (minimal obfuscation, attacker A1).
+ * The masked table was generated with: [v ^ 0xA5 for v in sbox()] (cryptodetect/signatures/aes.py). */
 #include "common.h"
 #include "aes128_core.h"
 
@@ -23,7 +23,7 @@ static const uint8_t MASKED_SBOX[256] = {
  0x29,0x04,0x2c,0xa8,0x1a,0x43,0xe7,0xcd,0xe4,0x3c,0x88,0xaa,0x15,0xf1,0x1e,0xb3 };
 
 int main(void) {
-    volatile uint8_t m = 0xA5;                 /* volatile : le compilateur ne peut pas replier le XOR */
+    volatile uint8_t m = 0xA5;                 /* volatile: the compiler cannot fold the XOR at compile time */
     uint8_t sbox[256];
     for (int i = 0; i < 256; i++) sbox[i] = MASKED_SBOX[i] ^ m;
     CHECK(aes128_selftest(sbox) == 0);

@@ -1,6 +1,7 @@
-/* Outils communs aux programmes du corpus.
- * Chaque programme vérifie un vecteur de test officiel (KAT) ou un aller-retour :
- * c'est notre preuve que le binaire fait vraiment ce que la vérité terrain annonce. */
+/* Helpers shared by the corpus programs.
+ * Every program checks an official test vector (KAT) or a round trip: this is our proof that
+ * the binary really does what the ground truth claims (assignment, section 1.3: "your code must
+ * do what your report announces"). */
 #ifndef CORPUS_COMMON_H
 #define CORPUS_COMMON_H
 #include <stdio.h>
@@ -8,7 +9,7 @@
 #include <string.h>
 #include <stdint.h>
 
-#define CHECK(c) do { if (!(c)) { fprintf(stderr, "ECHEC %s:%d: %s\n", __FILE__, __LINE__, #c); return 1; } } while (0)
+#define CHECK(c) do { if (!(c)) { fprintf(stderr, "FAILED %s:%d: %s\n", __FILE__, __LINE__, #c); return 1; } } while (0)
 
 __attribute__((unused))
 static void hexprint(const char *label, const unsigned char *b, size_t n) {
@@ -17,7 +18,7 @@ static void hexprint(const char *label, const unsigned char *b, size_t n) {
     printf("\n");
 }
 
-/* Compare n octets à une chaîne hexadécimale de 2n caractères. */
+/* Compare n bytes with a hexadecimal string of 2n characters. */
 __attribute__((unused))
 static int hexeq(const unsigned char *b, size_t n, const char *hex) {
     if (strlen(hex) != 2 * n) return 0;

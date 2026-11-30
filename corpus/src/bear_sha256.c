@@ -1,4 +1,4 @@
-/* bear_sha256 : SHA-256 via BearSSL 0.6 (br_sha256). KAT « abc ». */
+/* bear_sha256: SHA-256 through BearSSL 0.6 (br_sha256). KAT "abc". */
 #include "common.h"
 #include <bearssl.h>
 

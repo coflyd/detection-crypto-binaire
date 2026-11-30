@@ -10,13 +10,13 @@
 
 | Axe | Valeurs | Pourquoi cet axe |
 |---|---|---|
-| Programme | 27 (base, bibliothèques, pièges, témoins négatifs) | couvrir familles et implémentations |
-| Bibliothèque | aucune, zlib, OpenSSL 3.0.13, libsodium 1.0.18, mbedTLS 3.6.8, BearSSL 0.6 | versions imposées par le périmètre |
+| Programme | 30 (base, bibliothèques, pièges, témoins négatifs) | couvrir familles et implémentations |
+| Bibliothèque | aucune, zlib, libpng, SQLite, OpenSSL 3.0.13, libsodium 1.0.18, mbedTLS 3.6.8, BearSSL 0.6 | versions imposées par le périmètre |
 | Compilateur | gcc 13.3, clang 17.0.6 | les deux grands compilateurs C |
 | Optimisation | `-O0`, `-O2`, `-Os` | `-O2` replie des constantes en immédiats |
 | Liaison | dynamique, statique | présence de la bibliothèque dans le fichier |
 
-27 × 2 × 3 × 2 = **324 binaires**. Chacun existe en deux exemplaires : avec symboles
+30 × 2 × 3 × 2 = **360 binaires**. Chacun existe en deux exemplaires : avec symboles
 (`unstripped/`, seulement pour la vérité) et **strippé** (`bin/`, le seul que voient les détecteurs).
 
 ## 2. Rigueur cryptographique : chaque programme prouve ce qu'il fait

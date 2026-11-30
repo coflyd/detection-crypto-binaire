@@ -1,21 +1,22 @@
-"""AES (FIPS 197). Toutes les tables sont RECALCULÉES ici à partir de leur définition.
+"""AES (FIPS 197). Every table is RECOMPUTED here from its definition, never copied.
 
-S-box : pour chaque octet x, on prend son inverse b = x^-1 dans GF(2^8) = F2[X]/(X^8+X^4+X^3+X+1)
-(0 est envoyé sur 0), puis la transformation affine
-    s = b xor rotl(b,1) xor rotl(b,2) xor rotl(b,3) xor rotl(b,4) xor 0x63      (FIPS 197 §5.1.1)
-L'inverse donne la non-linéarité ; l'affine supprime les points fixes (S(x) != x et != ~x).
+S-box: for each byte x, take its inverse b = x^-1 in GF(2^8) = F2[X]/(X^8+X^4+X^3+X+1)
+(0 is mapped to 0), then apply the affine transformation
+    s = b xor rotl(b,1) xor rotl(b,2) xor rotl(b,3) xor rotl(b,4) xor 0x63      (FIPS 197 5.1.1)
+The inversion provides the non-linearity; the affine map removes fixed points (S(x) != x, != ~x).
 
-T-tables (Daemen & Rijmen, « The Design of Rijndael », §4.2) : une implémentation 32 bits
-fusionne SubBytes, ShiftRows et MixColumns en 4 tables de 256 mots :
-    Te0[x] = (02·S[x], S[x], S[x], 03·S[x])     Td0[x] = (0e·Si[x], 09·Si[x], 0d·Si[x], 0b·Si[x])
+T-tables (Daemen & Rijmen, "The Design of Rijndael", 4.2): a 32-bit implementation merges
+SubBytes, ShiftRows and MixColumns into 4 tables of 256 words:
+    Te0[x] = (02*S[x], S[x], S[x], 03*S[x])     Td0[x] = (0e*Si[x], 09*Si[x], 0d*Si[x], 0b*Si[x])
 """
 from .base import BytesSig, WordSetSig
 
-SOURCE = "NIST FIPS 197 (2001, rév. 2023), §5.1.1 et §5.3.2 ; Daemen & Rijmen, The Design of Rijndael, 2002"
+SOURCE = "NIST FIPS 197 (2001, updated 2023), sections 5.1.1 and 5.3.2; Daemen & Rijmen, The Design of Rijndael, 2002"
 
 
 def gmul(a: int, b: int) -> int:
-    """Multiplication dans GF(2^8) modulo x^8+x^4+x^3+x+1 (0x11b)."""
+    """Multiplication in GF(2^8) modulo x^8+x^4+x^3+x+1 (0x11b), "Russian peasant" style:
+    for each bit of b, add (xor) the current a, then multiply a by x (shift + reduction)."""
     p = 0
     while b:
         if b & 1:
@@ -26,7 +27,8 @@ def gmul(a: int, b: int) -> int:
 
 
 def ginv(a: int) -> int:
-    """Inverse multiplicatif : a^254 = a^-1 car le groupe multiplicatif est d'ordre 255."""
+    """Multiplicative inverse: a^254 = a^-1 because the multiplicative group has order 255.
+    Computed by square-and-multiply. By convention ginv(0) = 0 (FIPS 197 5.1.1)."""
     if a == 0:
         return 0
     r, e, base = 1, 254, a
@@ -69,8 +71,8 @@ def td0() -> list[int]:
 
 
 def _rot8(w):
-    """Rotation d'un octet : Te0 et Te3 ne diffèrent que par une rotation ; certaines
-    bibliothèques (OpenSSL asm, mbedTLS FT0) stockent la forme tournée 0xa56363c6."""
+    """Rotate a 32-bit word by one byte: Te0 and Te3 only differ by such a rotation; some
+    libraries (OpenSSL assembly, mbedTLS FT0) store the rotated form 0xa56363c6."""
     return ((w >> 8) | (w << 24)) & 0xFFFFFFFF
 
 
@@ -78,16 +80,16 @@ def signatures():
     s, si = sbox(), inv_sbox()
     t, td = te0(), td0()
     return [
-        BytesSig("aes.sbox", "AES", "S-box AES (256 octets)",
-                 "Inverse dans GF(2^8) suivi d'une transformation affine (constante 0x63).", SOURCE,
+        BytesSig("aes.sbox", "AES", "AES S-box (256 bytes)",
+                 "Inverse in GF(2^8) followed by an affine transformation (constant 0x63).", SOURCE,
                  "high", patterns={"table": s}),
-        BytesSig("aes.inv_sbox", "AES", "S-box inverse AES (256 octets)",
-                 "Permutation réciproque de la S-box, utilisée par le déchiffrement (InvSubBytes).", SOURCE,
+        BytesSig("aes.inv_sbox", "AES", "AES inverse S-box (256 bytes)",
+                 "Inverse permutation of the S-box, used by decryption (InvSubBytes).", SOURCE,
                  "high", patterns={"table": si}),
-        WordSetSig("aes.te0", "AES", "T-table de chiffrement Te0 (256 mots de 32 bits)",
-                   "Fusion SubBytes+MixColumns : colonne (02,01,01,03)·S[x].", SOURCE, "high",
+        WordSetSig("aes.te0", "AES", "Encryption T-table Te0 (256 words of 32 bits)",
+                   "SubBytes+MixColumns merged: column (02,01,01,03)*S[x].", SOURCE, "high",
                    words=t + [_rot8(w) for w in t], width=4, min_hits=48, window=4096),
-        WordSetSig("aes.td0", "AES", "T-table de déchiffrement Td0 (256 mots de 32 bits)",
-                   "Fusion InvSubBytes+InvMixColumns : colonne (0e,09,0d,0b)·Si[x].", SOURCE, "high",
+        WordSetSig("aes.td0", "AES", "Decryption T-table Td0 (256 words of 32 bits)",
+                   "InvSubBytes+InvMixColumns merged: column (0e,09,0d,0b)*Si[x].", SOURCE, "high",
                    words=td + [_rot8(w) for w in td], width=4, min_hits=48, window=4096),
     ]
